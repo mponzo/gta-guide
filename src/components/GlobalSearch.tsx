@@ -32,6 +32,7 @@ export function GlobalSearch({ open, onClose }: { open: boolean; onClose: () => 
       <div className="gs" role="dialog" aria-modal="true" aria-label="Ricerca nel sito">
         <input
           ref={inputRef}
+          autoFocus
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Cerca trofei, missioni, cheat, luoghi, wiki…"
