@@ -161,8 +161,9 @@ const tileDir = (style: MapStyle) => (style === 'aerea' ? 'aerea' : 'mappa')
 
 const makeTiles = (style: MapStyle) =>
   L.tileLayer(`${import.meta.env.BASE_URL}tiles/${tileDir(style)}/{z}/{x}/{y}.webp`, {
-    tileSize: 256,
-    minNativeZoom: 0,
+    tileSize: 512,
+    zoomOffset: -1,
+    minNativeZoom: 1,
     maxNativeZoom: Z,
     minZoom: -1,
     maxZoom: MAX_ZOOM,
@@ -868,11 +869,11 @@ export default function MapPage() {
     const urls: string[] = [`${import.meta.env.BASE_URL}data/atlas.json`]
     urls.push(`${import.meta.env.BASE_URL}data/labels.json`)
     const dir = tileDir(cfg.style)
-    for (let z = 0; z <= (cfg.style === 'aerea' ? Z - 1 : Z); z++) {
-      const s = 2 ** (z - Z)
+    for (let z = 0; z <= (cfg.style === 'aerea' ? Z - 2 : Z - 1); z++) {
+      const s = 2 ** (z - (Z - 1))
       const w = Math.max(1, Math.round(BASE.width * s))
       const h = Math.max(1, Math.round(BASE.height * s))
-      for (let x = 0; x < Math.ceil(w / 256); x++) for (let y = 0; y < Math.ceil(h / 256); y++) urls.push(`${import.meta.env.BASE_URL}tiles/${dir}/${z}/${x}/${y}.webp`)
+      for (let x = 0; x < Math.ceil(w / 512); x++) for (let y = 0; y < Math.ceil(h / 512); y++) urls.push(`${import.meta.env.BASE_URL}tiles/${dir}/${z}/${x}/${y}.webp`)
     }
     let done = 0
     setOffline(`Scarico 0/${urls.length}…`)

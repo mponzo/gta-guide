@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera le piramidi di tile 256 px (WebP) dalle immagini di LeonidaPedia (materiale di terzi, NON ufficiale).
+"""Genera le piramidi di tile 512 px (WebP) dalle immagini di LeonidaPedia (materiale di terzi, NON ufficiale).
 
 Uso: python3 scripts/make-tiles.py <pause-map.png> <aerial.jpg> [qualita_aerea=76]
 
@@ -7,8 +7,9 @@ Sorgenti (build di gioco 1.0.2.1, 14336x16384 px, 1,5 m/px, stesso riquadro):
   https://leonidapedia.wiki/media/downloads/maps/leonida-pause-map-14336x16384-22fd22b068.png
   https://leonidapedia.wiki/media/map-aerial/poster/leonida-aerial-1.5m.jpg
 
-Output: public/tiles/mappa/{z}/{x}/{y}.webp (lossless a z6, q92 sotto) e public/tiles/aerea/{z}/{x}/{y}.webp (q76).
-Lo zoom 6 e' la risoluzione nativa (56x64 tile); gli zoom 0-5 sono ridotti con LANCZOS.
+Output: public/tiles/mappa/{z}/{x}/{y}.webp (lossless a z5, q92 sotto) e public/tiles/aerea/{z}/{x}/{y}.webp (q76).
+Tile da 512 px (il limite di pubblicazione e' 5000 file): la cartella z contiene l'immagine ridotta di 2^(z-5), quindi
+z=5 e' la risoluzione nativa (28x32 tile). In Leaflet: tileSize 512, zoomOffset -1 (zoom mappa = z + 1).
 """
 import math
 import os
@@ -19,8 +20,8 @@ from multiprocessing import Pool
 from PIL import Image
 
 Image.MAX_IMAGE_PIXELS = None
-T = 256
-Z_MAX = 6
+T = 512
+Z_MAX = 5
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public', 'tiles')
 
 
