@@ -148,6 +148,10 @@ export function SourcesPage() {
           </a>
           , revocabile in qualsiasi momento. Il sito non ha pubblicità né abbonamenti e la rimuoveremo su richiesta. Grand Theft Auto, Vice City e Leonida sono marchi o nomi di Take-Two Interactive.
         </p>
+        <p>
+          Le immagini dei personaggi nella <Link to="/wiki">wiki</Link> sono immagini promozionali © Rockstar Games / Take-Two Interactive prese dalle{' '}
+          <a href="https://www.rockstargames.com/VI/characters" target="_blank" rel="noreferrer noopener">schede ufficiali dei personaggi</a>, ridimensionate e compresse (una per personaggio, ospitate da noi). Valgono le stesse condizioni della mappa: uso non commerciale e rimozione su richiesta. Dove Rockstar non ha pubblicato materiale c&apos;è un segnaposto.
+        </p>
       </section>
       <section>
         <h2>Attribuzioni CC BY 4.0</h2>
@@ -218,6 +222,7 @@ export function NewsPage() {
         'Fonti e data di verifica su ogni scheda; analytics opzionali senza cookie (spenti di default).',
       ],
     ],
+    ['14 dicembre 2026 (pomeriggio)', ['Wiki: immagini ufficiali Rockstar nelle schede di 8 personaggi (Jason, Lucia, Boobie Ike, Dre\'Quan Priest, Real Dimez, Raul Bautista, Brian Heder, Cal); segnaposto per gli altri, con crediti e nota sui diritti.']],
     ['14 dicembre 2026 (mattina)', ['Mappa di Leonida su tile locali dalla mappa ufficiale Rockstar, griglia A–M / 1–9, cluster e livelli.']],
     ['14 dicembre 2026 (notte)', ['Prima versione: trofei, missioni, cheat e mappa schematica.']],
   ]

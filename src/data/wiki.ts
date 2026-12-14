@@ -19,7 +19,36 @@ export interface WikiEntry {
   src: 'ufficiale' | 'gioco' | 'segnalato'
   sources: string[]
   links?: { label: string; to: string }[]
+  image?: WikiImage
 }
+
+export interface WikiImage {
+  file: string
+  alt: string
+  focus?: string
+  page: string
+}
+
+const RS_PAGE = 'https://www.rockstargames.com/VI/only-in-leonida'
+
+export const wikiImageCredit = {
+  owner: 'Rockstar Games',
+  note: 'Immagine promozionale tratta dalla scheda personaggio sul sito ufficiale di GTA VI, ridimensionata e compressa. © Rockstar Games / Take-Two Interactive; usata senza scopo di lucro per illustrare la scheda. Se i titolari ne chiedono la rimozione, la togliamo.',
+}
+
+const imageDefs: Record<string, { file: string; alt: string; page: string; focus?: string }> = {
+  'Jason Duval': { file: 'jason-duval', alt: 'Jason Duval al volante, con canottiera e cappellino, tra le palme', page: 'jason', focus: '45% 40%' },
+  'Lucia Caminos': { file: 'lucia-caminos', alt: 'Lucia Caminos a bordo piscina con un cocktail', page: 'lucia', focus: '50% 45%' },
+  'Boobie Ike': { file: 'boobie-ike', alt: 'Boobie Ike in primo piano con catene d\'oro e un drink', page: 'boobie', focus: '75% 40%' },
+  'Dre\'Quan Priest': { file: 'dre-quan-priest', alt: 'Dre\'Quan Priest in una discoteca, braccia incrociate', page: 'drequan', focus: '65% 45%' },
+  'Real Dimez': { file: 'real-dimez', alt: 'Bae-Luxe e Roxy, le Real Dimez, in studio di registrazione', page: 'dimez', focus: '30% 45%' },
+  'Raul Bautista': { file: 'raul-bautista', alt: 'Raul Bautista al telefono con occhiali da vista', page: 'raul', focus: '60% 40%' },
+  'Brian Heder': { file: 'brian-heder', alt: 'Brian Heder appoggiato al finestrino di un\'auto con occhiali da sole verdi', page: 'brian', focus: '40% 35%' },
+  'Cal': { file: 'cal', alt: 'Cal Hampton con camicia hawaiana e mazza da minigolf', page: 'cal', focus: '65% 35%' },
+}
+
+export const noImageNote =
+  'Nessuna immagine ufficiale pubblicata da Rockstar per questo personaggio: segnaposto al suo posto. La aggiungeremo se uscirà materiale utilizzabile.'
 
 type Raw = Omit<WikiEntry, 'slug'>
 
@@ -243,4 +272,12 @@ const glossario: Raw[] = [
 
 const raw: Raw[] = [...personaggi, ...gang, ...veicoliStory, ...veicoliCheat, ...glossario]
 const slugs = uniqueSlugs(raw.map((r) => r.name))
-export const wiki: WikiEntry[] = raw.map((r, i) => ({ ...r, slug: slugs[i] }))
+export const wiki: WikiEntry[] = raw.map((r, i) => {
+  const d = imageDefs[r.name]
+  const image: WikiImage | undefined = d
+    ? { file: d.file, alt: d.alt, focus: d.focus, page: d.page }
+    : undefined
+  return { ...r, slug: slugs[i], image }
+})
+
+export const wikiImagePage = (img: WikiImage) => `${RS_PAGE}/${img.page}`

@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url)
   if (url.origin !== location.origin) return
 
-  if (url.pathname.startsWith('/tiles/') || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/')) {
+  if (url.pathname.startsWith('/tiles/') || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/img/')) {
     const name = url.pathname.startsWith('/tiles/') ? TILES : STATIC
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => put(name, req, res))))
     return

@@ -24,7 +24,7 @@ import { chapters, sideMissions, storyMissions } from '../data/missions'
 import { gradeMeta, trophies } from '../data/trophies'
 import { phaseInfo, rarityLabel, trophyExtras } from '../data/trophyMeta'
 import { walkthroughs } from '../data/walkthroughs'
-import { wiki, wikiCats } from '../data/wiki'
+import { noImageNote, wiki, wikiCats, wikiImageCredit, wikiImagePage, type WikiEntry } from '../data/wiki'
 import { usePersistedSet } from '../hooks/usePersisted'
 import { Link } from '../router'
 import { metaFor } from '../routes'
@@ -536,6 +536,61 @@ export function RegionPage({ id }: { id: string }) {
   )
 }
 
+const imgUrl = (file: string, small = false) => `${import.meta.env.BASE_URL}img/wiki/${file}${small ? '-sm' : ''}.webp`
+
+function WikiPlaceholder({ name }: { name: string }) {
+  return (
+    <svg viewBox="0 0 160 90" role="img" aria-label={`Segnaposto per ${name}`} preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="wp-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#0f2a40" />
+          <stop offset="1" stopColor="#2a1736" />
+        </linearGradient>
+      </defs>
+      <rect width="160" height="90" fill="url(#wp-g)" />
+      <circle cx="80" cy="36" r="15" fill="rgba(160,226,232,0.16)" />
+      <path d="M46 90c2-22 16-32 34-32s32 10 34 32z" fill="rgba(160,226,232,0.16)" />
+    </svg>
+  )
+}
+
+function WikiFigure({ w }: { w: WikiEntry }) {
+  if (w.cat !== 'personaggi') return null
+  const img = w.image
+  return (
+    <figure className={`wiki-figure${img ? '' : ' is-placeholder'}`}>
+      {img ? (
+        <img
+          src={imgUrl(img.file)}
+          srcSet={`${imgUrl(img.file, true)} 480w, ${imgUrl(img.file)} 1200w`}
+          sizes="(max-width: 900px) 100vw, 720px"
+          width={1200}
+          height={675}
+          alt={img.alt}
+          style={{ objectPosition: img.focus }}
+          loading="eager"
+          decoding="async"
+        />
+      ) : (
+        <WikiPlaceholder name={w.name} />
+      )}
+      <figcaption>
+        {img ? (
+          <>
+            Immagine: {wikiImageCredit.owner}, dalla{' '}
+            <a href={wikiImagePage(img)} target="_blank" rel="noreferrer noopener">
+              scheda ufficiale del personaggio
+            </a>
+            . <span className="muted">{wikiImageCredit.note}</span>
+          </>
+        ) : (
+          noImageNote
+        )}
+      </figcaption>
+    </figure>
+  )
+}
+
 export function WikiIndex() {
   const meta = metaFor({ name: 'wiki' })
   return (
@@ -548,7 +603,15 @@ export function WikiIndex() {
             {wiki
               .filter((w) => w.cat === k)
               .map((w) => (
-                <Link key={w.slug} to={wikiPath(w)}>
+                <Link key={w.slug} to={wikiPath(w)} className={k === 'personaggi' ? 'has-thumb' : undefined}>
+                  {k === 'personaggi' &&
+                    (w.image ? (
+                      <img src={imgUrl(w.image.file, true)} width={480} height={270} alt="" loading="lazy" decoding="async" style={{ objectPosition: w.image.focus }} />
+                    ) : (
+                      <span className="thumb-ph" aria-hidden="true">
+                        {w.name.slice(0, 1)}
+                      </span>
+                    ))}
                   <b>{w.name}</b>
                   <span>{w.summary.slice(0, 96)}…</span>
                 </Link>
@@ -566,6 +629,7 @@ export function WikiPage({ slug }: { slug: string }) {
   const meta = metaFor({ name: 'wiki-voce', slug })
   return (
     <EntityShell meta={meta} kicker={`Wiki · ${wikiCats[w.cat].label}`} title={w.name} lead={w.summary} badges={<SourceBadge kind={w.src} />}>
+      <WikiFigure w={w} />
       {w.facts && (
         <section>
           <h2>Da sapere</h2>
