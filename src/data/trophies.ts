@@ -1,0 +1,625 @@
+export type Grade = 'platino' | 'oro' | 'argento' | 'bronzo'
+
+export type TrophyCategory =
+  | 'Storia'
+  | 'Personaggi'
+  | 'Attività'
+  | 'Crimine'
+  | 'Raccolte'
+  | 'Esplorazione'
+  | 'Segreti'
+  | 'Progressi'
+
+export interface Trophy {
+  id: string
+  name: string
+  grade: Grade
+  gs: number
+  hidden: boolean
+  category: TrophyCategory
+  orig: string
+  desc: string
+  howTo: string
+}
+
+type T = Omit<Trophy, 'id'>
+
+const list: T[] = [
+  {
+    name: 'Vice Got a Price!',
+    grade: 'platino',
+    gs: 0,
+    hidden: false,
+    category: 'Progressi',
+    orig: "Congratulations! You're a Leonida Legend.",
+    desc: 'Congratulazioni! Sei una leggenda di Leonida.',
+    howTo:
+      "Si sblocca ottenendo tutti gli altri 54 trofei. Tutto è in singolo giocatore: niente trofei online o DLC, una sola partita basta. Su Xbox lo stesso obiettivo è il risultato \"Mythic\" da 0G. Il grosso del tempo va nel 100% di «A Long Road».",
+  },
+  {
+    name: 'Just Like Paradise',
+    grade: 'bronzo',
+    gs: 5,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete Gone Fishing.',
+    desc: 'Completa «Gone Fishing».',
+    howTo: 'Missione del Capitolo 1, tra le prime del gioco. Non si può mancare.',
+  },
+  {
+    name: 'Paradise Lost',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete Chapter 1.',
+    desc: 'Completa il Capitolo 1.',
+    howTo: 'Compare appena inizi la prima missione del Capitolo 2, «What\'s in the Bag?».',
+  },
+  {
+    name: 'T**s Ass Drug Money',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete Chapter 2.',
+    desc: 'Completa il Capitolo 2.',
+    howTo: 'Arriva all\'inizio del Capitolo 3, dopo «Welcome to Vice City».',
+  },
+  {
+    name: 'Vice City, Baby!',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete Chapter 3.',
+    desc: 'Completa il Capitolo 3.',
+    howTo: 'Compare dopo le prime due missioni del Capitolo 4, «Ocean Beach» e «Another Life».',
+  },
+  {
+    name: 'Top Of The World, Ma',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete Chapter 4.',
+    desc: 'Completa il Capitolo 4.',
+    howTo: 'Storia: non si può mancare.',
+  },
+  {
+    name: 'You Gotta Know When to Get Off',
+    grade: 'oro',
+    gs: 50,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete the final mission.',
+    desc: 'Completa la missione finale.',
+    howTo:
+      'Finisci l\'ultima missione della storia. Dopo i titoli di coda il mondo libero continua, così puoi recuperare tutto il resto. Nessun trofeo dipende da come giochi una missione.',
+  },
+  {
+    name: 'Trust',
+    grade: 'bronzo',
+    gs: 10,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete Breakfast Run.',
+    desc: 'Completa «Breakfast Run».',
+    howTo: 'Missione del Capitolo 2.',
+  },
+  {
+    name: 'Break the Bank',
+    grade: 'bronzo',
+    gs: 25,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete The Cartel Heist.',
+    desc: 'Completa «The Cartel Heist».',
+    howTo: 'Ultima missione del Capitolo 3.',
+  },
+  {
+    name: 'Family Matters',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: true,
+    category: 'Storia',
+    orig: "Complete Child's Play.",
+    desc: 'Completa «Child\'s Play».',
+    howTo: 'Missione del Capitolo 4.',
+  },
+  {
+    name: 'DWNFALL',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete Headliners.',
+    desc: 'Completa «Headliners».',
+    howTo: 'Missione del Capitolo 4.',
+  },
+  {
+    name: 'Hi-Jacked',
+    grade: 'bronzo',
+    gs: 25,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete VCIA Takedown.',
+    desc: 'Completa «VCIA Takedown».',
+    howTo: 'Missione del Capitolo 4.',
+  },
+  {
+    name: 'Snow Storm',
+    grade: 'bronzo',
+    gs: 25,
+    hidden: true,
+    category: 'Storia',
+    orig: 'Complete Operation Savage Glory.',
+    desc: 'Completa «Operation Savage Glory».',
+    howTo: 'Missione del Capitolo 5.',
+  },
+  {
+    name: 'A Long Road',
+    grade: 'oro',
+    gs: 100,
+    hidden: false,
+    category: 'Progressi',
+    orig: 'Attain 100% Completion.',
+    desc: 'Raggiungi il 100% di completamento.',
+    howTo:
+      'Il più duro. La lista del 100% è in Progressi > Statistiche > Completamento 100% e compare dopo la storia; ciò che hai fatto prima conta già e nulla è mancabile. Servono per intero: tutte le rapine (8 caveau, 39 operazioni di gang), scoperte subacquee, ori in tutti i poligoni, corse con droni e i 15 Target Deck di Bret. Solo in parte: 100 missioni opzionali, 200 scansioni veicoli su 277, 100 studi animali su 255, 15 meditazioni su 18, 70 sfide su 80, 300 acrobazie, 100 scansioni WAiNK.',
+  },
+  {
+    name: 'Cunning Stunts',
+    grade: 'argento',
+    gs: 40,
+    hidden: false,
+    category: 'Esplorazione',
+    orig: 'Complete 250 Stunts.',
+    desc: 'Completa 250 acrobazie.',
+    howTo:
+      '250 delle 397 acrobazie, in qualsiasi mix: 130 salti, 202 voli sotto i ponti, 40 voli con coltello e 25 base jump. Volare sotto i ponti è il modo più rapido; la sfida opzionale non serve. Il 100% ne chiede 300.',
+  },
+  {
+    name: 'Master of None',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: false,
+    category: 'Attività',
+    orig: 'Try each type of activity once.',
+    desc: 'Prova una volta ogni tipo di attività.',
+    howTo:
+      'Nove tipi: pesca, caccia, golf, poligono di tiro, biliardo, basket (un canestro), un gioco arcade, vincere una corsa (auto, sfida o gara con drone Top Fun) e un\'acrobazia. Progressi > Attività mostra cosa manca.',
+  },
+  {
+    name: 'The Shootist',
+    grade: 'argento',
+    gs: 40,
+    hidden: false,
+    category: 'Attività',
+    orig: 'Earn a gold medal in all Shooting Range challenges.',
+    desc: 'Ottieni la medaglia d\'oro in tutte le sfide dei poligoni di tiro.',
+    howTo: '42 ori in 12 poligoni. I poligoni alzano anche il livello Focus, utile per «Gunslinger».',
+  },
+  {
+    name: 'Top Fun',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: false,
+    category: 'Attività',
+    orig: 'Win a Top Fun Drone Race at every location.',
+    desc: 'Vinci una gara con drone Top Fun in ogni location.',
+    howTo:
+      'Una vittoria in ciascuna delle 14 location basta qui, ma il 100% chiede tutte le 42 gare: conviene finirle mentre sei lì.',
+  },
+  {
+    name: 'Earn Cash, Not Kudos',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: false,
+    category: 'Attività',
+    orig: 'Win 20 different races.',
+    desc: 'Vinci 20 corse diverse.',
+    howTo: 'Ce ne sono 40: rivincere la stessa corsa non conta.',
+  },
+  {
+    name: 'Baited My Tackle',
+    grade: 'bronzo',
+    gs: 10,
+    hidden: false,
+    category: 'Attività',
+    orig: 'Beat Cal in a fishing challenge.',
+    desc: 'Batti Cal in una sfida di pesca.',
+    howTo:
+      'Dopo aver conosciuto Cal nella missione del Capitolo 1 «Feng Shui», ti scrive e segna un punto di pesca con un\'icona viola. Gioca le sue sfide e battilo.',
+  },
+  {
+    name: 'Stick Fiddler',
+    grade: 'bronzo',
+    gs: 10,
+    hidden: false,
+    category: 'Attività',
+    orig: 'Complete an arcade game.',
+    desc: 'Completa un gioco arcade.',
+    howTo:
+      'Arriva alla fine di un qualsiasi arcade. Tre (Tenebrae Lux, Street Trash III, Time Jackers Rewind) sono sulla TV di casa; il quarto, Bang For Your Buck, è sui cabinati in giro per Leonida.',
+  },
+  {
+    name: 'Road to Rehabilitation',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: true,
+    category: 'Personaggi',
+    orig: 'Complete the final mission for Andy.',
+    desc: 'Completa l\'ultima missione di Andy.',
+    howTo:
+      'Missioni solo con Lucia, dal Capitolo 3 quando Andy le manda un indirizzo a Belville. Cinque in ordine: Climbing the Cellerichain, Pay the Cellerica Fee, Peach!, Read the Label, Puff Puff Pass. L\'ultima dà il trofeo; restano disponibili dopo la storia.',
+  },
+  {
+    name: 'This Was No Boat Accident',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: true,
+    category: 'Personaggi',
+    orig: 'Complete the final mission for Kenton.',
+    desc: 'Completa l\'ultima missione di Kenton.',
+    howTo:
+      'Kenton (icona KR verde a Key Lento) ti ingaggia nel Capitolo 1 per recuperare il tesoro di 7 relitti: immergiti sui forzieri viola e scava con il metal detector. Sparisce dopo il Capitolo 1 e ti riscrive più avanti. Progressi > Raccolte > Tesori di Kenton.',
+  },
+  {
+    name: 'The Lone Rider',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: true,
+    category: 'Personaggi',
+    orig: 'Complete the final mission for Billy.',
+    desc: 'Completa l\'ultima missione di Billy.',
+    howTo:
+      'I cinque lavori di Billy partono al Thrillbilly Mudclub, Kelly County, dopo «Coffee Break» (Capitolo 2). Il quinto, «Hometown Heroes», dà il trofeo e resta disponibile dopo la storia.',
+  },
+  {
+    name: 'Strangers & Freaks',
+    grade: 'argento',
+    gs: 30,
+    hidden: false,
+    category: 'Personaggi',
+    orig: 'Complete 8 mission strands for strangers across the state of Leonida.',
+    desc: 'Completa 8 filoni di missioni di sconosciuti in tutto lo stato di Leonida.',
+    howTo:
+      'Servono tutti e 8 i filoni: Kirk (Skunk Ape, 3), Kyle (3), Alvan e i turisti scomparsi (2), Yago (4), Pilot Pete (5), Dr. Merle (1), Freddie (1) e Papa Audacity (6). Moses, Tyrone, Yasmani, Andy, Billy ed Eddie non contano. Nessuno serve per il 100%.',
+  },
+  {
+    name: 'Supply & Demand',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: true,
+    category: 'Personaggi',
+    orig: 'Complete the final mission for Randy.',
+    desc: 'Completa l\'ultima missione di Randy.',
+    howTo:
+      'La lista dei desideri di Randy si apre dopo la missione del Capitolo 3 che ti dà il Key Cloner. Consegna le 16 auto sportive al suo garage a ovest di Vice City. Scansionale con l\'app WAiNK; i vialetti degli hotel a Vice Beach e Ocean Beach sono i posti migliori. Più sono in buone condizioni, più pagano. L\'ultima consegna è «Delivery Day».',
+  },
+  {
+    name: 'Spin On This!',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: true,
+    category: 'Personaggi',
+    orig: 'Complete the final mission for Tyrone.',
+    desc: 'Completa l\'ultima missione di Tyrone.',
+    howTo:
+      'Solo Jason. Dopo «Here, Kitty Kitty» (Capitolo 3) Tyrone ti fa distruggere i laboratori sintetici segnati in viola a Vice City. Il lavoro finale è «Shut Down the Labs».',
+  },
+  {
+    name: 'Positive Mental Attitude',
+    grade: 'bronzo',
+    gs: 10,
+    hidden: false,
+    category: 'Raccolte',
+    orig: 'Meditate at every spot across Leonida.',
+    desc: 'Medita in ogni punto di Leonida.',
+    howTo:
+      'Porta il contatore a 18: meditare con Jason e Lucia insieme in un punto vale doppio, e l\'ultimo richiede entrambi (possibile dopo «Coffee Break»). Non è mancabile: la meditazione del Capitolo 1 a casa di Jason non serve. Progressi > Raccolte > Esplorazione > Meditazioni.',
+  },
+  {
+    name: 'Fair Game',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: true,
+    category: 'Personaggi',
+    orig: 'Hunt a unique animal for Bret.',
+    desc: 'Caccia un animale unico per Bret.',
+    howTo:
+      'Le missioni di caccia di Bret partono dopo «Coffee Break» (Capitolo 2) con «Veteran Hunted» a Lummox County. Caccia gli animali dei suoi Target Deck (icone viola) e portali come Jason: basta un animale unico degli ultimi tre mazzi (pantera Snapmatic, coyote o volpe bianca). Il 100% richiede comunque tutti i 15 Target Deck.',
+  },
+  {
+    name: "Don't Touch My Deck",
+    grade: 'argento',
+    gs: 30,
+    hidden: false,
+    category: 'Raccolte',
+    orig: 'Complete 3 Collectible Card sets.',
+    desc: 'Completa 3 set di carte collezionabili.',
+    howTo: 'Bastano 3 set qualsiasi, non tutti e 18. Progressi > Raccolte mostra l\'avanzamento.',
+  },
+  {
+    name: 'You WAiNKer!',
+    grade: 'argento',
+    gs: 30,
+    hidden: false,
+    category: 'Raccolte',
+    orig: 'WAiNK It at 100 locations.',
+    desc: 'Usa WAiNK in 100 luoghi.',
+    howTo:
+      'Scansiona 100 punti con l\'app WAiNK (tieni premuto Su sulla croce direzionale, poi R1 / RB): contano 31 Monumenti, 35 Curiosità, 23 Sculture e i tag No Flusher.',
+  },
+  {
+    name: 'One Last Thing',
+    grade: 'bronzo',
+    gs: 5,
+    hidden: false,
+    category: 'Attività',
+    orig: 'Complete 50 Challenges.',
+    desc: 'Completa 50 sfide.',
+    howTo: '50 delle 80 sfide (Progressi > Sfide). Molte si completano da sole giocando; il 100% ne chiede 70.',
+  },
+  {
+    name: 'Hot Together',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: false,
+    category: 'Crimine',
+    orig: 'Lose a 4 star Wanted Level with your partner and escape the heat.',
+    desc: 'Perdi un livello di ricercato a 4 stelle con il tuo partner e sfuggi alla caccia.',
+    howTo:
+      'Possibile dopo «Coffee Break». Chiama il partner, ottieni 4 stelle e scappa: conta solo quando sei fuori dalla zona rossa. Il tunnel ferroviario a nord di Ambrosia, in Kelly County, semina bene polizia ed elicotteri. I caveau danno sempre 4 stelle.',
+  },
+  {
+    name: 'Retail Therapy',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: false,
+    category: 'Crimine',
+    orig: 'Rob 3 shops back-to-back with your partner without losing your Wanted Level.',
+    desc: 'Rapina 3 negozi di fila con il tuo partner senza perdere il livello di ricercato.',
+    howTo:
+      'Resta ricercato (luci rosse e blu) e rapina 3 negozi di fila: arriva con armatura, bombe adesive e oggetti curativi. Le 3 gioiellerie a nord di Vice City (dopo i lavori di Yasmani, Capitolo 3) sono vicine. Il trofeo può arrivare dopo circa 30 secondi; se no, rapina un quarto negozio.',
+  },
+  {
+    name: 'Whip It Good',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: false,
+    category: 'Raccolte',
+    orig: 'Discover 100 vehicles.',
+    desc: 'Scopri 100 veicoli.',
+    howTo: 'Scansiona 100 veicoli diversi con WAiNK, senza doverli guidare: basta stare vicino a una strada trafficata. Il 100% ne vuole 200 modelli base.',
+  },
+  {
+    name: 'Gunslinger',
+    grade: 'bronzo',
+    gs: 10,
+    hidden: false,
+    category: 'Crimine',
+    orig: 'Take down 5 enemies in a single use of Combat Focus.',
+    desc: 'Abbatti 5 nemici con un solo utilizzo del Focus di combattimento.',
+    howTo:
+      'Premi entrambe le levette mentre miri. Dura pochi secondi: riempi prima il Focus (mangia, bevi o lavati a casa) e usa un fucile d\'assalto. I teppisti delle operazioni di gang vanno bene; polizia, soldati e civili non contano.',
+  },
+  {
+    name: 'Catch Me If You Can',
+    grade: 'bronzo',
+    gs: 10,
+    hidden: true,
+    category: 'Segreti',
+    orig: 'Make an unscheduled departure at VCIA.',
+    desc: 'Effettua una partenza non programmata al VCIA.',
+    howTo:
+      'Al VCIA ruba uno dei grandi jet fermi a un gate con il pontile (quelli parcheggiati in pista non contano), fai retromarcia, decolla e allontanati di circa 1 km. I gate E3 ed E4 sono i più facili.',
+  },
+  {
+    name: 'Challenging Tank',
+    grade: 'bronzo',
+    gs: 10,
+    hidden: true,
+    category: 'Segreti',
+    orig: 'Kinda hot in these Rhinos.',
+    desc: '«Fa un po\' caldo in questi Rhino.»',
+    howTo:
+      'Ruba un carro armato dalla Mile Zero Air Station, sull\'isola a sud-ovest di Mariana County (i carri sono all\'estremità sud della base), ed elimina nemici dall\'interno finché il trofeo non compare.',
+  },
+  {
+    name: 'Sneakthief',
+    grade: 'bronzo',
+    gs: 10,
+    hidden: false,
+    category: 'Crimine',
+    orig: 'Rob a jewelry store without being detected.',
+    desc: 'Rapina una gioielleria senza essere scoperto.',
+    howTo:
+      'I lavori di Yasmani (Capitolo 3) ti danno la Snap Gun: usala sulla porta sul retro (sfondarla fa scattare l\'allarme), trova il biglietto col codice della cassaforte e svuotala senza farti vedere. Richardson Jewelry & Diamonds a Vice City funziona bene.',
+  },
+  {
+    name: 'Maximum Withdrawal',
+    grade: 'argento',
+    gs: 40,
+    hidden: false,
+    category: 'Crimine',
+    orig: 'Rob 5 Bank Vaults and escape.',
+    desc: 'Rapina 5 caveau bancari e scappa.',
+    howTo:
+      'I caveau si aprono con la missione opzionale del Capitolo 4 «That\'s Where The Money Is…»: segui un furgone blindato fino alla banca ed entra nel caveau mentre è aperto. Il bottino è troppo pesante per uno solo: passa una borsa al partner. Danno sempre 4 stelle: scappa con una moto veloce, poi cambia veicolo. Qui bastano 5 su 8; il 100% li chiede tutti (fino a 205.000 $ l\'uno). Yasmani vende soffiate sui furgoni a 10.000 $.',
+  },
+  {
+    name: 'A Classic Blitz Play',
+    grade: 'bronzo',
+    gs: 10,
+    hidden: false,
+    category: 'Crimine',
+    orig: 'Rob an Armored Truck and escape.',
+    desc: 'Rapina un furgone blindato e scappa.',
+    howTo:
+      'Anche un caveau conta, se poi esci dalla zona rossa o raggiungi un Pay \'n\' Spray. Altrimenti blocca un furgone, metti una bomba adesiva sulle porte posteriori, falle saltare e scappa.',
+  },
+  {
+    name: 'The Goodtime State',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: false,
+    category: 'Esplorazione',
+    orig: 'Explore all of Leonida.',
+    desc: 'Esplora tutta Leonida.',
+    howTo: 'Togli la nebbia da tutta la mappa. Il modo più veloce è in aereo, sorvolando ogni zona scura.',
+  },
+  {
+    name: 'Pest Control',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: false,
+    category: 'Crimine',
+    orig: 'Rob an Illegal Operation belonging to each gang.',
+    desc: 'Rapina un\'operazione illegale di ciascuna gang.',
+    howTo:
+      'Una operazione (icone gialle sulla mappa) per ciascuna delle 9 gang; Progressi > Gang tiene il conto. Il 100% le vuole tutte e 39.',
+  },
+  {
+    name: 'In The Beginning…',
+    grade: 'bronzo',
+    gs: 5,
+    hidden: true,
+    category: 'Segreti',
+    orig: 'Enjoy a cocktail with a view on Ocean Beach.',
+    desc: 'Goditi un cocktail con vista su Ocean Beach.',
+    howTo: 'All\'Ocean View Rooftop Bar di Ocean Beach ordina una Apple Martini e bevila in piedi accanto al bancone.',
+  },
+  {
+    name: 'Capital Offense',
+    grade: 'bronzo',
+    gs: 5,
+    hidden: true,
+    category: 'Segreti',
+    orig: 'Smash your way out of a vehicle showroom in classic style.',
+    desc: 'Sfonda l\'uscita di un autosalone in grande stile.',
+    howTo:
+      'Conta solo la Banshee blu esposta nell\'autosalone a sud di Vice City. Serve il Key Cloner (missione «Clonin\' Keys, Makin\' Gs»). Sali, esci dritto attraverso la vetrata e continua: il trofeo compare dopo qualche secondo.',
+  },
+  {
+    name: "Let's Go Bowling",
+    grade: 'bronzo',
+    gs: 5,
+    hidden: true,
+    category: 'Segreti',
+    orig: "Follow-through at the Kolt & Associates' bowling alley.",
+    desc: 'Colpo di grazia al bowling di Kolt & Associates.',
+    howTo:
+      'Il Kingpin Bowling di Port Gellhorn è un\'operazione di gang, segnalata da «Hit Kingpin Bowling» (Capitolo 2). Prendi i tre oggetti di valore: l\'orologio di lusso nell\'ufficio a sud-est, lo shotgun Gutterball Moreland 850 sul tavolo a nord-est e la cassaforte nel corridoio a nord-est (porta bombe adesive). Il trofeo compare quando perdi la polizia.',
+  },
+  {
+    name: 'Personal Best',
+    grade: 'bronzo',
+    gs: 5,
+    hidden: true,
+    category: 'Segreti',
+    orig: 'A partnership with mass appeal.',
+    desc: '«Un\'unione di grande richiamo.»',
+    howTo:
+      'Porta al massimo la Forza di Jason e Lucia (menu pausa, Jason & Lucia > Forza). Allenati nelle palestre (Mappa > Attività) con il partner: allenare uno allena anche l\'altro. Dopo la storia puoi allenarti anche a casa.',
+  },
+  {
+    name: 'Actions Speak Louder',
+    grade: 'bronzo',
+    gs: 5,
+    hidden: true,
+    category: 'Segreti',
+    orig: 'Choices made (for better or worse).',
+    desc: '«Scelte fatte (nel bene o nel male).»',
+    howTo:
+      '500 azioni che cambiano il tuo Profilo Criminale. Arriva quasi da solo: attiva le notifiche del profilo in Impostazioni > UI per vedere il conteggio. Evita il profilo «Irredeemable»: è permanente.',
+  },
+  {
+    name: 'Bad Luck, I Guess',
+    grade: 'bronzo',
+    gs: 5,
+    hidden: true,
+    category: 'Segreti',
+    orig: "Second time's the charm.",
+    desc: '«Alla seconda va meglio.»',
+    howTo:
+      'Dopo «Credit Check» (Capitolo 3) torna ai Payday Loans di Little Cuba da sola come Lucia: elimina la sicurezza, prendi i contanti dai 3 cassetti e scappa a piedi (in auto non conta). Il trofeo compare dopo una breve pausa.',
+  },
+  {
+    name: 'The Truth Is Out There',
+    grade: 'bronzo',
+    gs: 5,
+    hidden: true,
+    category: 'Segreti',
+    orig: 'What the hell just happened?',
+    desc: '«Che diavolo è appena successo?»',
+    howTo:
+      'Easter egg UFO in Kelly County. Vai da solo dopo le 2 di notte (tempo di gioco) sulla strada a nord-ovest dello Starlet Motel e cerca un\'auto ferma con le luci lampeggianti. Segui il sentiero nel bosco, raggiungi l\'UFO e riporta la donna rapita alla sua auto. L\'evento non compare sempre: allontanati e riprova.',
+  },
+  {
+    name: 'Ten Pin',
+    grade: 'bronzo',
+    gs: 5,
+    hidden: true,
+    category: 'Segreti',
+    orig: "Bowl 'em over with a melee drive-by.",
+    desc: 'Falli cadere come birilli con un drive-by in mischia.',
+    howTo: 'Su qualsiasi moto, prendi a calci 10 pedoni in 60 secondi (Quadrato / X mentre guidi). Le strade trafficate di Vice City o Ocean Beach vanno bene.',
+  },
+  {
+    name: 'Dime on the Dollar',
+    grade: 'bronzo',
+    gs: 20,
+    hidden: false,
+    category: 'Crimine',
+    orig: 'Earn $250,000 laundering Marked Bills through your contacts.',
+    desc: 'Guadagna 250.000 $ riciclando banconote segnate tramite i tuoi contatti.',
+    howTo:
+      '«Credit Check» (Capitolo 3) ti dà il Dye Pack Jammer. Rapina banche e Payday Loans, poi vendi le banconote ai ricettatori: Yasmani a Vice City paga di più. È un totale progressivo, quindi le rapine per il 100% bastano.',
+  },
+  {
+    name: 'Treat Yo Self',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: false,
+    category: 'Progressi',
+    orig: 'Spend $100,000 across all shops.',
+    desc: 'Spendi 100.000 $ in tutti i negozi.',
+    howTo: 'Totale progressivo su ogni tipo di negozio. Armi, modifiche auto e tatuaggi lo consumano più in fretta.',
+  },
+  {
+    name: 'Little Boxes',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: false,
+    category: 'Progressi',
+    orig: 'Purchase all garage properties.',
+    desc: 'Acquista tutte le proprietà di tipo garage.',
+    howTo:
+      'Compra gli 8 garage in vendita nell\'app Vice City Real Estate (disponibile dopo «Daily Driver», Capitolo 2), circa 160.000 $ in totale. I 4 garage regalati dalla storia non contano.',
+  },
+  {
+    name: 'On the Spot',
+    grade: 'bronzo',
+    gs: 15,
+    hidden: false,
+    category: 'Progressi',
+    orig: 'Register 10 vehicles to the Scooter Bros app.',
+    desc: 'Registra 10 veicoli con l\'app Scooter Bros.',
+    howTo:
+      'La missione di Moses del Capitolo 2 ti dà l\'app. Porta veicoli rubati al suo garage a Port Gellhorn, riverniciali e registrali. All\'inizio accetta solo auto senza localizzatore; dal Capitolo 3 anche i veicoli tracciati passando da un Pay \'n\' Spray. Serve spazio garage libero e ogni registrazione costa: usa auto e moto economiche.',
+  },
+]
+
+export const trophies: Trophy[] = list.map((t, i) => ({
+  ...t,
+  id: `t${String(i + 1).padStart(2, '0')}`,
+}))
+
+export const gradeMeta: Record<Grade, { label: string; color: string }> = {
+  platino: { label: 'Platino', color: 'var(--c-platinum)' },
+  oro: { label: 'Oro', color: 'var(--c-gold)' },
+  argento: { label: 'Argento', color: 'var(--c-silver)' },
+  bronzo: { label: 'Bronzo', color: 'var(--c-bronze)' },
+}
