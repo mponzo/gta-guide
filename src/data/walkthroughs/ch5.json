@@ -1,0 +1,193 @@
+[
+  {
+    "n": 88,
+    "titolo": "Bird in the Hand",
+    "sblocco": "È la prima missione del capitolo 5: parte la mattina dopo l'ultima missione del capitolo 4, nell'attico di Gallo. Non servono preparativi particolari.",
+    "obiettivi": [
+      "Cambiati all'armadio e raggiungi la palestra per l'incontro con la squadra.",
+      "Sali sull'elicottero e sorvola la base della Guardia Costiera: osserva tutti i punti evidenziati prima di proseguire.",
+      "Come Jason, pilota fino al ponte a ovest di Vice City e segui il GPS verso il punto d'incontro vicino a Key Lento.",
+      "Lanciati con il paracadute e atterra sulla barca, poi guidala fino al punto indicato a sud della base militare.",
+      "Infiltrati di notte seguendo Vinny: usa la visione notturna e taglia la grata per entrare dalle fogne.",
+      "Come Lucia, apri i portoni dell'hangar dal pannello di controllo e difendi l'elicottero finché non è pronto.",
+      "In volo, passa a Jason e abbatti i caccia con il lanciarazzi: aggancia il bersaglio finché l'indicatore diventa rosso, poi spara."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Durante la ricognizione aerea, controlla che ogni punto evidenziato sia stato esaminato: la missione non va avanti finché non li hai visti tutti.",
+      "Cerca di atterrare direttamente sulla barca per non dover nuotare.",
+      "Elimina in fretta i soldati che entrano nell'hangar: se attaccano l'elicottero, si danneggia inutilmente.",
+      "Le armi normali fanno poco contro i caccia: usa il lanciarazzi quando il gioco ti passa il controllo di Jason."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-bird-in-the-hand-walkthrough/"},
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-chapter-5-walkthrough/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 89,
+    "titolo": "Taking Liberties",
+    "sblocco": "Si avvia subito dopo «Bird in the Hand». Non richiede preparazione.",
+    "obiettivi": [
+      "Raggiungi a piedi la spa, che si trova allo stesso piano della palestra dell'attico.",
+      "Incontra Giorgio e segui la scena fino alla fine."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "È una missione breve, senza combattimenti e senza possibilità di fallire.",
+      "Usa i pochi minuti per sistemare equipaggiamento e munizioni: la missione successiva può essere impegnativa."
+    ],
+    "errori": [],
+    "durata": "circa 7 min",
+    "fonti": [
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-chapter-5-walkthrough/"},
+      {"nome": "VGC (indice walkthrough)", "url": "https://www.videogameschronicle.com/guide/grand-theft-auto-6-complete-walkthrough-hub/"}
+    ],
+    "confidenza": "media"
+  },
+  {
+    "n": 90,
+    "titolo": "VC Baby",
+    "sblocco": "Si apre insieme a «Doggie Bag» dopo «Taking Liberties». L'ordine tra le due è libero, ma «Operation Savage Glory» richiede di averle finite entrambe.",
+    "obiettivi": [
+      "Segui Mattia fino al punto in cui il gioco ti chiede se aiutarlo o rifiutare.",
+      "Se aiuti, resta vicino a lui e aspetta che Lucia distragga Dardan, poi prendi la chiave elettronica.",
+      "Torna da Mattia, scendi in garage e prendi un'auto qualsiasi.",
+      "Guida fino all'ospedale e seguilo dentro per concludere.",
+      "Al termine, raggiungi Vinny per proseguire verso la missione successiva."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Offrire o rifiutare aiuto a Mattia: rifiutare accorcia la missione a pochi minuti. Le fonti non hanno confermato effetti concreti sul resto del gioco."
+    ],
+    "consigli": [
+      "Qualunque risposta dai, la missione porta comunque a «Operation Savage Glory»: non c'è una scelta sbagliata.",
+      "Se aiuti, ti basta un'auto qualsiasi del garage: non perdere tempo a cercare un modello specifico.",
+      "Puoi giocarla prima o dopo «Doggie Bag»."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-chapter-5-walkthrough/"},
+      {"nome": "GTA6 Walkthrough", "url": "https://gta6walkthrough.org/walkthrough/chapter-5-walkthrough/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 91,
+    "titolo": "Doggie Bag",
+    "sblocco": "Si apre insieme a «VC Baby» dopo «Taking Liberties». Si può fare prima o dopo l'altra, ma servono entrambe per «Operation Savage Glory».",
+    "obiettivi": [
+      "Incontra Vinny e sali a bordo della nave da crociera giocando come Lucia.",
+      "Prendi l'ascensore fino al ponte più alto e cerca Rocco vicino alla pista da corsa.",
+      "Usa il biscotto che ti dà Vinny per sedare il cane, poi sollevalo.",
+      "Porta Rocco fino alla zona di atterraggio, a poppa della nave, dove arriva l'elicottero."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Vinny ti fornisce anche munizioni non letali, utili se non riesci ad avvicinarti al cane.",
+      "Appena hai preso Rocco, la polizia riempie i ponti: libera prima il percorso verso poppa.",
+      "Se hai trovato il cane ma la missione non avanza, controlla se il gioco ti chiede ancora di trasportarlo."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-chapter-5-walkthrough/"},
+      {"nome": "GTA6 Walkthrough", "url": "https://gta6walkthrough.org/walkthrough/chapter-5-walkthrough/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 92,
+    "titolo": "Operation Savage Glory",
+    "sblocco": "Richiede di aver completato sia «VC Baby» sia «Doggie Bag». Parte quando incontri Vinny.",
+    "obiettivi": [
+      "Incontra Vinny e occupati prima dell'obiettivo sul ponte: cariche, comandi e tuffo.",
+      "Passa alla nave cargo e segui Rocco fino all'area di ricerca.",
+      "Completa l'interazione con il carico indicato e aspetta l'elicottero.",
+      "Entra nella base della Guardia Costiera di notte, trova il carico sequestrato e apri la porta a serranda.",
+      "Difendi il carico mentre viene caricato sul camion.",
+      "Nella fuga, resta sulla rete di carico e usa le armi contro i mezzi che ti inseguono."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "È la missione più lunga del capitolo: fai un salvataggio manuale prima di iniziarla.",
+      "Di notte cerca le luci sulle armi dei nemici; Kevin illumina i bersagli con il faro dell'elicottero.",
+      "Nelle sezioni furtive spara a una guardia per coppia: Vinny elimina l'altra nello stesso momento.",
+      "Nella fuga il lanciagranate ha munizioni illimitate: usalo senza risparmio.",
+      "Quando Kevin avvisa di torre e treno, sposta Lucia sul lato destro della rete."
+    ],
+    "errori": [
+      "Non tornare verso il ponte mentre l'obiettivo indica ancora il carico: ti allontana dalla missione."
+    ],
+    "durata": "circa 50 min",
+    "fonti": [
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-chapter-5-walkthrough/"},
+      {"nome": "GTA6 Help Hub", "url": "https://gta6helphub.com/guides/gta-6-operation-savage-glory/"},
+      {"nome": "GTA6 Walkthrough", "url": "https://gta6walkthrough.org/walkthrough/chapter-5-walkthrough/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 93,
+    "titolo": "Protective Custody",
+    "sblocco": "Dopo «Operation Savage Glory» il mondo libero torna disponibile. La missione si avvia dall'ufficio di Abe, dopo la sua chiamata; la sua parcella è di 150.000 $ via app BuckMe.",
+    "obiettivi": [
+      "Rispondi alla chiamata di Abe e raggiungi il suo ufficio in centro.",
+      "Davanti all'ufficio scegli se procedere o rimandare.",
+      "Se procedi, segui gli obiettivi tra ufficio e attico, con cambi di personaggio tra Jason e Lucia.",
+      "Preparati: la seconda metà è un lungo scontro a fuoco, quindi arriva con salute, armi e munizioni a posto.",
+      "Quando finisce, «The End of the Road» parte subito: non cercare un'altra icona sulla mappa."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Procedere o rimandare davanti all'ufficio di Abe: rimandare ti riporta nel mondo libero, procedere porta dritto alla missione finale.",
+      "Verso la fine della missione c'è una scelta che decide se accedi alla missione finale: salva a mano prima, se vuoi provare l'altra strada."
+    ],
+    "errori": [
+      "È il punto di non ritorno del gioco: dopo aver scelto «procedere» le missioni finali si susseguono senza pause né salvataggi.",
+      "Non c'è replay delle missioni: senza un salvataggio manuale non puoi riprovare le scelte."
+    ],
+    "durata": "40 min o più",
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-protective-custody-walkthrough-should-you-proceed-or-postpone/"},
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-chapter-5-walkthrough/"},
+      {"nome": "AskPal", "url": "https://askpal.ca/walkthrough/chapter-5/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 94,
+    "titolo": "The End of the Road",
+    "sblocco": "Parte in automatico subito dopo «Protective Custody», senza tornare nel mondo libero. Prima di procedere in quella missione completa tutto ciò che ti interessa.",
+    "obiettivi": [
+      "All'inizio, equipaggiati: prendi armi, giubbotto antiproiettile ed esplosivi dal tavolo prima di partire.",
+      "Segui gli obiettivi sulla mappa: i due protagonisti si alternano e ti verrà detto quando cambiare.",
+      "Verso la fine ti troverai davanti a una scelta che determina il finale."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "La scelta finale decide quale finale vedi: salva a mano prima, se vuoi provare le alternative."
+    ],
+    "consigli": [
+      "È l'ultima occasione per scegliere le armi prima di un lungo combattimento: prendi anche esplosivi.",
+      "Fai un salvataggio manuale prima di «Protective Custody»: non c'è replay delle missioni.",
+      "Dopo i titoli di coda, la schermata «Storia completata» ti riporta nel mondo libero prima del finale, per completare il resto."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-the-end-of-the-road-walkthrough/"},
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-chapter-5-walkthrough/"},
+      {"nome": "AskPal", "url": "https://askpal.ca/walkthrough/chapter-5/"}
+    ],
+    "confidenza": "alta"
+  }
+]

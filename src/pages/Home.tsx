@@ -1,3 +1,4 @@
+import { Link } from '../router'
 import { Scene } from '../components/Scene'
 import { SourceBadge } from '../components/ui'
 import { cheats } from '../data/cheats'
@@ -6,36 +7,42 @@ import { sideMissions, storyMissions } from '../data/missions'
 import { trophies } from '../data/trophies'
 
 const stats = [
-  { n: trophies.length, l: 'trofei e risultati', h: '#/trofei' },
-  { n: storyMissions.length, l: 'missioni della storia', h: '#/missioni' },
-  { n: pois.length, l: 'luoghi sulla mappa', h: '#/mappa' },
-  { n: cheats.length, l: 'cheat catalogati', h: '#/cheat' },
+  { n: trophies.length, l: 'trofei e risultati', h: '/trofei' },
+  { n: storyMissions.length, l: 'missioni della storia', h: '/missioni' },
+  { n: pois.length, l: 'luoghi sulla mappa', h: '/mappa' },
+  { n: cheats.length, l: 'cheat catalogati', h: '/cheat' },
 ]
 
 const sections = [
   {
     no: '01',
     title: 'Trofei',
-    href: '#/trofei',
+    href: '/trofei',
     text: `Tutti i ${trophies.length} trofei PS5 e risultati Xbox con grado, Gamerscore e come sbloccarli. Segna ciò che hai fatto: il progresso resta sul tuo dispositivo.`,
   },
   {
     no: '02',
     title: 'Missioni',
-    href: '#/missioni',
+    href: '/missioni',
     text: `I cinque capitoli in ordine (${storyMissions.length} missioni) più ${sideMissions.length} filoni secondari, rapine, attività e raccolte per il 100%.`,
   },
   {
     no: '03',
     title: 'Mappa',
-    href: '#/mappa',
-    text: 'La Leonida a quadranti: le sei regioni ufficiali, città, parchi, rifugi e luoghi legati ai trofei. Filtra, cerca e apri il dettaglio.',
+    href: '/mappa',
+    text: 'La mappa ufficiale di Leonida con oltre 11.000 luoghi: banche, rifugi, poligoni, collezionabili. Filtri, ricerca, quadranti A–M e «prossimo più vicino».',
   },
   {
     no: '04',
     title: 'Cheat code',
-    href: '#/cheat',
+    href: '/cheat',
     text: `I ${cheats.length} cheat con le sequenze sulla croce direzionale note, come inserirli su PS5 e Xbox e cosa sbloccare per averli.`,
+  },
+  {
+    no: '05',
+    title: 'Wiki',
+    href: '/wiki',
+    text: 'Schede su personaggi, gang, veicoli e sistemi di gioco, con le fonti e i link a trofei e missioni.',
   },
 ]
 
@@ -52,12 +59,12 @@ export default function Home() {
           </h1>
           <p className="hero-line">Trofei, missioni, mappa e cheat per sopravvivere alla notte più luminosa dello stato.</p>
           <div className="hero-cta">
-            <a className="btn btn-primary" href="#/mappa">
+            <Link className="btn btn-primary" to="/mappa">
               Apri la mappa
-            </a>
-            <a className="btn btn-ghost" href="#/trofei">
+            </Link>
+            <Link className="btn btn-ghost" to="/trofei">
               Vai ai trofei
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -66,10 +73,10 @@ export default function Home() {
         <ul className="stats" data-reveal>
           {stats.map((s) => (
             <li key={s.l}>
-              <a href={s.h}>
+              <Link to={s.h}>
                 <strong>{s.n}</strong>
                 <span>{s.l}</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -78,19 +85,19 @@ export default function Home() {
       <section className="wrap">
         <div className="sec-head" data-reveal>
           <p className="kicker">Cosa trovi</p>
-          <h2>Quattro strumenti per Leonida</h2>
+          <h2>Gli strumenti per Leonida</h2>
         </div>
         <ol className="sec-list">
           {sections.map((s) => (
             <li key={s.no} data-reveal>
-              <a href={s.href}>
+              <Link to={s.href}>
                 <span className="no">{s.no}</span>
                 <span className="t">{s.title}</span>
                 <span className="d">{s.text}</span>
                 <span className="go" aria-hidden="true">
                   →
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ol>
@@ -105,11 +112,11 @@ export default function Home() {
         <ul className="region-strip" data-reveal>
           {regions.map((r) => (
             <li key={r.id} style={{ ['--rc' as string]: r.color }}>
-              <a href={`#/mappa?r=${r.id}`}>
+              <Link to={`/regioni/${r.id}`}>
                 <b>{r.name}</b>
                 <span>{r.tagline}</span>
                 <em>Quadrante {r.squares}</em>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -143,6 +150,9 @@ export default function Home() {
             <dd>Una sola fonte, o dati ancora contestati. Meglio provarli su un salvataggio separato.</dd>
           </div>
         </dl>
+        <p className="muted small-note" data-reveal>
+          I tuoi progressi restano su questo dispositivo: <Link to="/progressi">esportali o condividili con un link</Link>. Nessun account, nessuna pubblicità. Puoi installare il sito come app e usarlo anche offline.
+        </p>
         <p className="muted small-note" data-reveal>
           Nomi di trofei, missioni e cheat sono lasciati in inglese come nel gioco; descrizioni e consigli sono tradotti e riassunti da noi. Le posizioni sulla mappa sono stilizzate: i quadranti (es. G7) sono quelli della mappa ufficiale.
         </p>

@@ -1,0 +1,486 @@
+[
+ {
+  "n": 23,
+  "titolo": "What's in the Bag?",
+  "sblocco": "È la prima missione del capitolo: parte appena Jason e Lucia sono nel motel di Port Gellhorn, dopo la fuga dall'ospedale del capitolo precedente.",
+  "obiettivi": [
+   "Resta nella stanza del motel con Jason.",
+   "Esamina uno per uno gli oggetti contenuti nella borsa.",
+   "Prendi in mano la statuetta e usa il comando di rotazione per vedere la base.",
+   "La missione si chiude da sola dopo aver guardato tutto.",
+   "Esci dalla stanza: da qui partono Ambulance Chaser e gli altri lavori del motel."
+  ],
+  "opzionali": [
+   "Take Care of Jason: Lucia si occupa di lui nei giorni di convalescenza (compito collegato)."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Non puoi fallire: guarda con calma ogni oggetto.",
+   "Se non trovi nulla da leggere, ruota la statuetta finché vedi il fondo.",
+   "Dare la collana a Linda per l'affitto o far scadere il tempo non cambia nulla: se mancano i soldi, Lucia la cede comunque come garanzia."
+  ],
+  "errori": [],
+  "durata": "2 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 24,
+  "titolo": "Ambulance Chaser",
+  "sblocco": "Si attiva appena Lucia esce dalla stanza del motel dopo What's in the Bag?. Si può fare in qualsiasi ordine insieme a Girls' Trip e Moses.",
+  "obiettivi": [
+   "Vai al fienile vicino al motel dove è nascosta l'ambulanza della fuga.",
+   "Quando qualcuno parte con il mezzo, prendi un veicolo (il quad nel fienile) e inseguilo.",
+   "Resta vicino all'ambulanza senza schiantarti, finché si ferma.",
+   "Distruggila prima che arrivi la polizia."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Per distruggerla versa benzina e dai fuoco, oppure sfrutta una bombola di propano vicina.",
+   "Sul quad non perdere di vista l'ambulanza quando esce dal fienile: è il punto in cui molti la perdono.",
+   "Non c'è ricompensa in denaro: l'obiettivo è eliminare le prove."
+  ],
+  "errori": [
+   "Perdere troppo tempo: se la polizia trova l'ambulanza la missione fallisce."
+  ],
+  "durata": "5 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 25,
+  "titolo": "Just Moved In",
+  "sblocco": "Si sblocca nei primi giorni al motel, dopo What's in the Bag?. Non servono prerequisiti. Il negozio è sul lato opposto della strada rispetto al motel.",
+  "obiettivi": [
+   "Esci dal motel e raggiungi il negozio Alpha della stazione di servizio di fronte.",
+   "Prendi gli otto oggetti della lista (cibo, bevande, garze e qualche articolo vario).",
+   "Paga ogni articolo mentre lo prendi.",
+   "Torna al motel da Jason con la spesa."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "La minimappa segna tutti gli oggetti rimasti dentro il negozio: se ne manca uno, controllala.",
+   "Passa dall'ufficio del motel da Linda prima di fare la spesa, così non ti aggiunge un addebito alla porta.",
+   "La spesa costa poco, ma controlla di avere i contanti prima di uscire."
+  ],
+  "errori": [],
+  "durata": "4 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 26,
+  "titolo": "Girls' Trip",
+  "sblocco": "Parte dopo che hai fatto la spesa e capito che servono veri antidolorifici. Si può fare in qualsiasi ordine con Ambulance Chaser e Moses.",
+  "obiettivi": [
+   "Chiedi in giro al motel: Zach, tra la tua stanza e la reception, ti manda alla stanza 10.",
+   "Parla con Vicki e compra le pillole ($50): scoprirai che sono comuni farmaci da banco.",
+   "Accompagna Vicki in auto a Port Gellhorn, tra il locale dove lavora, la roulotte di Dunk e il cantiere navale, fino all'autolavaggio dove si trova Dunk.",
+   "All'autolavaggio gestisci il confronto e raggiungi Dunk.",
+   "Riporta Dunk a casa: poi Vicki ti indica Moses."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Al confronto dell'autolavaggio scendi dall'auto e usa i dialoghi (X) per calmare gli uomini: se resti in auto o si arriva alla sparatoria, Lucia o Vicki rischiano di morire.",
+   "Il compito Overnight Charges (chiedere alla reception quanto costa la stanza) è collegato a questa missione."
+  ],
+  "errori": [
+   "Guarda il ballo privato di Vicki al Delight's Cabaret subito dopo la missione: dopo questo capitolo il lavoro non è più disponibile."
+  ],
+  "durata": "6 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 27,
+  "titolo": "Moses",
+  "sblocco": "Vicki ti manda da Moses dopo Girls' Trip. Porta un'auto poco appariscente al garage Watkins Auto Parts. Introduce anche l'app Scooter Bros.",
+  "obiettivi": [
+   "Ruba un'auto discreta (vecchia, senza tracker) e portala da Moses.",
+   "Entra nella baia aperta e di' che ti manda Vicki.",
+   "Segui Moses nel cortile e scansiona con il telefono le auto per distinguere tracker e allarme.",
+   "Apri con lo Slim Jim l'auto con allarme, sentendo lo scatto.",
+   "Scegli un'auto senza tracker da far registrare gratis, riverniciala e registrala."
+  ],
+  "opzionali": [
+   "New Look (parrucchiere) e How Do I Look? (vestiti da Bargain World) sono compiti collegati."
+  ],
+  "scelte": [
+   "Registrare l'auto: diventa tua, la chiami con Scooter Bros, la ritrovi in garage e puoi recuperarla a pagamento. Non registrarla: gratis, ma se la distruggi è persa con ciò che c'è dentro."
+  ],
+  "consigli": [
+   "Scansiona sempre le auto prima di registrarne una: i veicoli con tracker non si registrano.",
+   "La prima registrazione è gratuita; le successive costano molto di più, anche diverse volte il valore di vendita dell'auto.",
+   "Moses compra le auto rubate senza tracker: è un modo facile di fare soldi nel capitolo."
+  ],
+  "errori": [
+   "Morire mentre cerchi un'auto sostitutiva ti riporta all'offerta di registrazione di Moses."
+  ],
+  "durata": "7 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 28,
+  "titolo": "Daily Driver",
+  "sblocco": "Moses ti manda un messaggio con la foto di un Canis Crawler dopo la tua prima registrazione. Dopo la missione si apre l'app Vice City Real Estate.",
+  "obiettivi": [
+   "Leggi il messaggio di Moses e segui il segnaposto sulla mappa.",
+   "Raggiungi il cortile recintato accanto al vecchio edificio Traders' Union a Port Gellhorn.",
+   "Riconosci il Canis Crawler '82 bianco grazie alla foto.",
+   "Entra di nascosto o combatti le guardie, poi prendi il Crawler e portalo da Moses con meno danni possibile."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Il bonus dipende dallo stato del Crawler, non da quante guardie elimini: guida piano.",
+   "Se non vuoi essere inseguito, libera prima la zona e poi prendi l'auto.",
+   "Il compenso arriva fino a circa $1.375. Poi Moses ti dà un garage a Port Gellhorn per i tuoi veicoli."
+  ],
+  "errori": [
+   "Farti vedere mentre ti avvicini all'auto: le guardie danno l'allarme."
+  ],
+  "durata": "3 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 29,
+  "titolo": "Slam Dunk",
+  "sblocco": "Richiede di aver finito Girls' Trip, Ambulance Chaser e Moses: poi chiama Dunk e vai alla sua roulotte. È una missione lunga: salva a mano prima.",
+  "obiettivi": [
+   "Vai alla roulotte di Dunk e segui il piano insieme a lui.",
+   "Aspetta dietro il cassonetto con Dunk il momento giusto.",
+   "Guida il dottor Bill al suo contatto, poi scappa dalla zona dei moli.",
+   "Raggiungi il punto segnato sulla mappa per lo scambio e vinci la sparatoria, tenendo vivo Dunk.",
+   "Riporta le pillole a Jason."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Dopo i moli parti subito invece di combattere le guardie e resta sulla strada, senza imboccare la rampa.",
+   "Per seminare gli inseguitori usa strade strette con traffico in senso opposto.",
+   "Prima di andartene cerca il contante del dottor Bill: dopo la missione non è più disponibile.",
+   "Il compenso indicato è di circa $1.700."
+  ],
+  "errori": [
+   "Morire o perdere l'auto durante la fuga dai moli.",
+   "Lasciare morire Dunk nella sparatoria finale."
+  ],
+  "durata": "20 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 30,
+  "titolo": "Breakfast Run",
+  "sblocco": "Si apre dopo aver finito le missioni in sospeso (Slam Dunk) e quando Jason ti chiama al motel. Una fonte cita come prerequisito anche la scommessa ATV Jump Bet. Dà il trofeo Trust.",
+  "obiettivi": [
+   "Vai al motel da Jason.",
+   "Raggiungi Hank's Waffles e metti la bandana come concordato.",
+   "In ogni locale uno dei due tiene a bada i presenti mentre l'altro svuota le casse.",
+   "Completa tutti i colpi a tempo, seguendo i segnaposto.",
+   "Dopo l'ultimo colpo semina la polizia usando le stradine e torna al motel."
+  ],
+  "opzionali": [
+   "Behind on Payments: saldare il conto con Linda per riavere la collana (compito collegato)."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Svuota la cassa prima di occuparti dei clienti, così guadagni tempo sul conto alla rovescia.",
+   "Se qualcuno reagisce, eliminalo subito, poi sali in auto senza provare a derubarlo.",
+   "Durante l'inseguimento prendi sentieri e strade secondarie fuori dalle vie principali."
+  ],
+  "errori": [
+   "Farsi colpire in un locale: chi tira fuori un'arma può ferire te o Jason.",
+   "Non saldare il conto con Linda prima di Checking Out: dopo quella missione la collana non si recupera più."
+  ],
+  "durata": "12 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 31,
+  "titolo": "Coffee Break",
+  "sblocco": "Parte dopo Breakfast Run, al mattino al motel. Sblocca il cambio libero tra Jason e Lucia e le attività a due (Hot Together, meditazioni in coppia, Billy e Bret).",
+  "obiettivi": [
+   "Esci dalla stanza e vai da Wyman davanti al motel.",
+   "Lascia andare la conversazione fino all'invito al mud park.",
+   "Apri il menu del partner: ora puoi cambiare personaggio o chiedere all'altro di guidare."
+  ],
+  "opzionali": [
+   "Dopo la scena si aprono Thrillbillies, Hit Avery Pawn, Hit Kingpin Bowling e Impounded Vehicle: fai tutti i lavori che vuoi, in qualsiasi ordine."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Cambio personaggio: tieni premuto destra sulla croce direzionale e premi R1 (PS5) o RB (Xbox).",
+   "I quattro lavori successivi servono per arrivare ai $15.000 di Prepare for Vice City: scegli i più comodi."
+  ],
+  "errori": [],
+  "durata": "1 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 32,
+  "titolo": "Afternoon Delight",
+  "sblocco": "Si attiva con Vicki dopo Breakfast Run e Coffee Break, e va completata prima di Checking Out. Una fonte la colloca dopo il risparmio dei $15.000.",
+  "obiettivi": [
+   "Accetta il piano di Vicki e ricevi il codice quando il locale è affollato.",
+   "Lucia entra al Delights; Jason deve entrare dal retro, arrampicandosi sulla recinzione quando i buttafuori si allontanano.",
+   "Porta Jason nel backstage dove farà da sostituto sul palco.",
+   "Lucia va dietro il bancone, attraversa la cucina e raggiunge l'ufficio del direttore.",
+   "Apri la cassaforte con il codice 2008 prima che scada il tempo.",
+   "Scappa con l'auto e dividi i soldi con Vicki."
+  ],
+  "opzionali": [],
+  "scelte": [
+   "Aiutare con il numero sul palco: il colpo è pulito e non ricevi stelle. Non aiutare: Jason entra in modo rumoroso, si scatena il panico e devi scappare dalla polizia."
+  ],
+  "consigli": [
+   "Cambia personaggio durante la fuga così l'auto guida da sola, senza dover combattere gli inseguitori.",
+   "Per seminare gli inseguitori usa i binari della ferrovia o un percorso tuo.",
+   "Fai in fretta nell'ufficio: il tempo per la cassaforte è limitato.",
+   "Se Jason non passa i buttafuori, aspetta che si allontanino e sali sul retro."
+  ],
+  "errori": [
+   "Morire o perdere l'auto (anche in acqua) durante la fuga finale."
+  ],
+  "durata": "20 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 33,
+  "titolo": "Thrillbillies",
+  "sblocco": "Opzionale. Si apre dopo Coffee Break, quando Wyman ti invita al Thrillbilly Mud Club. Dà inizio alla serie di lavori di Billy.",
+  "obiettivi": [
+   "Vai al Thrillbilly Mud Club.",
+   "Compra i vestiti allo stand all'ingresso.",
+   "Incontra Billy e la sua squadra.",
+   "Noleggia una moto da cross.",
+   "Corri due giri sul percorso pieno di salti e solchi.",
+   "Arriva davanti ad almeno uno della squadra di Billy."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Non devi vincere: basta finire davanti a uno dei membri della squadra senza distruggere la moto.",
+   "La Sanchez costa di più ma è più veloce: il costo si recupera con un buon piazzamento.",
+   "Dopo la gara Billy ti chiama per Twist Wrist, Smash, Grab."
+  ],
+  "errori": [],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "media"
+ },
+ {
+  "n": 34,
+  "titolo": "Twist Wrist, Smash, Grab",
+  "sblocco": "Opzionale. Billy ti scrive dopo Thrillbillies. La affronta solo Jason, Lucia resta fuori. Fa parte dei lavori di Billy, che proseguono nel capitolo 3.",
+  "obiettivi": [
+   "Incontra Billy a Port Gellhorn, dove ci sono le moto da cross.",
+   "Prendi la Highwayman Sanchez e segui la banda nei campi.",
+   "Aiuta a fermare il furgone blindato nel punto stabilito.",
+   "Metti la carica sulle porte posteriori e fai saltare il portellone.",
+   "Prendi la borsa e scappa seguendo Billy fuori strada, tra salti, tunnel e colline."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Durante l'inseguimento segui Billy fuori strada invece di usare la strada principale: ti aiuta a non perderlo.",
+   "Se perdi Billy, torna al suo segnaposto e taglia per la campagna.",
+   "Se lasci il percorso di Billy per andare per conto tuo, le stelle di ricercato restano attive più a lungo."
+  ],
+  "errori": [
+   "Perdere di vista Billy durante la fuga."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "media"
+ },
+ {
+  "n": 35,
+  "titolo": "Checking Out",
+  "sblocco": "Ultima missione del capitolo. Serve almeno $15.000 sul conto BuckMe (Prepare for Vice City: deposita i contanti a un bancomat) e le altre missioni principali finite. Dà il trofeo del capitolo (T**s Ass Drug Money).",
+  "obiettivi": [
+   "Controlla che Prepare for Vice City sia completata: i $15.000 sono sul conto.",
+   "Raccogli ciò che ti serve dalla stanza del motel e salva a mano.",
+   "Avvia la missione con Jason e Lucia.",
+   "Difendi il motel e resta al riparo finché la zona è libera.",
+   "Scappa dall'inseguimento in auto.",
+   "Raggiungi Vice City, come indicato sulla mappa."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Salva a mano prima: le missioni non si possono rigiocare.",
+   "Resta al riparo e curati con le mele; usa il blocco automatico o lo zoom con R3.",
+   "Non morire durante la fuga in moto: se Jason sparisce dall'obiettivo, riavvia la missione."
+  ],
+  "errori": [
+   "Perdi il Starlet Motel come casa: cartoline, riviste, il fucile sul letto e il pagamento del conto di Linda per la collana non sono più disponibili.",
+   "Restare bloccato su un'auto che non parte durante la fuga.",
+   "Contanti, conto in banca e auto restano tuoi dopo la missione."
+  ],
+  "durata": "21 min",
+  "fonti": [
+   {
+    "nome": "Informant",
+    "url": "https://informant.gg/walkthrough/chapters/chapter-2"
+   },
+   {
+    "nome": "GTA Forever",
+    "url": "https://gtaforever.com/gta-6/missions/chapter-2/"
+   },
+   {
+    "nome": "Wasted Guide",
+    "url": "https://wasted.guide/walkthrough/chapter-2/"
+   }
+  ],
+  "confidenza": "alta"
+ }
+]

@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Chip, EmptyState, Medal, PageHead, Progress, SearchBox, SourceBadge, norm } from '../components/ui'
+import { trophyPath } from '../content'
 import { gradeMeta, trophies, type Grade, type Trophy, type TrophyCategory } from '../data/trophies'
+import { phaseInfo, rarityLabel, trophyExtras, type Phase } from '../data/trophyMeta'
+import { Link } from '../router'
 import { usePersistedSet, usePersistedValue } from '../hooks/usePersisted'
 
 const grades: Grade[] = ['platino', 'oro', 'argento', 'bronzo']
@@ -8,6 +11,7 @@ const psPoints: Record<Grade, number> = { platino: 180, oro: 90, argento: 30, br
 const cats: TrophyCategory[] = ['Storia', 'Personaggi', 'Attività', 'Crimine', 'Raccolte', 'Esplorazione', 'Segreti', 'Progressi']
 
 type Status = 'tutti' | 'da-fare' | 'fatti'
+type Sort = 'ordine' | 'rarita'
 
 export default function Trophies() {
   const done = usePersistedSet('leonida:trophies')
@@ -18,13 +22,16 @@ export default function Trophies() {
   const [cat, setCat] = useState<TrophyCategory | 'tutte'>('tutte')
   const [status, setStatus] = useState<Status>('tutti')
   const [open, setOpen] = useState<string | null>(null)
+  const [sort, setSort] = useState<Sort>('ordine')
+  const [phase, setPhase] = useState<Phase | 'tutte'>('tutte')
 
   const isMasked = (t: Trophy) => t.hidden && !showSpoilers && !revealed.includes(t.id)
 
   const filtered = useMemo(() => {
     const nq = norm(q.trim())
-    return trophies.filter((t) => {
+    const list = trophies.filter((t) => {
       if (grade !== 'tutti' && t.grade !== grade) return false
+      if (phase !== 'tutte' && trophyExtras(t).phase !== phase) return false
       if (cat !== 'tutte' && t.category !== cat) return false
       if (status === 'fatti' && !done.set.has(t.id)) return false
       if (status === 'da-fare' && done.set.has(t.id)) return false
@@ -35,7 +42,9 @@ export default function Trophies() {
       }
       return true
     })
-  }, [q, grade, cat, status, done.set, showSpoilers, revealed])
+    if (sort === 'rarita') list.sort((a, b) => (trophyExtras(b).rarity ?? 0) - (trophyExtras(a).rarity ?? 0))
+    return list
+  }, [q, grade, cat, status, phase, sort, done.set, showSpoilers, revealed])
 
   const doneCount = trophies.filter((t) => done.set.has(t.id)).length
   const gs = trophies.reduce((a, t) => a + (done.set.has(t.id) ? t.gs : 0), 0)
@@ -56,7 +65,7 @@ export default function Trophies() {
       >
         <div className="meta-row">
           <SourceBadge kind="gioco" />
-          <span className="muted">Lista di lancio del 19 novembre 2026. Descrizioni tradotte da noi; i nomi restano in inglese.</span>
+          <span className="muted">Lista di lancio del 19 novembre 2026. Descrizioni tradotte da noi; i nomi restano in inglese. Rarità: Exophase, 14 dicembre 2026. Nessun trofeo è mancabile: vedi la <Link to="/roadmap-platino">roadmap al Platino</Link>.</span>
         </div>
       </PageHead>
 
@@ -110,6 +119,19 @@ export default function Trophies() {
               {c}
             </Chip>
           ))}
+        </div>
+        <div className="chips" role="group" aria-label="Filtra per fase della roadmap">
+          <Chip active={phase === 'tutte'} onClick={() => setPhase('tutte')}>
+            Ogni fase
+          </Chip>
+          {(['storia', 'checklist', 'pulizia'] as Phase[]).map((ph) => (
+            <Chip key={ph} active={phase === ph} onClick={() => setPhase(ph)}>
+              {phaseInfo[ph].label.split(' · ')[0]}
+            </Chip>
+          ))}
+          <Chip active={sort === 'rarita'} onClick={() => setSort(sort === 'rarita' ? 'ordine' : 'rarita')}>
+            Ordina per rarità
+          </Chip>
         </div>
         <div className="toolbar-row">
           <div className="chips" role="group" aria-label="Filtra per stato">
@@ -173,6 +195,11 @@ export default function Trophies() {
                     <span className="tag tag-grade">{gradeMeta[t.grade].label}</span>
                     {t.hidden && <span className="tag">Segreto</span>}
                     <span className="tag tag-cat">{t.category}</span>
+                    {!masked && trophyExtras(t).rarity !== undefined && (
+                      <span className="tag" title="Rarità PS5 (Exophase, 14 dic 2026)">
+                        {trophyExtras(t).rarity!.toLocaleString('it-IT')}% · {rarityLabel(trophyExtras(t).rarity)}
+                      </span>
+                    )}
                   </div>
                   {masked ? (
                     <p className="t-desc muted">Descrizione nascosta per evitare spoiler.</p>
@@ -193,6 +220,9 @@ export default function Trophies() {
                           <p>{t.howTo}</p>
                           <p className="orig">
                             Originale: <i>{t.orig}</i>
+                          </p>
+                          <p>
+                            <Link to={trophyPath(t)}>Apri la scheda del trofeo →</Link> · <Link to="/roadmap-platino">Roadmap al Platino</Link>
                           </p>
                         </div>
                       )}

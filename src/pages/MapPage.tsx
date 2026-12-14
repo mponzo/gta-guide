@@ -2,7 +2,8 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { MarkerClusterGroup } from 'leaflet.markercluster'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { SourceBadge, norm } from '../components/ui'
+import { SourceBadge, norm, type SourceKind } from '../components/ui'
+import { poiPath } from '../content'
 import {
   POSTER,
   ROW_LETTERS,
@@ -11,13 +12,14 @@ import {
   pois,
   regions,
   squareOf,
-  type Poi,
   type PoiCat,
   type PoiSource,
   type RegionId,
 } from '../data/map'
 import { tracker, trackerGroups } from '../data/tracker'
 import { usePersistedSet, usePersistedValue } from '../hooks/usePersisted'
+import { useWakeLock } from '../hooks/useWakeLock'
+import { Link } from '../router'
 
 const Z = POSTER.nativeZoom
 const S = 2 ** Z
@@ -37,7 +39,47 @@ interface Settings {
 
 const defaultSettings: Settings = { style: 'ufficiale', grid: false, zones: false, cluster: true, hideFound: false, labels: 'auto' }
 
-const defaultCats = (Object.keys(poiCats) as PoiCat[]).filter((c) => !poiCats[c].hidden)
+interface AtlasKind {
+  key: string
+  it: string
+  en: string
+  group: string
+  color: string
+  icon: string
+  on: boolean
+  spoiler: boolean
+}
+type AtlasRow = [id: string, kind: number, gx: number, gy: number, name: string, type: string, desc: string, flags: number, area: string, real: string]
+type GtadbRow = [id: string, gx: number, gy: number, name: string, real: string, type: string]
+
+interface CatDef {
+  key: string
+  label: string
+  color: string
+  group: string
+  emoji?: string
+  path?: string
+  spoiler?: boolean
+}
+
+interface Item {
+  id: string
+  name: string
+  cat: string
+  region: RegionId
+  gx: number
+  gy: number
+  sq: string
+  approx: boolean
+  src: SourceKind
+  desc: string
+  tip?: string
+  type?: string
+  area?: string
+  real?: string
+  origin: 'poi' | 'atlas' | 'gtadb'
+  hay: string
+}
 
 const icons: Record<PoiCat, string> = {
   citta: 'M4 21V9l6-3v15H4Zm8 0V3l8 4v14h-8Z',
@@ -49,7 +91,7 @@ const icons: Record<PoiCat, string> = {
     'M11 2h2v2.2c2.3.4 3.6 1.8 3.6 3.7h-2.4c0-.9-.7-1.5-1.6-1.6v3.5l1.4.4c2.2.6 3.6 1.7 3.6 3.7 0 2-1.5 3.4-3.9 3.7V21h-2v-2.3c-2.5-.3-4-1.9-4-4h2.4c.1 1.1.8 1.7 1.9 1.8v-3.7l-1.3-.4C8.3 11.5 7.4 10.3 7.4 8.6c0-1.9 1.4-3.2 3.6-3.5V2Z',
   attivita: 'M5 2.5h2V21H5V2.5Zm3 1h11l-2.5 4.5L19 12.5H8v-9Z',
   segreto:
-    'M9.2 8.4c.1-1.6 1.3-2.7 3-2.7 1.7 0 2.9 1 2.9 2.5 0 1.1-.6 1.7-1.5 2.4-.9.7-1.5 1.3-1.5 2.6v.4h-2v-.6c0-1.8.8-2.6 1.8-3.4.7-.5 1.1-.9 1.1-1.4 0-.5-.4-.9-1-.9-.7 0-1.100.4-1.200 1.100H9.200ZM11 16.5h2.200v2.200H11v-2.200Z',
+    'M9.2 8.4c.1-1.6 1.3-2.7 3-2.7 1.7 0 2.9 1 2.9 2.5 0 1.1-.6 1.7-1.5 2.4-.9.7-1.5 1.3-1.5 2.6v.4h-2v-.6c0-1.8.8-2.6 1.8-3.4.7-.5 1.1-.9 1.1-1.4 0-.5-.4-.9-1-.9-.7 0-1.1.4-1.2 1.1H9.2ZM11 16.5h2.2v2.2H11v-2.2Z',
 }
 
 const synonyms: Record<string, string[]> = {
@@ -61,19 +103,30 @@ const synonyms: Record<string, string[]> = {
   parco: ['park'],
   banca: ['bank', 'caveau', 'payday'],
   gioielleria: ['jewelry', 'jewel'],
-  rapina: ['rapine', 'gang', 'crimine'],
+  rapina: ['rapine', 'gang', 'crimine', 'robbery'],
   rapine: ['rapina', 'gang'],
   motel: ['starlet'],
-  bar: ['rooftop', 'locali'],
-  corsa: ['raceway', 'corse', 'mud', 'speedway'],
-  corse: ['raceway', 'corsa', 'mud', 'speedway'],
+  bar: ['rooftop', 'locali', 'bars'],
+  corsa: ['raceway', 'corse', 'mud', 'speedway', 'race'],
+  corse: ['raceway', 'corsa', 'mud', 'speedway', 'race'],
   isola: ['island', 'key', 'keys', 'isole'],
   isole: ['island', 'key', 'keys'],
   lago: ['lake'],
   citta: ['town', 'downtown', 'quartieri'],
   rifugio: ['safehouse', 'motel', 'hotel'],
+  rifugi: ['safehouse'],
   prigione: ['prison', 'correctional'],
   carcere: ['prison', 'correctional'],
+  ristorante: ['restaurant', 'food'],
+  negozio: ['shop', 'store'],
+  negozi: ['shop', 'store'],
+  armi: ['weapon', 'gun'],
+  veicoli: ['vehicle', 'car'],
+  pesca: ['fishing'],
+  caccia: ['hunting'],
+  carte: ['card'],
+  meteoriti: ['meteorite'],
+  fenicotteri: ['flamingo'],
 }
 
 function tokenMatch(hay: string, token: string) {
@@ -82,12 +135,11 @@ function tokenMatch(hay: string, token: string) {
 }
 
 function readParams() {
-  const h = window.location.hash
-  const r = h.match(/[?&]r=([a-z-]+)/)?.[1]
-  const p = h.match(/[?&]p=(p\d+)/)?.[1]
+  const sp = new URLSearchParams(window.location.search)
+  const r = sp.get('r')
   return {
     region: (regions.find((x) => x.id === r)?.id ?? 'tutte') as RegionId | 'tutte',
-    poi: pois.find((x) => x.id === p)?.id ?? null,
+    poi: sp.get('p'),
   }
 }
 
@@ -95,22 +147,9 @@ function readParams() {
 const toLL = (gx: number, gy: number): L.LatLngTuple => [-(POSTER.originY + POSTER.cell * gy) / S, (POSTER.originX + POSTER.cell * gx) / S]
 const fromLL = (ll: L.LatLng) => ({ gx: (ll.lng * S - POSTER.originX) / POSTER.cell, gy: (-ll.lat * S - POSTER.originY) / POSTER.cell })
 
-const FRAME = {
-  x0: 193,
-  x1: 5575,
-  y0: 197,
-  y1: 7705,
-}
+const FRAME = { x0: 193, x1: 5575, y0: 197, y1: 7705 }
 const frameBounds = L.latLngBounds([-FRAME.y1 / S, FRAME.x0 / S], [-FRAME.y0 / S, FRAME.x1 / S])
 const posterBounds = L.latLngBounds([-POSTER.height / S, 0], [0, POSTER.width / S])
-
-function CatIcon({ cat, size = 16 }: { cat: PoiCat; size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
-      <path d={icons[cat]} fill="currentColor" />
-    </svg>
-  )
-}
 
 async function copyText(text: string) {
   try {
@@ -123,6 +162,14 @@ async function copyText(text: string) {
 
 const regionName = (id: RegionId) => (id === 'altro' ? 'Altre località' : (regions.find((r) => r.id === id)?.name ?? id))
 
+const regionOf = (gx: number, gy: number): RegionId => {
+  for (const r of regions) {
+    const [x0, y0, x1, y1] = r.bounds
+    if (gx >= x0 && gx <= x1 && gy >= y0 && gy <= y1) return r.id
+  }
+  return 'altro'
+}
+
 const Chevron = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -131,13 +178,54 @@ const Chevron = () => (
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string)
 
-function poiIcon(p: Poi, found: boolean) {
-  const c = poiCats[p.cat].color
+const ATLAS_GROUP_PREFIX = 'a:'
+const GTADB_CAT = 'gtadb'
+
+const poiItems: Item[] = pois.map((p) => ({
+  id: p.id,
+  name: p.name,
+  cat: p.cat,
+  region: p.region,
+  gx: p.gx,
+  gy: p.gy,
+  sq: p.sq,
+  approx: p.approx,
+  src: p.src,
+  desc: p.desc,
+  tip: p.tip,
+  origin: 'poi',
+  hay: norm(`${p.name} ${p.desc} ${p.tip ?? ''} ${p.sq} ${poiCats[p.cat].label} ${regionName(p.region)}`),
+}))
+
+function CatBadge({ def, size = 15 }: { def: CatDef; size?: number }) {
+  return (
+    <span className="cat-ico" style={{ ['--c' as string]: def.color }}>
+      {def.path ? (
+        <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+          <path d={def.path} fill="currentColor" />
+        </svg>
+      ) : (
+        <span className="emo" aria-hidden="true">
+          {def.emoji}
+        </span>
+      )}
+    </span>
+  )
+}
+
+function itemIcon(it: Item, def: CatDef, found: boolean) {
+  if (it.origin === 'poi')
+    return L.divIcon({
+      className: 'poi-icon',
+      iconSize: [30, 30],
+      iconAnchor: [15, 15],
+      html: `<div class="poi-tile ${it.src}" style="--c:${def.color}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${def.path}" fill="currentColor"/></svg>${found ? '<i class="ok" aria-hidden="true">✓</i>' : ''}</div>`,
+    })
   return L.divIcon({
     className: 'poi-icon',
-    iconSize: [30, 30],
-    iconAnchor: [15, 15],
-    html: `<div class="poi-tile ${p.src}" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[p.cat]}" fill="currentColor"/></svg>${found ? '<i class="ok" aria-hidden="true">✓</i>' : ''}</div>`,
+    iconSize: [24, 24],
+    iconAnchor: [12, 12],
+    html: `<div class="ap${found ? ' found' : ''}" style="--c:${def.color}"><span>${def.emoji ?? ''}</span>${found ? '<i class="ok" aria-hidden="true">✓</i>' : ''}</div>`,
   })
 }
 
@@ -146,93 +234,192 @@ export default function MapPage() {
   const [settings, setSettings] = usePersistedValue<Settings>('leonida:map:settings:v2', defaultSettings)
   const cfg: Settings = { ...defaultSettings, ...settings }
   const patch = (p: Partial<Settings>) => setSettings({ ...cfg, ...p })
-  const [catList, setCatList] = usePersistedValue<PoiCat[]>('leonida:map:cats:v2', defaultCats)
-  const catSet = useMemo(() => new Set(catList), [catList])
+  const [catList, setCatList] = usePersistedValue<string[] | null>('leonida:map:cats:v3', null)
   const found = usePersistedSet('leonida:map:found:v2')
   const [counts, setCounts] = usePersistedValue<Record<string, number>>('leonida:map:tracker', {})
+  const wake = useWakeLock()
 
+  const [atlas, setAtlas] = useState<{ kinds: AtlasKind[]; items: Item[] } | null>(null)
+  const [gtadb, setGtadb] = useState<Item[] | null>(null)
+  const [loadErr, setLoadErr] = useState(false)
   const [q, setQ] = useState('')
   const [region, setRegion] = useState<RegionId | 'tutte'>(initial.region)
-  const [src, setSrc] = useState<PoiSource | 'tutte'>('tutte')
+  const [src, setSrc] = useState<PoiSource | 'tutte' | 'comunita'>('tutte')
   const [selected, setSelected] = useState<string | null>(initial.poi)
   const [sideOpen, setSideOpen] = useState(() => window.innerWidth > 900)
   const [layersOpen, setLayersOpen] = useState(false)
-  const [closedGroups, setClosedGroups] = useState<Set<string>>(new Set(['tracker', 'elenco']))
+  const [closedGroups, setClosedGroups] = useState<Set<string>>(new Set(['tracker', 'elenco', ...['Collezionabili', 'Attività', 'Luoghi', 'Altro'].map((g) => ATLAS_GROUP_PREFIX + g), 'gtadb']))
   const [cursorSq, setCursorSq] = useState<string | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
   const [zoom, setZoom] = useState(2)
   const [minZoom, setMinZoom] = useState(2)
   const [ready, setReady] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [offline, setOffline] = useState<string | null>(null)
 
-  const stageRef = useRef<HTMLDivElement | null>(null)
   const mapEl = useRef<HTMLDivElement | null>(null)
+  const stageRef = useRef<HTMLDivElement | null>(null)
   const mapRef = useRef<L.Map | null>(null)
-  const markersRef = useRef<L.LayerGroup | null>(null)
+  const officialRef = useRef<L.LayerGroup | null>(null)
+  const atlasRef = useRef<L.LayerGroup | null>(null)
+  const atlasMarkers = useRef(new Map<string, L.Marker>())
+  const prevFound = useRef<Set<string>>(new Set())
   const selRef = useRef<L.Marker | null>(null)
   const gridRef = useRef<L.LayerGroup | null>(null)
   const zoneRef = useRef<L.LayerGroup | null>(null)
   const searchRef = useRef<HTMLInputElement | null>(null)
-  const selectRef = useRef<(p: Poi) => void>(() => {})
+  const selectRef = useRef<(p: Item) => void>(() => {})
+
+  /* definizioni delle categorie */
+  const catDefs = useMemo(() => {
+    const m = new Map<string, CatDef>()
+    for (const k of Object.keys(poiCats) as PoiCat[]) m.set(k, { key: k, label: poiCats[k].label, color: poiCats[k].color, group: 'poi', path: icons[k], spoiler: poiCats[k].hidden })
+    atlas?.kinds.forEach((k) => m.set(k.key, { key: k.key, label: k.it, color: k.color, group: ATLAS_GROUP_PREFIX + k.group, emoji: k.icon, spoiler: k.spoiler }))
+    m.set(GTADB_CAT, { key: GTADB_CAT, label: 'Edifici con controparte reale', color: '#ced4da', group: 'gtadb', emoji: '🏢' })
+    return m
+  }, [atlas])
+
+  const defaultCats = useMemo(() => {
+    const base = (Object.keys(poiCats) as PoiCat[]).filter((c) => !poiCats[c].hidden) as string[]
+    return atlas ? [...base, ...atlas.kinds.filter((k) => k.on).map((k) => k.key)] : base
+  }, [atlas])
+
+  const effCats = catList ?? defaultCats
+  const catSet = useMemo(() => new Set(effCats), [effCats])
+
+  /* carica atlas (Open GTA 6 Map, CC BY 4.0) */
+  useEffect(() => {
+    let dead = false
+    fetch(`${import.meta.env.BASE_URL}data/atlas.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('atlas'))))
+      .then((d: { kinds: AtlasKind[]; rows: AtlasRow[] }) => {
+        if (dead) return
+        const kindsLabel = d.kinds
+        const items: Item[] = d.rows.map((r) => {
+          const kind = kindsLabel[r[1]]
+          const [id, , gx, gy, name, type, desc, flags, area, real] = r
+          const nm = name || type || kind.it
+          return {
+            id,
+            name: nm,
+            cat: kind.key,
+            region: regionOf(gx, gy),
+            gx,
+            gy,
+            sq: squareOf(gx, gy) ?? '—',
+            approx: false,
+            src: flags & 1 ? 'comunita' : 'segnalato',
+            desc,
+            type,
+            area,
+            real,
+            origin: 'atlas' as const,
+            hay: norm(`${nm} ${type} ${desc} ${area} ${kind.it} ${kind.en} ${real}`),
+          }
+        })
+        setAtlas({ kinds: kindsLabel, items })
+      })
+      .catch(() => !dead && setLoadErr(true))
+    return () => {
+      dead = true
+    }
+  }, [])
+
+  /* gtadb: caricato solo quando la categoria è attiva o cercata */
+  const wantGtadb = catSet.has(GTADB_CAT) || (selected?.startsWith('L') ?? false)
+  useEffect(() => {
+    if (!wantGtadb || gtadb) return
+    let dead = false
+    fetch(`${import.meta.env.BASE_URL}data/gtadb.json`)
+      .then((r) => r.json())
+      .then((rows: GtadbRow[]) => {
+        if (dead) return
+        setGtadb(
+          rows.map(([id, gx, gy, name, real, type]) => ({
+            id: `g:${id}`,
+            name: name.split(',')[0],
+            cat: GTADB_CAT,
+            region: regionOf(gx, gy),
+            gx,
+            gy,
+            sq: squareOf(gx, gy) ?? '—',
+            approx: false,
+            src: 'comunita' as const,
+            desc: name,
+            type,
+            real,
+            origin: 'gtadb' as const,
+            hay: norm(`${name} ${real} ${type}`),
+          })),
+        )
+      })
+      .catch(() => !dead && setLoadErr(true))
+    return () => {
+      dead = true
+    }
+  }, [wantGtadb, gtadb])
+
+  const allItems = useMemo(() => [...poiItems, ...(atlas?.items ?? []), ...(gtadb ?? [])], [atlas, gtadb])
+  const byId = useMemo(() => new Map(allItems.map((i) => [i.id, i])), [allItems])
 
   const tokens = useMemo(() => norm(q.trim()).split(/\s+/).filter(Boolean), [q])
   const matches = useCallback((hay: string) => tokens.every((t) => tokenMatch(hay, t)), [tokens])
 
-  const visible = useMemo(
-    () =>
-      pois.filter((p) => {
-        if (!catSet.has(p.cat)) return false
-        if (region !== 'tutte' && p.region !== region) return false
-        if (src !== 'tutte' && p.src !== src) return false
-        if (cfg.hideFound && found.set.has(p.id) && p.id !== selected) return false
-        if (tokens.length) {
-          const hay = norm(`${p.name} ${p.desc} ${p.tip ?? ''} ${p.sq} ${poiCats[p.cat].label} ${regionName(p.region)}`)
-          if (!matches(hay)) return false
-        }
-        return true
-      }),
-    [catSet, region, src, cfg.hideFound, found.set, selected, tokens, matches],
-  )
+  const visible = useMemo(() => {
+    const out: Item[] = []
+    for (const p of allItems) {
+      if (!catSet.has(p.cat)) continue
+      if (region !== 'tutte' && p.region !== region) continue
+      if (src === 'ufficiale' && !(p.origin === 'poi' && p.src === 'ufficiale')) continue
+      if (src === 'gioco' && !(p.origin === 'poi' && p.src === 'gioco')) continue
+      if (src === 'comunita' && p.origin === 'poi') continue
+      if (cfg.hideFound && found.set.has(p.id) && p.id !== selected) continue
+      if (tokens.length && !matches(p.hay)) continue
+      out.push(p)
+    }
+    return out
+  }, [allItems, catSet, region, src, cfg.hideFound, found.set, selected, tokens, matches])
 
   const trackerRows = useMemo(
     () => tracker.filter((t) => !tokens.length || matches(norm(`${t.label} ${t.note} ${t.group} ${t.need ?? ''} raccolte tracker`))),
     [tokens, matches],
   )
 
-  const selectedPoi = pois.find((p) => p.id === selected) ?? null
+  const selectedItem = selected ? (byId.get(selected) ?? null) : null
   const regionInfo = region === 'tutte' || region === 'altro' ? null : (regions.find((r) => r.id === region) ?? null)
 
-  const setHash = (p: string | null) => {
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const setUrl = (p: string | null) => {
     try {
-      window.history.replaceState(null, '', p ? `#/mappa?p=${p}` : '#/mappa')
+      window.history.replaceState(null, '', p ? `/mappa?p=${encodeURIComponent(p)}` : '/mappa')
     } catch {
       /* ignora */
     }
   }
 
-  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  const flyToPoi = useCallback((p: Poi) => {
+  const flyToItem = useCallback((p: Item) => {
     const map = mapRef.current
     if (!map) return
-    const z = Math.max(map.getZoom(), Z - 0.5)
+    const z = Math.max(map.getZoom(), Z)
     if (reduced()) map.setView(toLL(p.gx, p.gy), z, { animate: false })
     else map.flyTo(toLL(p.gx, p.gy), z, { duration: 0.7 })
   }, [])
 
   const select = useCallback(
-    (p: Poi, closeSide = false) => {
+    (p: Item, closeSide = false) => {
       setSelected(p.id)
-      setHash(p.id)
+      setUrl(p.id)
       if (closeSide && window.innerWidth <= 900) setSideOpen(false)
-      flyToPoi(p)
+      flyToItem(p)
     },
-    [flyToPoi],
+    [flyToItem],
   )
   selectRef.current = select
 
   const clearSelection = useCallback(() => {
     setSelected(null)
-    setHash(null)
+    setUrl(null)
   }, [])
 
   const goHome = useCallback(() => {
@@ -295,7 +482,7 @@ export default function MapPage() {
     map.on('mouseout', () => setCursorSq(null))
     map.on('click', () => {
       setSelected(null)
-      setHash(null)
+      setUrl(null)
       setLayersOpen(false)
     })
     mapRef.current = map
@@ -314,7 +501,9 @@ export default function MapPage() {
       ro.disconnect()
       map.remove()
       mapRef.current = null
-      markersRef.current = null
+      officialRef.current = null
+      atlasRef.current = null
+      atlasMarkers.current.clear()
       selRef.current = null
       gridRef.current = null
       zoneRef.current = null
@@ -323,14 +512,19 @@ export default function MapPage() {
   }, [])
 
   /* parametri iniziali (link condivisibili) */
+  const startedRef = useRef(false)
   useEffect(() => {
-    if (!ready) return
+    if (!ready || startedRef.current) return
     if (initial.poi) {
-      const p = pois.find((x) => x.id === initial.poi)!
-      mapRef.current?.setView(toLL(p.gx, p.gy), Z - 0.5, { animate: false })
-    } else if (initial.region !== 'tutte') pickRegion(initial.region)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready])
+      const p = byId.get(initial.poi)
+      if (!p) return
+      startedRef.current = true
+      mapRef.current?.setView(toLL(p.gx, p.gy), Z, { animate: false })
+    } else {
+      startedRef.current = true
+      if (initial.region !== 'tutte') pickRegion(initial.region)
+    }
+  }, [ready, byId, initial, pickRegion])
 
   useEffect(() => {
     if (!ready) return
@@ -339,39 +533,97 @@ export default function MapPage() {
 
   const labelsOn = cfg.labels === 'sempre' || (cfg.labels === 'auto' && zoom >= Z - 1.4)
 
-  /* marker */
+  /* marker ufficiali (pochi, con etichette) */
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
-    if (markersRef.current) map.removeLayer(markersRef.current)
-    const group = (cfg.cluster
-      ? new MarkerClusterGroup({
-          showCoverageOnHover: false,
-          maxClusterRadius: 46,
-          disableClusteringAtZoom: Z,
-          spiderfyOnMaxZoom: false,
-          zoomToBoundsOnClick: true,
-          animate: !reduced(),
-          iconCreateFunction: (c) => {
-            const n = c.getChildCount()
-            const s = n > 9 ? 44 : 38
-            return L.divIcon({ className: 'poi-cluster', iconSize: [s, s], html: `<div><b>${n}</b></div>` })
-          },
-        })
-      : L.layerGroup()) as unknown as L.LayerGroup
+    if (officialRef.current) map.removeLayer(officialRef.current)
+    const group = L.layerGroup()
     for (const p of visible) {
-      if (p.id === selected) continue
-      const m = L.marker(toLL(p.gx, p.gy), { icon: poiIcon(p, found.set.has(p.id)), title: p.name, riseOnHover: true })
+      if (p.origin !== 'poi' || p.id === selected) continue
+      const def = catDefs.get(p.cat)!
+      const m = L.marker(toLL(p.gx, p.gy), { icon: itemIcon(p, def, found.set.has(p.id)), title: p.name, riseOnHover: true })
       m.bindTooltip(esc(p.name), { permanent: labelsOn, direction: 'right', offset: [17, 0], className: 'map-tip', opacity: 1 })
       m.on('click', () => selectRef.current(p))
       group.addLayer(m)
     }
     map.addLayer(group)
-    markersRef.current = group
+    officialRef.current = group
     return () => {
       map.removeLayer(group)
     }
-  }, [visible, found.set, selected, cfg.cluster, labelsOn, ready])
+  }, [visible, found.set, selected, labelsOn, ready, catDefs])
+
+  /* marker dei dataset (migliaia): cluster in blocchi, icone aggiornate senza ricostruire */
+  const atlasVisible = useMemo(() => visible.filter((p) => p.origin !== 'poi'), [visible])
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    if (atlasRef.current) map.removeLayer(atlasRef.current)
+    atlasMarkers.current.clear()
+    if (atlasVisible.length === 0) {
+      atlasRef.current = null
+      setBusy(false)
+      return
+    }
+    const forceCluster = atlasVisible.length > 1500
+    const useCluster = cfg.cluster || forceCluster
+    const group = (useCluster
+      ? new MarkerClusterGroup({
+          showCoverageOnHover: false,
+          maxClusterRadius: 48,
+          disableClusteringAtZoom: Z,
+          spiderfyOnMaxZoom: false,
+          zoomToBoundsOnClick: true,
+          animate: false,
+          chunkedLoading: true,
+          chunkInterval: 120,
+          iconCreateFunction: (c) => {
+            const n = c.getChildCount()
+            const s = n > 99 ? 48 : n > 9 ? 42 : 36
+            return L.divIcon({ className: 'poi-cluster alt', iconSize: [s, s], html: `<div><b>${n > 999 ? `${Math.round(n / 100) / 10}k` : n}</b></div>` })
+          },
+        })
+      : L.layerGroup()) as unknown as L.LayerGroup
+    setBusy(true)
+    const markers: L.Marker[] = []
+    for (const p of atlasVisible) {
+      const def = catDefs.get(p.cat)
+      if (!def) continue
+      const m = L.marker(toLL(p.gx, p.gy), { icon: itemIcon(p, def, prevFound.current.has(p.id)), title: p.name })
+      m.on('mouseover', () => {
+        if (!m.getTooltip()) m.bindTooltip(esc(p.name), { direction: 'right', offset: [14, 0], className: 'map-tip', opacity: 1 })
+        m.openTooltip()
+      })
+      m.on('click', () => selectRef.current(p))
+      atlasMarkers.current.set(p.id, m)
+      markers.push(m)
+    }
+    if ('addLayers' in group) (group as unknown as { addLayers: (l: L.Layer[]) => void }).addLayers(markers)
+    else markers.forEach((m) => group.addLayer(m))
+    map.addLayer(group)
+    atlasRef.current = group
+    const t = window.setTimeout(() => setBusy(false), 60)
+    return () => {
+      window.clearTimeout(t)
+      map.removeLayer(group)
+    }
+  }, [atlasVisible, cfg.cluster, ready, catDefs])
+
+  /* spunte: aggiorna solo le icone cambiate */
+  useEffect(() => {
+    const prev = prevFound.current
+    const cur = found.set
+    const changed = new Set<string>()
+    cur.forEach((id) => !prev.has(id) && changed.add(id))
+    prev.forEach((id) => !cur.has(id) && changed.add(id))
+    prevFound.current = new Set(cur)
+    changed.forEach((id) => {
+      const m = atlasMarkers.current.get(id)
+      const it = byId.get(id)
+      if (m && it) m.setIcon(itemIcon(it, catDefs.get(it.cat)!, cur.has(id)))
+    })
+  }, [found.set, byId, catDefs])
 
   /* marker selezionato */
   useEffect(() => {
@@ -381,23 +633,24 @@ export default function MapPage() {
       map.removeLayer(selRef.current)
       selRef.current = null
     }
-    if (!selectedPoi) return
-    const p = selectedPoi
-    const c = poiCats[p.cat].color
+    if (!selectedItem) return
+    const p = selectedItem
+    const def = catDefs.get(p.cat)
+    if (!def) return
+    const isPoi = p.origin === 'poi'
+    const size = isPoi ? 30 : 26
+    const c = def.color
+    const inner = isPoi
+      ? `<div class="poi-tile ${p.src}" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${def.path}" fill="currentColor"/></svg>${found.set.has(p.id) ? '<i class="ok" aria-hidden="true">✓</i>' : ''}</div>`
+      : `<div class="ap sel" style="--c:${c}"><span>${def.emoji ?? ''}</span>${found.set.has(p.id) ? '<i class="ok" aria-hidden="true">✓</i>' : ''}</div>`
     const m = L.marker(toLL(p.gx, p.gy), {
       zIndexOffset: 1000,
-      icon: L.divIcon({
-        className: 'poi-icon sel',
-        iconSize: [30, 30],
-        iconAnchor: [15, 15],
-        html: `<div class="poi-pulse" style="--c:${c}"></div><div class="poi-tile ${p.src}" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[p.cat]}" fill="currentColor"/></svg>${found.set.has(p.id) ? '<i class="ok" aria-hidden="true">✓</i>' : ''}</div>`,
-      }),
+      icon: L.divIcon({ className: 'poi-icon sel', iconSize: [size, size], iconAnchor: [size / 2, size / 2], html: `<div class="poi-pulse" style="--c:${c}"></div>${inner}` }),
     })
     m.bindTooltip(esc(p.name), { permanent: true, direction: 'right', offset: [17, 0], className: 'map-tip sel', opacity: 1 })
-    m.on('click', () => undefined)
     m.addTo(map)
     selRef.current = m
-  }, [selectedPoi, found.set, ready])
+  }, [selectedItem, found.set, ready, catDefs])
 
   /* griglia ufficiale A-M / 1-9 */
   useEffect(() => {
@@ -458,6 +711,13 @@ export default function MapPage() {
     zoneRef.current = g
   }, [cfg.zones, region, ready])
 
+  /* selezione da link quando i dati sono arrivati dopo la mappa */
+  useEffect(() => {
+    if (selected && !byId.has(selected) && (atlas || !selected.startsWith('p'))) {
+      /* id sconosciuto: ignora */
+    }
+  }, [selected, byId, atlas])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName
@@ -469,7 +729,7 @@ export default function MapPage() {
         else if (typing) (e.target as HTMLElement).blur()
         return
       }
-      if (typing || !map) return
+      if (typing || !map || e.metaKey || e.ctrlKey) return
       if (e.key === '/') {
         e.preventDefault()
         setSideOpen(true)
@@ -487,7 +747,7 @@ export default function MapPage() {
     return () => window.removeEventListener('keydown', onKey)
   }, [layersOpen, selected, clearSelection, goHome])
 
-  const toggleCat = (c: PoiCat) => setCatList(catSet.has(c) ? catList.filter((x) => x !== c) : [...catList, c])
+  const toggleCat = (c: string) => setCatList(catSet.has(c) ? effCats.filter((x) => x !== c) : [...effCats, c])
   const toggleGroup = (id: string) =>
     setClosedGroups((prev) => {
       const n = new Set(prev)
@@ -499,25 +759,111 @@ export default function MapPage() {
   const resetAll = () => {
     setQ('')
     setSrc('tutte')
-    setCatList(defaultCats)
+    setCatList(null)
     pickRegion('tutte')
   }
 
-  const bump = (id: string, delta: number, total: number) =>
-    setCounts({ ...counts, [id]: Math.min(total, Math.max(0, (counts[id] ?? 0) + delta)) })
+  const bump = (id: string, delta: number, total: number) => setCounts({ ...counts, [id]: Math.min(total, Math.max(0, (counts[id] ?? 0) + delta)) })
 
-  const share = async (p: Poi) => {
-    const url = `${window.location.origin}${window.location.pathname}#/mappa?p=${p.id}`
+  const share = async (p: Item) => {
+    const url = `${window.location.origin}/mappa?p=${encodeURIComponent(p.id)}`
     if (await copyText(url)) {
       setCopied(p.id)
       window.setTimeout(() => setCopied((c) => (c === p.id ? null : c)), 1600)
     }
   }
 
-  const totalFound = pois.filter((p) => found.set.has(p.id)).length
-  const catCount = (c: PoiCat) => pois.filter((p) => p.cat === c).length
-  const catFound = (c: PoiCat) => pois.filter((p) => p.cat === c && found.set.has(p.id)).length
+  const nextNearest = (p: Item) => {
+    let best: Item | null = null
+    let bd = Infinity
+    for (const q2 of visible) {
+      if (q2.id === p.id || q2.cat !== p.cat || found.set.has(q2.id)) continue
+      const d = (q2.gx - p.gx) ** 2 + (q2.gy - p.gy) ** 2
+      if (d < bd) {
+        bd = d
+        best = q2
+      }
+    }
+    if (best) select(best)
+    return best
+  }
+
+  const downloadOffline = async () => {
+    if (!('caches' in window)) {
+      setOffline('Il browser non supporta l\'uso offline.')
+      return
+    }
+    const urls: string[] = [`${import.meta.env.BASE_URL}data/atlas.json`]
+    for (let z = 0; z <= Z; z++) {
+      const s = 2 ** (z - Z)
+      const w = Math.max(1, Math.round(POSTER.width * s))
+      const h = Math.max(1, Math.round(POSTER.height * s))
+      for (let x = 0; x < Math.ceil(w / 256); x++) for (let y = 0; y < Math.ceil(h / 256); y++) urls.push(`${import.meta.env.BASE_URL}tiles/${z}/${x}/${y}.webp`)
+    }
+    let done = 0
+    setOffline(`Scarico 0/${urls.length}…`)
+    const worker = async () => {
+      while (urls.length) {
+        const u = urls.pop()!
+        try {
+          await fetch(u)
+        } catch {
+          /* ignora */
+        }
+        done++
+        if (done % 40 === 0) setOffline(`Scarico ${done}/${done + urls.length}…`)
+      }
+    }
+    const total = urls.length
+    await Promise.all(Array.from({ length: 8 }, worker))
+    setOffline(`Pronto: ${total} file in cache, la mappa funziona anche offline.`)
+  }
+
+  const totalFound = found.set.size
+  const catCount = (c: string) => allItems.filter((p) => p.cat === c).length
+  const catFound = (c: string) => allItems.filter((p) => p.cat === c && found.set.has(p.id)).length
   const zoomX = 2 ** (zoom - minZoom)
+  const totalAll = poiItems.length + (atlas?.items.length ?? 0)
+
+  const atlasGroups = useMemo(() => {
+    if (!atlas) return []
+    const names = [...new Set(atlas.kinds.map((k) => k.group))]
+    return names.map((g) => ({ id: ATLAS_GROUP_PREFIX + g, label: `${g} (comunità)`, cats: atlas.kinds.filter((k) => k.group === g).map((k) => k.key) }))
+  }, [atlas])
+
+  const counters = useMemo(() => {
+    const m = new Map<string, { total: number; found: number }>()
+    for (const p of allItems) {
+      const c = m.get(p.cat) ?? { total: 0, found: 0 }
+      c.total++
+      if (found.set.has(p.id)) c.found++
+      m.set(p.cat, c)
+    }
+    return m
+  }, [allItems, found.set])
+  void catCount
+  void catFound
+
+  const renderCat = (key: string) => {
+    const def = catDefs.get(key)
+    if (!def) return null
+    const on = catSet.has(key)
+    const c = counters.get(key)
+    const total = key === GTADB_CAT ? (gtadb?.length ?? '≈2.000') : (c?.total ?? 0)
+    return (
+      <li key={key}>
+        <button type="button" className={`cat-row${on ? ' on' : ''}`} aria-pressed={on} onClick={() => toggleCat(key)} style={{ ['--c' as string]: def.color }}>
+          <CatBadge def={def} />
+          <span className="cat-name">{def.label}</span>
+          <span className="cat-n">{c && c.found ? `${c.found}/${total}` : total}</span>
+        </button>
+      </li>
+    )
+  }
+
+  const listItems = visible.slice(0, 200)
+  const sel = selectedItem
+  const selDef = sel ? catDefs.get(sel.cat) : undefined
 
   return (
     <div className={`map-app${sideOpen ? '' : ' side-closed'}`}>
@@ -526,7 +872,9 @@ export default function MapPage() {
           <div>
             <p className="kicker">Atlante interattivo</p>
             <h1>Mappa di Leonida</h1>
-            <p className="side-sub">{pois.length} luoghi · 6 regioni · mappa ufficiale Rockstar</p>
+            <p className="side-sub">
+              {atlas ? `${(totalAll + 1994).toLocaleString('it-IT')} luoghi` : `${poiItems.length} luoghi`} · 6 regioni · mappa ufficiale Rockstar
+            </p>
           </div>
           <button type="button" className="icon-btn" onClick={() => setSideOpen(false)} aria-label="Chiudi pannello filtri">
             ×
@@ -535,7 +883,7 @@ export default function MapPage() {
 
         <div className="side-scroll">
           <div className="side-tools">
-            <button type="button" className="mini-btn" onClick={() => setCatList(Object.keys(poiCats) as PoiCat[])}>
+            <button type="button" className="mini-btn" onClick={() => setCatList([...poiGroups.flatMap((g) => g.cats), ...(atlas?.kinds.map((k) => k.key) ?? [])])}>
               Mostra tutti
             </button>
             <button type="button" className="mini-btn" onClick={() => setCatList([])}>
@@ -549,15 +897,7 @@ export default function MapPage() {
               <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
               <path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
-            <input
-              ref={searchRef}
-              type="search"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Cerca: aeroporto, banca, G7, palude…"
-              autoComplete="off"
-              spellCheck={false}
-            />
+            <input ref={searchRef} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca: aeroporto, banca, G7, meteoriti…" autoComplete="off" spellCheck={false} />
           </label>
 
           <div className="region-row" role="group" aria-label="Regione">
@@ -581,20 +921,30 @@ export default function MapPage() {
                 Quadrante {regionInfo.squares} · {regionInfo.county}
               </em>
               <p>{regionInfo.desc}</p>
+              <p className="small-note">
+                <Link to={`/regioni/${regionInfo.id}`}>Scheda della regione →</Link>
+              </p>
             </div>
           )}
 
           <div className="src-row" role="group" aria-label="Fonte dei dati">
-            {(['tutte', 'ufficiale', 'gioco'] as const).map((s) => (
+            {(
+              [
+                ['tutte', 'Tutte le fonti'],
+                ['ufficiale', 'Ufficiale'],
+                ['gioco', 'Dal gioco'],
+                ['comunita', 'Comunità'],
+              ] as const
+            ).map(([s, label]) => (
               <button key={s} type="button" className={`rchip${src === s ? ' on' : ''}`} aria-pressed={src === s} onClick={() => setSrc(s)}>
-                {s === 'tutte' ? 'Tutte le fonti' : s === 'ufficiale' ? 'Ufficiale' : 'Dal gioco'}
+                {label}
               </button>
             ))}
           </div>
 
           {poiGroups.map((g) => {
             const open = !closedGroups.has(g.id)
-            const total = g.cats.reduce((a, c) => a + catCount(c), 0)
+            const total = g.cats.reduce((a, c) => a + (counters.get(c)?.total ?? 0), 0)
             return (
               <section key={g.id} className="grp">
                 <button type="button" className="grp-head" aria-expanded={open} onClick={() => toggleGroup(g.id)}>
@@ -602,28 +952,46 @@ export default function MapPage() {
                   <em>{total}</em>
                   <Chevron />
                 </button>
-                {open && (
-                  <ul className="cat-list">
-                    {g.cats.map((c) => {
-                      const on = catSet.has(c)
-                      const f = catFound(c)
-                      return (
-                        <li key={c}>
-                          <button type="button" className={`cat-row${on ? ' on' : ''}`} aria-pressed={on} onClick={() => toggleCat(c)} style={{ ['--c' as string]: poiCats[c].color }}>
-                            <span className="cat-ico">
-                              <CatIcon cat={c} size={15} />
-                            </span>
-                            <span className="cat-name">{poiCats[c].label}</span>
-                            <span className="cat-n">{f ? `${f}/${catCount(c)}` : catCount(c)}</span>
-                          </button>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                )}
+                {open && <ul className="cat-list">{g.cats.map((c) => renderCat(c))}</ul>}
               </section>
             )
           })}
+
+          {loadErr && <p className="callout">Non sono riuscito a caricare i dati della comunità. Riprova più tardi.</p>}
+          {!atlas && !loadErr && <p className="muted small-note">Carico i marker della comunità…</p>}
+
+          {atlasGroups.map((g) => {
+            const open = !closedGroups.has(g.id)
+            const total = g.cats.reduce((a, c) => a + (counters.get(c)?.total ?? 0), 0)
+            const foundN = g.cats.reduce((a, c) => a + (counters.get(c)?.found ?? 0), 0)
+            return (
+              <section key={g.id} className="grp">
+                <button type="button" className="grp-head" aria-expanded={open} onClick={() => toggleGroup(g.id)}>
+                  <span>{g.label}</span>
+                  <em>
+                    {foundN ? `${foundN}/` : ''}
+                    {total.toLocaleString('it-IT')}
+                  </em>
+                  <Chevron />
+                </button>
+                {open && <ul className="cat-list">{g.cats.map((c) => renderCat(c))}</ul>}
+              </section>
+            )
+          })}
+
+          <section className="grp">
+            <button type="button" className="grp-head" aria-expanded={!closedGroups.has('gtadb')} onClick={() => toggleGroup('gtadb')}>
+              <span>Edifici reali (gtadb)</span>
+              <em>{gtadb ? gtadb.length.toLocaleString('it-IT') : '≈2.000'}</em>
+              <Chevron />
+            </button>
+            {!closedGroups.has('gtadb') && (
+              <>
+                <ul className="cat-list">{renderCat(GTADB_CAT)}</ul>
+                <p className="muted small-note">Hotel, locali e palazzi con l&apos;indirizzo reale a cui si ispirano. Dati gtadb.org (CC BY 4.0), caricati solo se li attivi.</p>
+              </>
+            )}
+          </section>
 
           <section className="grp">
             <button type="button" className="grp-head" aria-expanded={!closedGroups.has('tracker')} onClick={() => toggleGroup('tracker')}>
@@ -633,7 +1001,7 @@ export default function MapPage() {
             </button>
             {!closedGroups.has('tracker') && (
               <div className="tracker">
-                <p className="muted small-note">Conteggi dal gioco senza posizioni sulla mappa: usa i contatori per tenere il conto di ciò che trovi.</p>
+                <p className="muted small-note">Contatori manuali dei totali di gioco. Per i singoli luoghi usa «Segna come visitato» sulla mappa.</p>
                 {trackerGroups.map((tg) => {
                   const rows = trackerRows.filter((t) => t.group === tg)
                   if (!rows.length) return null
@@ -680,20 +1048,21 @@ export default function MapPage() {
           <section className="grp">
             <button type="button" className="grp-head" aria-expanded={!closedGroups.has('elenco')} onClick={() => toggleGroup('elenco')}>
               <span>Elenco luoghi visibili</span>
-              <em>{visible.length}</em>
+              <em>{visible.length.toLocaleString('it-IT')}</em>
               <Chevron />
             </button>
             {!closedGroups.has('elenco') && (
               <ul className="poi-list">
-                {visible.map((p) => (
+                {listItems.map((p) => (
                   <li key={p.id}>
                     <button type="button" className={selected === p.id ? 'on' : ''} onClick={() => select(p, true)}>
-                      <i className="dot" style={{ background: poiCats[p.cat].color }} />
+                      <i className="dot" style={{ background: catDefs.get(p.cat)?.color }} />
                       <span>{p.name}</span>
                       <em>{p.approx ? `~${p.sq}` : p.sq}</em>
                     </button>
                   </li>
                 ))}
+                {visible.length > listItems.length && <li className="muted pad">… e altri {(visible.length - listItems.length).toLocaleString('it-IT')}: restringi i filtri.</li>}
                 {visible.length === 0 && <li className="muted pad">Nessun luogo con questi filtri.</li>}
               </ul>
             )}
@@ -701,18 +1070,42 @@ export default function MapPage() {
 
           <div className="side-foot">
             <p className="muted small-note">
-              <SourceBadge kind="ufficiale" /> nome e posizione letti sulla mappa ufficiale Rockstar. <SourceBadge kind="gioco" /> luoghi legati a missioni e trofei: posizione indicativa (~) dentro la zona nota.
+              <SourceBadge kind="ufficiale" /> nome e posizione dalla mappa ufficiale Rockstar. <SourceBadge kind="gioco" /> luoghi di missioni e trofei, posizione indicativa (~). <SourceBadge kind="comunita" /> marker di dataset aperti CC BY 4.0 e edifici gtadb;
+              descrizioni in inglese come nella fonte. Geografia in scala della mappa ufficiale, quadranti A–M / 1–9.
             </p>
             <p className="muted small-note legal">
-              Base cartografica: <a href="https://www.rockstargames.com/VI/downloads" target="_blank" rel="noreferrer">mappa ufficiale di Leonida</a> © Rockstar Games / Take-Two Interactive, scaricata dal sito Rockstar e
-              usata come fan site non commerciale secondo la <a href="https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material" target="_blank" rel="noreferrer">policy sul materiale protetto</a>. Su richiesta di Take-Two verrà rimossa.
+              Marker: «Map data from Open GTA 6 Map (fbritoferreira), CC BY 4.0» (
+              <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noreferrer noopener">
+                repository
+              </a>
+              ) e «GTA VI Landmarks Data (CC BY 4.0) — map.gtadb.org» (
+              <a href="https://map.gtadb.org" target="_blank" rel="noreferrer noopener">
+                gtadb.org
+              </a>
+              ), con coordinate convertite da noi nella griglia del poster. <Link to="/fonti">Dettagli e modifiche</Link>.
+            </p>
+            <p className="muted small-note legal">
+              Base cartografica: <a href="https://www.rockstargames.com/VI/downloads" target="_blank" rel="noreferrer noopener">mappa ufficiale di Leonida</a> © Rockstar Games / Take-Two Interactive, usata come fan site non commerciale secondo la{' '}
+              <a href="https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material" target="_blank" rel="noreferrer noopener">
+                policy sul materiale protetto
+              </a>
+              . Su richiesta di Take-Two verrà rimossa.
             </p>
             <div className="side-foot-row">
-              <span className="muted small-note">{totalFound} luoghi segnati come visitati</span>
+              <span className="muted small-note">{totalFound} luoghi visitati</span>
               <button type="button" className="link-btn" onClick={resetAll}>
                 Azzera filtri
               </button>
             </div>
+            <div className="side-foot-row">
+              <button type="button" className="link-btn" onClick={downloadOffline}>
+                Scarica la mappa per l&apos;uso offline
+              </button>
+              <Link to="/progressi" className="link-btn">
+                Backup progressi
+              </Link>
+            </div>
+            {offline && <p className="muted small-note">{offline}</p>}
           </div>
         </div>
       </aside>
@@ -725,8 +1118,14 @@ export default function MapPage() {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
             </svg>
-            Filtri e luoghi <span>{visible.length}</span>
+            Filtri e luoghi <span>{visible.length.toLocaleString('it-IT')}</span>
           </button>
+        )}
+
+        {busy && atlasVisible.length > 300 && (
+          <div className="map-busy" role="status">
+            Carico {atlasVisible.length.toLocaleString('it-IT')} marker…
+          </div>
         )}
 
         <div className="map-top-right">
@@ -765,6 +1164,12 @@ export default function MapPage() {
                   <span>{label}</span>
                 </label>
               ))}
+              {wake.supported && (
+                <label className="switch">
+                  <input type="checkbox" checked={wake.active} onChange={() => wake.toggle()} />
+                  <span>Tieni lo schermo acceso</span>
+                </label>
+              )}
               <h2>Etichette dei luoghi</h2>
               <div className="style-row">
                 {(
@@ -816,43 +1221,70 @@ export default function MapPage() {
             </svg>
             Dal gioco
           </span>
-          <span className="credit">Mappa © Rockstar Games</span>
+          <span className="credit">Mappa © Rockstar Games · marker CC BY 4.0</span>
         </div>
 
-        {selectedPoi ? (
-          <div className="poi-panel" role="dialog" aria-label={`Dettaglio: ${selectedPoi.name}`} style={{ ['--c' as string]: poiCats[selectedPoi.cat].color }}>
+        {sel && selDef ? (
+          <div className="poi-panel" role="dialog" aria-label={`Dettaglio: ${sel.name}`} style={{ ['--c' as string]: selDef.color }}>
             <button type="button" className="panel-x" onClick={clearSelection} aria-label="Chiudi dettaglio">
               ×
             </button>
             <p className="poi-cat">
-              <span className="cat-ico">
-                <CatIcon cat={selectedPoi.cat} size={14} />
-              </span>
-              {poiCats[selectedPoi.cat].label}
+              <CatBadge def={selDef} size={14} />
+              {selDef.label}
             </p>
-            <h2>{selectedPoi.name}</h2>
+            <h2>{sel.name}</h2>
             <div className="meta-row tight">
-              <SourceBadge kind={selectedPoi.src} />
-              <span className="tag">{selectedPoi.approx ? `Quadrante ~${selectedPoi.sq}` : `Quadrante ${selectedPoi.sq}`}</span>
-              {selectedPoi.approx && <span className="tag">Posizione indicativa</span>}
-              <span className="tag tag-cat">{regionName(selectedPoi.region)}</span>
+              <SourceBadge kind={sel.src} />
+              <span className="tag">{sel.approx ? `Quadrante ~${sel.sq}` : `Quadrante ${sel.sq}`}</span>
+              {sel.approx && <span className="tag">Posizione indicativa</span>}
+              <span className="tag tag-cat">{regionName(sel.region)}</span>
             </div>
-            <p>{selectedPoi.desc}</p>
-            {selectedPoi.tip && <p className="poi-tip">{selectedPoi.tip}</p>}
+            {sel.origin === 'poi' ? (
+              <p>{sel.desc}</p>
+            ) : (
+              <>
+                {sel.type && sel.type !== sel.name && <p className="poi-type">{sel.type}</p>}
+                {sel.origin === 'atlas' && sel.desc && (
+                  <p>
+                    <span className="small-note muted">Nota della fonte (inglese): </span>
+                    {sel.desc}
+                  </p>
+                )}
+                {sel.origin === 'gtadb' && <p>{sel.desc}</p>}
+                {sel.real && (
+                  <p className="poi-tip">
+                    Controparte reale: {sel.real}
+                  </p>
+                )}
+                {sel.area && sel.origin === 'atlas' && <p className="muted small-note">Zona: {sel.area}</p>}
+              </>
+            )}
+            {sel.tip && <p className="poi-tip">{sel.tip}</p>}
+            {sel.origin !== 'poi' && (
+              <p className="muted small-note">
+                Dati: {sel.origin === 'gtadb' ? 'gtadb.org e collaboratori' : 'Open GTA 6 Map'}, CC BY 4.0 — <Link to="/fonti">fonti e modifiche</Link>.
+              </p>
+            )}
             <div className="poi-actions">
-              <button
-                type="button"
-                className={`btn btn-sm${found.set.has(selectedPoi.id) ? ' btn-done' : ''}`}
-                aria-pressed={found.set.has(selectedPoi.id)}
-                onClick={() => found.toggle(selectedPoi.id)}
-              >
-                {found.set.has(selectedPoi.id) ? '✓ Visitato' : 'Segna come visitato'}
+              <button type="button" className={`btn btn-sm${found.set.has(sel.id) ? ' btn-done' : ''}`} aria-pressed={found.set.has(sel.id)} onClick={() => found.toggle(sel.id)}>
+                {found.set.has(sel.id) ? '✓ Visitato' : 'Segna come visitato'}
               </button>
-              <button type="button" className="btn btn-sm btn-line" onClick={() => share(selectedPoi)}>
-                {copied === selectedPoi.id ? 'Link copiato!' : 'Copia link'}
+              {sel.origin === 'atlas' && (
+                <button type="button" className="btn btn-sm btn-line" onClick={() => nextNearest(sel)}>
+                  Prossimo più vicino
+                </button>
+              )}
+              <button type="button" className="btn btn-sm btn-line" onClick={() => share(sel)}>
+                {copied === sel.id ? 'Link copiato!' : 'Copia link'}
               </button>
-              {selectedPoi.region !== 'altro' && region !== selectedPoi.region && (
-                <button type="button" className="btn btn-sm btn-line" onClick={() => pickRegion(selectedPoi.region)}>
+              {sel.origin === 'poi' && (
+                <Link className="btn btn-sm btn-line" to={poiPath(pois.find((x) => x.id === sel.id)!)}>
+                  Scheda
+                </Link>
+              )}
+              {sel.region !== 'altro' && region !== sel.region && (
+                <button type="button" className="btn btn-sm btn-line" onClick={() => pickRegion(sel.region)}>
                   Mostra regione
                 </button>
               )}

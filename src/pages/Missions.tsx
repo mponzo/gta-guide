@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Chip, EmptyState, PageHead, Progress, SearchBox, SourceBadge, norm } from '../components/ui'
+import { sidePath, storyPath } from '../content'
 import { chapters, sideMissions, storyMissions, type SideKind, type Who } from '../data/missions'
+import { walkthroughs } from '../data/walkthroughs'
+import { Link } from '../router'
 import { usePersistedSet } from '../hooks/usePersisted'
 
 type Tab = 'storia' | 'secondarie'
@@ -224,6 +227,9 @@ export default function Missions() {
                                       Sblocca il trofeo <b>{m.trophy}</b>.
                                     </p>
                                   )}
+                                  <p>
+                                    <Link to={storyPath(m)}>{walkthroughs[m.n] ? 'Walkthrough completo →' : 'Apri la scheda →'}</Link>
+                                  </p>
                                   <p className="muted small-note">
                                     Missione {m.n} di {storyMissions.length} · Capitolo {m.chapter} · {c.setting}
                                   </p>
@@ -299,6 +305,12 @@ export default function Missions() {
                         <dd>{m.hundred}</dd>
                       </div>
                     )}
+                    <div>
+                      <dt>Scheda</dt>
+                      <dd>
+                        <Link to={sidePath(m)}>Apri la pagina →</Link>
+                      </dd>
+                    </div>
                   </dl>
                 )}
               </li>

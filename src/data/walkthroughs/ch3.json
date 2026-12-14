@@ -1,0 +1,1235 @@
+[
+ {
+  "n": 36,
+  "titolo": "Welcome to Vice City",
+  "sblocco": "Parte da sola, senza marcatore, appena finisce Checking Out: Jason e Lucia entrano in città in auto. Non puoi saltarla.",
+  "obiettivi": [
+   "Guida verso la città finché Jason chiama Dre'Quan, poi vai al Jack of Hearts a Crosstown (l'auto si ferma da sola davanti al locale).",
+   "L'ingresso principale è bloccato dal buttafuori: fai il giro e raggiungi l'entrata sul retro.",
+   "Segui Dre'Quan nel locale fino alle scale.",
+   "Sali al piano di sopra e incontra Boobie Ike.",
+   "Torna all'auto e guida fino all'appartamento che Boobie ti presta a Bayside.",
+   "Parcheggia nel posto coperto, entra dalla porta principale e sali al secondo piano: l'appartamento è il 201."
+  ],
+  "opzionali": [
+   "Alle scale Dre'Quan ti offre dei soldi finti da lanciare alle ballerine: usa la mira Focus su una ballerina e il tasto di lancio, poi torna da lui."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Parcheggia nel posto coperto: le auto di proprietà restano lì per tutto il capitolo.",
+   "Se l'obiettivo dell'appartamento non avanza, controlla di aver lasciato l'auto nel parcheggio laterale e prendi le scale dalla hall.",
+   "Rifiutare i soldi da lanciare accorcia la scena e non cambia nulla."
+  ],
+  "errori": [],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "GTA Culture",
+    "url": "https://gtaculture.com/missions/gta-6-welcome-to-vice-city-mission"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639179"
+   },
+   {
+    "nome": "gta.guide",
+    "url": "https://gta.guide/gta-6/missions/welcome-to-vice-city"
+   },
+   {
+    "nome": "Output Lag",
+    "url": "https://outputlag.com/guides/gta-6-welcome-to-vice-city-mission/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 37,
+  "titolo": "Dealer's Choice",
+  "sblocco": "Dopo Welcome to Vice City, gioca come Jason e torna al Jack of Hearts di Crosstown per incontrare Dre'Quan. È una missione solo Jason.",
+  "obiettivi": [
+   "Sali nello studio del Jack of Hearts ed entra nella cabina di registrazione.",
+   "Segui Dre'Quan da Boobie, poi guida fino all'appartamento di Tyrone e scegli il prodotto da vendere.",
+   "Segui Dre'Quan fuori; nel parco ti passa un pallone da football: rilancialo ai ragazzini, poi torna all'auto.",
+   "Guida fino ai compratori, parcheggia e segui Dre'Quan a piedi. Consegna il prodotto quando richiesto.",
+   "Riprendi il borsone coi soldi e torna verso l'auto: un uomo ti attacca comunque, stendilo a mani nude.",
+   "Guida Dre'Quan verso Southside: a metà strada una scena chiude la missione."
+  ],
+  "opzionali": [
+   "Se vuoi saltare la domanda sul «gancio» della canzone, chiedi a Dre'Quan di Boobie prima che la proponga."
+  ],
+  "scelte": [
+   "Pure o Cut: con Pure lo scambio fila liscio; con Cut i compratori si accorgono del taglio e ti ostili.",
+   "Con Cut scegli «My Bad, Half Price?» per evitare la sparatoria: ricevi metà somma e ti ridanno il prodotto.",
+   "«Take It or Leave It» (o l'esitazione) scatena uno scontro a fuoco e un livello di ricercato.",
+   "La scelta del gancio musicale viene ripresa nel testo della canzone più avanti (una fonte)."
+  ],
+  "consigli": [
+   "Scegli Pure se vuoi la via più semplice: il compenso è lo stesso in ogni caso ($1.500 sul conto).",
+   "Se lo scontro parte, prendi subito il borsone dal retro dell'auto e vai via prima che arrivi la polizia.",
+   "Contro l'uomo che ti blocca dopo lo scambio bastano i colpi corpo a corpo."
+  ],
+  "errori": [
+   "Rispondere troppo tardi al compratore equivale a scegliere «Take It or Leave It».",
+   "Violenza e ricercato peggiorano il profilo criminale, anche se la paga non cambia."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639174"
+   },
+   {
+    "nome": "GTA VI Field Guide",
+    "url": "https://gtafieldguide.com/missions/chapter-3/dealers-choice/"
+   },
+   {
+    "nome": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-dealers-choice-go-see-drequan-walkthrough/"
+   },
+   {
+    "nome": "Polygon",
+    "url": "https://www.polygon.com/gta-6-dealers-choice-pure-cut-explained/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 38,
+  "titolo": "Meet the Heders",
+  "sblocco": "Dopo Dealer's Choice serve la visita di Cal all'appartamento e poi la chiamata di Brian, anche dopo uno o due giorni di gioco. Si avvia dal sacco coi vestiti in camera.",
+  "obiettivi": [
+   "Interagisci col sacco dei vestiti nella camera da letto dell'appartamento di Bayside e preparati.",
+   "Guida fino al ristorante di Vice Beach e sali al bar Effluvia sul tetto per incontrare Brian e Lori.",
+   "A cena segui la conversazione; quando compare il comando, passa a Lucia.",
+   "Come Lucia vai al porto: nel parcheggio c'è il furgone bianco Port Vice City. Apri le porte posteriori.",
+   "Entra nel cantiere navale dall'ingresso principale, cerca i container gialli SCOOP e apri quello in cima alla pila col Cut-off Tool.",
+   "Insegui il camion che porta via l'auto, salta sul rimorchio, entra nella Pegassi Tempesta e fuggi dalla polizia.",
+   "Porta l'auto nel garage indicato a La Perle per concludere."
+  ],
+  "opzionali": [
+   "Al bar puoi prendere i Mai Tai, ordinare il piatto consigliato da Lucia (Surf and Turf) o accettare il sigaro di Brian."
+  ],
+  "scelte": [
+   "Surf and Turf al tavolo dà punti relazione con Lucia.",
+   "Mettere troppa fretta a Lucia mentre si prepara costa punti relazione.",
+   "Il sigaro di Brian dà un bonus Focus, ma il controllo passa subito a Lucia e il bonus si spreca."
+  ],
+  "consigli": [
+   "Usa Focus nel cantiere per evidenziare i container SCOOP: quello giusto è in cima, si sale col muletto giallo.",
+   "Col Cut-off Tool tieni premuto R2/RT e segui la barra rosa: più sei preciso, più è veloce.",
+   "La Tempesta ha il nitro (L3): usalo per staccare la polizia, ma un incidente ad alta velocità può essere fatale."
+  ],
+  "errori": [
+   "Non entrare dall'ingresso indicato: le guardie si allertano e parte uno scontro o arriva la polizia.",
+   "Se perdi il camion, l'auto si recupera nel complesso di Salton, ma con molta più resistenza."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/meet-the-heders"
+   },
+   {
+    "nome": "The Games Wiki",
+    "url": "https://thegameswiki.com/gta6/wiki/meet-the-heders"
+   },
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-meet-the-heders-walkthrough-find-and-open-the-scoop-container/"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639195"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 39,
+  "titolo": "Dubious Provenance",
+  "sblocco": "Dopo Dealer's Choice: apri il sacco nell'armadio dell'appartamento di Bayside. Dura tre parti e richiede il passare dei giorni di gioco tra una e l'altra.",
+  "obiettivi": [
+   "Parte 1: vai a Evelyn Andrews Antiques a Capri (il negozio è chiuso, entra dal retro) e consegna la statua a Halifax: lascia il suo orologio come garanzia.",
+   "Parte 2: dopo qualche giorno rientra nel negozio dal retro (scale, tetto basso, finestra sopra il condizionatore) e cerca nel cassetto della scrivania a nord.",
+   "Vai al Sweetbay Inn, sali al piano superiore lato ovest e bussa alla camera di Halifax.",
+   "Parte 3: quando Evelyn chiama, parla con lei e vai alla casa di Maryam, nel nordovest di Capri.",
+   "Insegui Halifax in acqua con la Seashark, poi a piedi e in moto.",
+   "Come Lucia, ferma Halifax con un colpo alle gambe in Focus e chiama Jason, poi decidi cosa fare e raggiungi il lockup."
+  ],
+  "opzionali": [
+   "Parte 2 e 3 sono opzionali per la storia, ma danno denaro e un'auto (almeno due fonti).",
+   "L'orologio ricevuto va equipaggiato dal guardaroba: non si indossa da solo."
+  ],
+  "scelte": [
+   "Parte 1: dai la statua a Halifax. Se rifiuti, chiamalo prima della fine del capitolo o perdi le parti 2 e 3.",
+   "Parte 2: scegli «Fidati di Halifax», così si sblocca la parte 3 (una fonte riporta l'effetto opposto).",
+   "Parte 3: risparmiarlo evita un colpo al profilo criminale; il bottino non cambia."
+  ],
+  "consigli": [
+   "Se non arriva il prompt per la parte successiva, fai altre missioni o dormi per far passare il tempo.",
+   "Salva a mano prima della parte 3: le missioni non si rigiocano.",
+   "Completare la parte 1 sblocca altre missioni del capitolo, come Boobie Time e Here, Kitty Kitty."
+  ],
+  "errori": [
+   "Non rifiutare la statua alla parte 1 senza richiamare Halifax in tempo.",
+   "Non rispondere «non fidarti» alla parte 2 se vuoi la strada più sicura."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-dubious-provenance-walkthrough-should-you-trust-halifax/"
+   },
+   {
+    "nome": "GAMES.GG",
+    "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-dubious-provenance-guide-walkthrough-and-choices/"
+   },
+   {
+    "nome": "KeenGamer",
+    "url": "https://www.keengamer.com/articles/guides/gta-6-benedict-halifax-full-dubious-provenance-walkthrough/"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639172"
+   }
+  ],
+  "confidenza": "media"
+ },
+ {
+  "n": 40,
+  "titolo": "Mami Knows Best",
+  "sblocco": "Missione solo Lucia, disponibile dopo Dealer's Choice. Sulla mappa è «Catch Up With Mia»: entra nel caffè di Peacock Bay.",
+  "obiettivi": [
+   "Incontra Mia al caffè, poi guida la sua auto blu fino alla casa in vendita a Hamlet.",
+   "Esplora la casa e aiuta Mia.",
+   "Ripulisci il prato: porta ogni oggetto al cassonetto sul vialetto e lancialo dentro con R2/RT.",
+   "Vai sul retro e togli il materasso dalla piscina tenendo i grilletti e premendo Croce/A a ritmo.",
+   "Quando compare l'obiettivo di salvare Mia, spara subito all'alligatore in Focus: se aspetti, la missione fallisce.",
+   "Dopo l'incontro coi proprietari, prendi l'escavatore Maibatsu B3000 nel cantiere di fronte e demolisci casa e auto.",
+   "Rientra nell'auto di Mia e guidala fino agli uffici Caminos Associates."
+  ],
+  "opzionali": [
+   "Puoi saltare l'escavatore e salire in auto: la missione procede lo stesso."
+  ],
+  "scelte": [
+   "Usare l'escavatore: i danni sono permanenti, ma non ci sono altre conseguenze."
+  ],
+  "consigli": [
+   "Nell'escavatore la leva sinistra muove il braccio, R1/RB chiude la benna: puoi sollevare e lanciare le auto.",
+   "Per l'alligatore servono più colpi: usa Focus e mira alle zone deboli.",
+   "Jason ti chiama mentre pulisci il prato: è normale, continua a lavorare."
+  ],
+  "errori": [
+   "Non tardare a sparare quando compare «Save Mia»: la missione fallisce."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "Output Lag",
+    "url": "https://outputlag.com/guides/gta-6-mami-knows-best-mission/"
+   },
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/mami-knows-best"
+   },
+   {
+    "nome": "xd.deals",
+    "url": "https://xd.deals/gta-6/guides/gta-6-mami-knows-best-walkthrough"
+   },
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-mami-knows-best-mission-walkthrough/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 41,
+  "titolo": "South Leonida Real Estate",
+  "sblocco": "Solo Lucia, dopo Mami Knows Best. Mia deve contattarti, e può servire molti giorni di gioco. Vai al suo ufficio a Hamlet.",
+  "obiettivi": [
+   "Vai all'ufficio di Mia a Hamlet e leggi il biglietto sulla porta.",
+   "Raggiungi la casa degli M7 in fondo alla strada: l'auto di Mia è fuori, ma lei no.",
+   "Cerca Mia nella casa, poi esci e segui in auto chi la porta via, restando a distanza.",
+   "Entra nell'edificio dalla porta sul lato sud del vicolo: l'imboscata è inevitabile.",
+   "Guida il boss a vedere le proprietà indicate.",
+   "Alla casa finale proteggi Mia: elimina i tre nemici nel retro e poi quelli sul fronte.",
+   "Rientra e colpisci Viper quando si apre lo spazio per farlo."
+  ],
+  "opzionali": [
+   "Nel retro, uno dei nemici ha un fucile Kozlov Hind: puoi prenderlo.",
+   "Nella camera principale c'è un kit medico."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Durante l'inseguimento tieni la freccia sull'auto bianca: diventa gialla se ti notano.",
+   "Se perdi l'auto, Mia ti chiama e ti dice dov'è: seguendo le sue indicazioni arrivi comunque.",
+   "Prima di entrare nell'ultima casa tira fuori un'arma migliore della pistola iniziale."
+  ],
+  "errori": [],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "The Games Wiki",
+    "url": "https://thegameswiki.com/gta6/wiki/south-leonida-real-estate"
+   },
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/south-leonida-real-estate"
+   },
+   {
+    "nome": "GTABase",
+    "url": "https://www.gtabase.com/gta-6/missions/south-leonida-real-estate"
+   },
+   {
+    "nome": "GTA Wiki",
+    "url": "https://gta.wiki/w/South_Leonida_Real_Estate"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 42,
+  "titolo": "Tyrone",
+  "sblocco": "Solo Jason, dopo la parte 1 di Dubious Provenance. Compare poco dopo Dealer's Choice, quando Boobie scrive a Jason.",
+  "obiettivi": [
+   "Vai al complesso di appartamenti di Tyrone a La Perle come Jason e bussa alla sua porta.",
+   "Parla con Tyrone: ti accoglie in ogni caso, indipendentemente da Pure o Cut.",
+   "Ascolta cosa cerca: compra ciò che trovi in strada, ma vuole sapere da dove arriva il Kitty Litter.",
+   "Accetta di cercare Charles: Here, Kitty Kitty parte subito dopo."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Alcune guide la considerano parte di Here, Kitty Kitty («Speak with Tyrone»): è una sola visita che scorre nella missione successiva.",
+   "Prima di procedere tieni circa $20 in contanti per la via rapida verso Charles.",
+   "Non ha un compenso a parte: lo sblocco del punto di consegna di Tyrone arriva a fine Here, Kitty Kitty."
+  ],
+  "errori": [],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "GTA Culture",
+    "url": "https://gtaculture.com/missions/gta-6-here-kitty-kitty-mission"
+   },
+   {
+    "nome": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-here-kitty-kitty-speak-with-tyrone-walkthrough/"
+   },
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-here-kitty-kitty-mission-walkthrough-how-to-find-charles/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 43,
+  "titolo": "Here, Kitty Kitty",
+  "sblocco": "Solo Jason: parte subito dopo la visita a Tyrone (richiede la parte 1 di Dubious Provenance). Dook ti manda l'indirizzo di Charles.",
+  "obiettivi": [
+   "Vai all'appartamento 209 di Charles, a Rockridge (secondo piano).",
+   "Ottieni la pista: paga 20 $ all'uomo fuori, oppure entra a forza e ispeziona la bottiglia in cucina e lo scontrino di Aline's Thrift Store in camera.",
+   "Raggiungi l'accampamento sul bordo nordovest di La Perle e sfonda la porta al piano terra.",
+   "Insegui Charles su per le scale: se qualcuno ti blocca, stendilo a mani nude.",
+   "Avvicinati a lui all'ultimo piano.",
+   "Scendi e perquisisci per trovare il sacchetto di Kitty Litter: la missione finisce."
+  ],
+  "opzionali": [],
+  "scelte": [
+   "Come ottenere la pista: pagare 20 $ o perquisire l'appartamento. Portano allo stesso accampamento."
+  ],
+  "consigli": [
+   "Usa i pugni con gli sbandati: spararli attira la polizia e complica la missione.",
+   "Non sparare a Charles: colpirlo conta come azione violenta sul profilo di Jason.",
+   "Non serve lanciarti dall'edificio per scendere in fretta: usa le scale.",
+   "Alla fine Tyrone diventa un punto di consegna per merce rubata."
+  ],
+  "errori": [
+   "Qualunque cosa tu dica a Charles, la scena non cambia: non cercare soluzioni diverse."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-here-kitty-kitty-speak-with-tyrone-walkthrough/"
+   },
+   {
+    "nome": "GTA Culture",
+    "url": "https://gtaculture.com/missions/gta-6-here-kitty-kitty-mission"
+   },
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-here-kitty-kitty-mission-walkthrough-how-to-find-charles/"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639474"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 44,
+  "titolo": "Kitty Litter Labs",
+  "sblocco": "Opzionale, solo Jason: si apre dopo Here, Kitty Kitty. Tyrone segna i primi laboratori sulla mappa con aree di ricerca viola.",
+  "obiettivi": [
+   "Vai nell'area viola indicata sulla mappa e cerca il laboratorio sintetico.",
+   "Riconoscilo da fumo rosa, tubi di ventilazione arancioni, taniche rosa e dal furgone «Spin On This» parcheggiato fuori.",
+   "Entra (di nascosto o con la forza) e occupati dei presenti.",
+   "Cerca denaro e oggetti utili all'interno.",
+   "Appicca il fuoco: spara a un contenitore di gas o a una provetta rosa, oppure lancia una molotov.",
+   "Esci subito: la distruzione allerta la polizia."
+  ],
+  "opzionali": [
+   "Ci sono circa 20 laboratori sparsi per la mappa (le fonti non concordano sul numero esatto richiesto).",
+   "Se giochi in modo non letale, porta fuori i feriti prima di dare fuoco."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Alcuni addetti non sono ostili: parlare con loro può rivelare altri laboratori.",
+   "I laboratori sono edifici enterabili più scuri sulla mappa.",
+   "Prima di incendiare, raccogli tutto il contante e le scorte che trovi."
+  ],
+  "errori": [
+   "Resta fuori dal fuoco e non indugiare dentro: i laboratori incendiati attirano la polizia."
+  ],
+  "durata": "circa 5 min per il primo laboratorio",
+  "fonti": [
+   {
+    "nome": "The Leonida",
+    "url": "https://theleonida.com/guides/gta-6-kitty-litter-labs-walkthrough"
+   },
+   {
+    "nome": "GamesRadar+",
+    "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-kitty-litter-labs/"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/641844"
+   },
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-kitty-litter-lab-locations/"
+   }
+  ],
+  "confidenza": "media"
+ },
+ {
+  "n": 45,
+  "titolo": "Car Service",
+  "sblocco": "Solo Lucia, circa un giorno di gioco dopo Meet the Heders, quando arriva un messaggio di Raul. Il marcatore è a Salton, a sud di Vice City.",
+  "obiettivi": [
+   "Vai al punto segnato a Salton come Lucia.",
+   "Apri il bagagliaio dell'auto a nord del cantiere: dentro ci sono una Klose K17 silenziata e granate flash.",
+   "Entra nell'officina clandestina (chop shop): scavalca il muro o sali sul furgone bianco e sul tetto in metallo.",
+   "Cerca la Benefactor Schafter V12 sotto la tettoia centrale, accanto alla stanzetta.",
+   "Esci con l'auto e perdi la polizia, se ti vede.",
+   "Guidala nel parcheggio di Leonida Auto World a Balsero: la scena con Randy chiude la missione."
+  ],
+  "opzionali": [
+   "Puoi verificare l'auto scansionandola con l'app WAINK."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Dal tetto in metallo elimini le guardie una a una con la pistola silenziata.",
+   "Il cane vicino ai cancelli non è un nemico: non ucciderlo, penalizza il profilo criminale.",
+   "Apri il cancello sparandogli o scendendo a premere il comando.",
+   "Il compenso è di $3.000 e Randy diventa un punto di consegna per veicoli."
+  ],
+  "errori": [
+   "Se distruggi l'auto, la missione fallisce.",
+   "Devi entrare nel parcheggio: fermarti sul ciglio della strada non conta."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-car-service-walkthrough-how-to-steal-the-schafter-v12/"
+   },
+   {
+    "nome": "GTA6 WikiDB",
+    "url": "https://gta6wikidb.com/missions/car-service/"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639270"
+   },
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/car-service"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 46,
+  "titolo": "Top Billing",
+  "sblocco": "Si sblocca dopo Car Service, quando Dre'Quan ti invita al Jack of Hearts. Puoi iniziarla come Jason o Lucia: ci sono entrambi.",
+  "obiettivi": [
+   "Entra nel Jack of Hearts e vai nei camerini, dietro la porta «Staff Only» accanto alle scale.",
+   "Dopo la scena, come Lucia, cerca le Real Dimez: esci sul retro, nel parcheggio.",
+   "Segui Roxy con l'auto di Bae-Luxe: un treno ti taglierà la strada.",
+   "Guida fino a Peewees e ordina da mangiare per tutti.",
+   "Vai alla festa a Salton: come Lucia entra da sola e trova Roxy in una camera sul retro.",
+   "Fai spostare Jacki, ad esempio liberando il cane in cucina, ed entra nella stanza.",
+   "Come Jason apri la cassetta elettrica verde e spegni la corrente girando l'interruttore sulla sinistra.",
+   "Come Lucia segui Roxy fuori per concludere."
+  ],
+  "opzionali": [
+   "Al Peewees puoi dare patatine, contanti o niente all'uomo che si avvicina: cambia poco.",
+   "Puoi fermarti a guardare l'esibizione sul palco prima di cercare le Dimez."
+  ],
+  "scelte": [
+   "Aiuto allo sconosciuto da Peewees: patatine, contanti o nulla. Modifica solo la scena."
+  ],
+  "consigli": [
+   "Non importa quanto bene segui Roxy: l'inseguimento è scriptato e finisce con il treno.",
+   "Se arrivi con un solo protagonista, l'altro si unisce a missione iniziata.",
+   "Se perdi il comando rapido contro Kamal, devi sfondare la porta e affrontarlo."
+  ],
+  "errori": [],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-top-billing-walkthrough-how-to-complete-the-mission-and-rewards/"
+   },
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/top-billing"
+   },
+   {
+    "nome": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-top-billing-watch-the-real-dimez-walkthrough/"
+   },
+   {
+    "nome": "GTABase",
+    "url": "https://www.gtabase.com/gta-6/missions/top-billing"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 47,
+  "titolo": "Boobie Time",
+  "sblocco": "Solo Jason, dopo la parte 1 di Dubious Provenance. Vai al Jack of Hearts a Crosstown: il marcatore è «Talk to Boobie». Se sei con Lucia, separatevi prima.",
+  "obiettivi": [
+   "Incontra Boobie nel locale e prendi il posto di guida della sua Albany '85 Emperor.",
+   "Guida al primo ritiro a Crosstown e attendi che Boobie finisca.",
+   "Vai al secondo ritiro a Rockridge, a sudovest: suona il clacson (L3) e aspetta.",
+   "Guida verso il centro e fermati accanto al locale sul fiume.",
+   "Quando i ladri portano via il borsone, sali sul jet ski e insegui: spara finché non finiscono in un vicolo cieco e recupera il borsone.",
+   "Torna da Boobie, rimonta in auto e portalo allo smoke shop Tropik Haze, a Little Cuba, per incontrare Yasmani."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Dopo la missione puoi vendere merce a Yasmani: è il vero premio, non c'è denaro.",
+   "Mentre aspetti Boobie al primo ritiro puoi premere lo stick destro per guardare dietro.",
+   "Non ci sono ricercati in questa missione."
+  ],
+  "errori": [],
+  "durata": "circa 14 min",
+  "fonti": [
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-boobie-time-walkthrough-how-to-complete-the-mission-and-rewards/"
+   },
+   {
+    "nome": "The Games Wiki",
+    "url": "https://thegameswiki.com/gta6/wiki/boobie-time"
+   },
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/boobie-time"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639282"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 48,
+  "titolo": "First Impressions",
+  "sblocco": "Dopo Car Service, Raul ti contatta. Servono entrambi i protagonisti al garage di Waxman Island: senza di loro la missione non parte.",
+  "obiettivi": [
+   "Al garage di Waxman Island digita il codice 2404 sul tastierino.",
+   "Come Lucia guida la Schafter V12 fino al punto d'incontro a sud di Ocean Beach.",
+   "Quando Raul sale e arriva la polizia, passa a Jason: spara a gomme e motori delle volanti mentre Lucia guida.",
+   "Dopo l'incidente difendi l'auto a piedi dagli agenti, usando oggetti curativi se serve.",
+   "Come Lucia esci in retromarcia fino alla strada, poi vai a Rialto Islands e salta il ponte semialzato per perdere la polizia.",
+   "Parcheggia nell'area indicata, sali sul furgone e guida Raul fino al vicolo di Bayside."
+  ],
+  "opzionali": [
+   "Nel bagagliaio dell'auto ci sono due molotov: puoi bruciare l'auto della fuga per punti Professional."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Per mantenere il profilo Professional/Hardened mira a gomme, motori o gambe: uccidere i conducenti ti avvicina a Violent.",
+   "Dopo l'incidente rimani in retromarcia fino alla strada, poi sterza.",
+   "La paga è $3.000 in contanti."
+  ],
+  "errori": [
+   "Non sparare sempre ai conducenti: il profilo diventa Violent."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/first-impressions"
+   },
+   {
+    "nome": "GTA VI Field Guide",
+    "url": "https://gtafieldguide.com/missions/chapter-3/first-impressions/"
+   },
+   {
+    "nome": "GTA Culture",
+    "url": "https://gtaculture.com/missions/gta-6-first-impressions-mission"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/640024"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 49,
+  "titolo": "Caught Slipping",
+  "sblocco": "Parte da sola dopo Boobie Time e First Impressions, quando provi a entrare nell'appartamento di Bayside (porta 201). Non c'è marcatore.",
+  "obiettivi": [
+   "Torna all'appartamento di Bayside e prova a entrare: la porta è forzata e parte la scena.",
+   "Insegui il primo ladro a piedi nel cantiere accanto e fermalo con un colpo alle gambe in Focus.",
+   "Perquisisci la borsa che lascia cadere.",
+   "Passi all'altro protagonista: insegui e ferma il secondo ladro allo stesso modo, poi perquisisci la sua borsa.",
+   "Guida a Big House Storage, poco a sud dell'appartamento, e parcheggia.",
+   "Segui Jason dentro, sali in ascensore e raggiungi il box che ha affittato."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Focus si attiva con L3+R3: mira in basso, alle gambe, e spara.",
+   "Se un ladro ti sfugge, il controllo passa all'altro protagonista, senza penalità.",
+   "Uccidere un ladro non fa fallire la missione ma pesa sul profilo criminale.",
+   "Chiudi prima le altre commissioni: la missione parte appena entri nell'appartamento."
+  ],
+  "errori": [
+   "Se attendi fuori o guidi subito a Big House Storage, la missione non parte."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-caught-slipping-walkthrough/"
+   },
+   {
+    "nome": "The Games Wiki",
+    "url": "https://thegameswiki.com/gta6/wiki/caught-slipping"
+   },
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-caught-slipping-walkthrough/"
+   },
+   {
+    "nome": "Player Manual",
+    "url": "https://playermanual.com/guides/caught-slipping/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 50,
+  "titolo": "Crosstown Traffic",
+  "sblocco": "Dopo Caught Slipping. Puoi iniziarla da due punti: Lucia al Courtyard Bar di Stockyard, Jason al cantiere navale di La Perle. Qualunque porti avanti la missione per entrambi.",
+  "obiettivi": [
+   "Come Jason, segui in moto il convoglio di barche lungo i sentieri sterrati accanto al fiume.",
+   "Dopo la scena passi a Lucia: corri alla stazione successiva (sotto i binari sopraelevati) e sali sull'ultimo vagone della metro.",
+   "Raggiungi il bersaglio con la camicia ad ananas e tieni premuto L2/LT per minacciarlo.",
+   "Fagli fare la telefonata col prompt del cellulare.",
+   "Affronta i tre uomini che salgono alla fermata e apri le porte per uscire.",
+   "Passi di nuovo a Jason per la fase finale sulle barche, con scontri contro la gang e la guardia costiera, e concludi con Raul."
+  ],
+  "opzionali": [],
+  "scelte": [
+   "Minaccia o telefono: il bersaglio chiama in entrambi i casi; spingere il telefono è più rapido."
+  ],
+  "consigli": [
+   "Se perdi la metro, prendi uno scooter, un monopattino o una bici dai passanti vicino alle scale.",
+   "Sul sentiero per le barche fai attenzione ai binari: un incidente ti fa perdere il convoglio.",
+   "Se perdi le barche, passi comunque a Lucia in anticipo senza altre penalità.",
+   "Il compenso è di $3.000."
+  ],
+  "errori": [],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/crosstown-traffic"
+   },
+   {
+    "nome": "The Games Wiki",
+    "url": "https://thegameswiki.com/gta6/wiki/crosstown-traffic"
+   },
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-crosstown-traffic-walkthrough/"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639286"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 51,
+  "titolo": "Credit Check",
+  "sblocco": "Dopo Crosstown Traffic, quando Raul ti chiama: scegli «Meet Raul's Crew». Servono entrambi i protagonisti al marcatore di Stockyard vicino a Vice Vinyl.",
+  "obiettivi": [
+   "Usa l'interfono al marcatore e entra dalla porta blu accanto alla scala fissa.",
+   "Sali da Andrea e scegli un paio di maschere dal tavolo (Old People o Caricature).",
+   "Parla con Karim e prendi il Dye Pack Jammer dalla sua scrivania.",
+   "Esci e sali sull'auto preparata per il colpo.",
+   "Rapina le tre filiali Fleeca in ordine: Washington Beach, poi la piccola di Ocean Beach, poi la più grande più a sud.",
+   "In ogni banca minaccia le guardie, svuota i cassetti segnati e fuggi quando Karim avvisa che l'allarme sta per scattare."
+  ],
+  "opzionali": [
+   "Prendi anche le bombe adesive da una scrivania vicina a Karim: servono per le casseforti.",
+   "Nelle banche puoi scoprire il codice della cassaforte da un impiegato oppure farla saltare.",
+   "Esplora la base prima di salire: caffè e distributore danno bonus alle statistiche."
+  ],
+  "scelte": [
+   "Le maschere cambiano solo qualche scena successiva."
+  ],
+  "consigli": [
+   "Equipaggia la maschera nell'inventario prima di entrare in ogni banca.",
+   "Il Jammer permette di tenere le banconote segnate senza che esplodano le cartucce di inchiostro: le banconote segnate si vendono solo a ricettatori.",
+   "Obiettivo: mostrare professionalità, quindi niente morti inutili e prendi solo ciò che il tempo ti permette.",
+   "Nella piccola filiale di Ocean Beach la cassaforte nel retro si apre col codice che dà l'impiegato (in una fonte 1257): usa quello mostrato a schermo."
+  ],
+  "errori": [
+   "Restare dopo l'avviso di Karim: arrivano più poliziotti e rischi la sparatoria."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "Vice Keys",
+    "url": "https://getvicekeys.com/guides/gta-6-credit-check"
+   },
+   {
+    "nome": "Leonida Daily",
+    "url": "https://leonidadaily.com/guides/gta-6-dye-pack-jammer/"
+   },
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/credit-check"
+   },
+   {
+    "nome": "GTA6Ops",
+    "url": "https://gta6ops.com/walkthrough/credit-check/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 52,
+  "titolo": "Clonin' Keys, Makin' Gs",
+  "sblocco": "Dopo Crosstown Traffic, Randy ti chiama per un'auto nel garage degli Hathaway Apartments a Ocean Beach. La puoi iniziare come Jason o Lucia. Alcune guide la chiamano «Steal the Zorrusso for Randy».",
+  "obiettivi": [
+   "Scavalca il muro del garage degli Hathaway Apartments a Ocean Beach: il personaggio chiama Randy.",
+   "Apri il telefono (D-pad su) e installa «key_cloner_v1.6.9» (vale per entrambi).",
+   "Trova la Zorrusso rossa al piano terra, lato est.",
+   "Interagisci con la portiera, poi di nuovo per usare il Key Cloner e tieni lo stick destro nella direzione indicata quando la barra diventa rosa.",
+   "Guida all'autosalone di Randy mentre il localizzatore avanzato avanza.",
+   "Entra con l'auto dal garage e segui Randy alla lavagna con la Wish List."
+  ],
+  "opzionali": [
+   "La Wish List di Randy (auto di alto livello da consegnare) è opzionale: serve per il trofeo Supply & Demand."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Se guidi troppo piano il cerchio dell'icona si riempie e la polizia riceve la tua posizione: tieni il ritmo, meglio l'autostrada.",
+   "Vicino al salone il localizzatore si spegne (icona grigia).",
+   "Se scatta, ricevi 2 stelle: cambia distretto per perderle.",
+   "Consegna l'auto senza danni per un bonus di $10.000 sul compenso di $21.250."
+  ],
+  "errori": [
+   "Un'auto danneggiata riduce il compenso e perdi il bonus."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-clonin-keys-makin-gs-steal-the-zorrusso-for-randy-walkthrough/"
+   },
+   {
+    "nome": "Tech4Gamers",
+    "url": "https://gta.tech4gamers.com/gta-6/missions/clonin-keys-makin-gs/"
+   },
+   {
+    "nome": "GTA6 Life",
+    "url": "https://gta6-life.com/en/guides/steal-the-zorrusso-for-randy-walkthrough/"
+   },
+   {
+    "nome": "GTA6 WikiDB",
+    "url": "https://gta6wikidb.com/missions/steal-the-zorrusso-for-randy/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 53,
+  "titolo": "Sinfrontera National Bank",
+  "sblocco": "Dopo Credit Check, Raul ti chiama e ti manda alla Sinfrontera National Bank, a Tequesta. Si gioca come Lucia, con Jason che la segue.",
+  "obiettivi": [
+   "Vai alla banca e sali la scalinata principale.",
+   "Entra e segui Jason fino al tavolo vicino: interagisci per appoggiarti e mescolarti ai clienti.",
+   "Usa Focus e tieni premuto il tasto di ispezione su ogni bersaglio: telecamere sopra il bancone, l'uomo in completo rosa, le due guardie, il pannello di sicurezza tra gli ascensori.",
+   "Se non avanza, ispeziona anche il personale al bancone.",
+   "Quando Raul chiama, sali al piano superiore e siediti con lui e Andrea."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Evita ascensori e zone riservate: le guardie ti fermano.",
+   "Un punto rosa vicino al bersaglio indica che è essenziale per la missione.",
+   "Il bersaglio va ispezionato, non solo guardato: di solito i personaggi commentano quando funziona.",
+   "La missione passa direttamente a Security Expert, senza pausa: prepara tutto prima."
+  ],
+  "errori": [],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-sinfrontera-national-bank-walkthrough-how-to-scope-out-the-bank/"
+   },
+   {
+    "nome": "Vice City Tracker",
+    "url": "https://www.vicecitytracker.com/missions/sinfrontera-national-bank"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 54,
+  "titolo": "Security Expert",
+  "sblocco": "Parte da sola subito dopo Sinfrontera National Bank, senza marcatore: si va a Waning Sands, nella Leonard County.",
+  "obiettivi": [
+   "Guida a sud fino alla casa segnata e passaci davanti piano, come chiede Jason; poi parcheggia vicino.",
+   "A piedi segui il tuo compagno sul retro e aspetta che la guardia esca dalla porta posteriore.",
+   "Entra, attraversa il corridoio e apri la porta chiusa della camera a nordest.",
+   "Dopo la scena prendi Nicole in braccio e resta dietro al compagno fuori dal retro, lungo il fianco della casa.",
+   "Metti Nicole nel bagagliaio della tua auto.",
+   "Guida fino alla stanza di pianificazione di Raul a Stockyard."
+  ],
+  "opzionali": [
+   "Prima di aprire la porta di Nicole prendi l'orologio collezionabile B&G Ark Royal Ashore nella camera vicina.",
+   "Puoi entrare con la forza: ci sono più guardie e arriva la polizia."
+  ],
+  "scelte": [
+   "Silenzio o violenza: la missione non forza nessuna delle due strade e il seguito è identico."
+  ],
+  "consigli": [
+   "Usa un'auto con spazio per tre persone: serve per la fuga.",
+   "Se hai già del materiale nel bagagliaio, il gioco lo ignora e puoi metterci Nicole.",
+   "Se vai a volume alto porta più di una pistola e metti il giubbotto.",
+   "Non ha ricompensa in denaro; recluta Nicole per il colpo finale."
+  ],
+  "errori": [
+   "Restare indietro mentre porti Nicole: le guardie ti notano."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "GTA BOOM",
+    "url": "https://www.gtaboom.com/gta-6-security-expert-walkthrough-d1e7"
+   },
+   {
+    "nome": "GTABase",
+    "url": "https://www.gtabase.com/gta-6/missions/security-expert"
+   },
+   {
+    "nome": "GTA Culture",
+    "url": "https://gtaculture.com/missions/gta-6-security-expert-mission"
+   },
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-security-expert-mission-walkthrough-how-to-find-and-rescue-nicole/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 55,
+  "titolo": "Ride or Die",
+  "sblocco": "Solo Jason, dopo Credit Check. Dre'Quan lo aspetta al Jack of Hearts: avvicinati all'angolo anteriore del locale per iniziare.",
+  "obiettivi": [
+   "Guida Dre'Quan al negozio Eris Flagship, a circa 1 km dal locale.",
+   "Procurati le sneakers DWNPLY (vedi opzionali).",
+   "Segui Dre'Quan alla zona VIP Jagua Club e mostra le scarpe al buttafuori.",
+   "Avvicinati a DWNPLY e tieni premuto il comando mentre firma: così Jason prende le chiavi.",
+   "Corri da Dre'Quan e scendi al parcheggio: suona il clacson delle chiavi per trovare l'auto (lato est).",
+   "Ruba l'auto, scrolla chi si aggrappa al cofano sterzando e perdi la gang.",
+   "Guidala fino allo Speedshop di Stockyard."
+  ],
+  "opzionali": [
+   "Quattro modi per le scarpe: rubale dalla stanza del personale al primo piano, sbeffeggia la coppia sulla panchina, compra dal bagarino per $1.580, oppure prendile accanto al tapis roulant mentre Dre'Quan distrae."
+  ],
+  "scelte": [
+   "Come ottieni le scarpe influisce sul profilo criminale.",
+   "Alla firma, «For my nephew» è la risposta con più tempo per prendere le chiavi."
+  ],
+  "consigli": [
+   "Il metodo più facile è la stanza del personale al primo piano, dietro il bancone dei camerini.",
+   "Cerca chi ha la busta gialla: usa Focus per riconoscere chi può aiutarti.",
+   "Se sbagli la risposta alla firma hai altre due occasioni, la missione non fallisce.",
+   "Non ha ricompensa in denaro."
+  ],
+  "errori": [
+   "Aspettare troppo alla postazione del tapis roulant: perdi il momento giusto per prendere le scarpe."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/ride-or-die"
+   },
+   {
+    "nome": "xd.deals",
+    "url": "https://xd.deals/gta-6/guides/gta-6-ride-or-die-walkthrough"
+   },
+   {
+    "nome": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-ride-or-die-meet-drequan-walkthrough/"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639300"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 56,
+  "titolo": "Company Property",
+  "sblocco": "Dopo Security Expert: vai da Brian allo Skeeter's, il bar aperto a Hamlet (sulla mappa «Meet Brian»). Si gioca come Jason e poi come Lucia.",
+  "obiettivi": [
+   "Segui Brian fuori, sali sul suo camion e guida all'aeroporto a sud.",
+   "Quando atterra l'aereo di Pete, carica due casse di armi sul retro del camion.",
+   "Come Jason segui Pete nell'hangar e resisti agli agenti: prendi il fucile e il kit sanitario di fronte all'ingresso.",
+   "Resta vicino a Pete lungo la pista fino al secondo hangar.",
+   "Sali sull'aereo, gira a sinistra sulla pista e accelera al massimo per decollare.",
+   "Come Lucia, sul retro del camion con una LMG a munizioni illimitate, distruggi gli inseguitori prima che speronino il camion."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Spara per primo alle auto più vicine dietro di te e usa Focus sui conducenti.",
+   "Ricarica solo quando nessun veicolo ti è addosso.",
+   "Ogni cassa persa è una carica esplosiva in meno in Hidden Charges (fino a tre) e il bonus Professional richiede di tenerle tutte.",
+   "Prima di decollare non toccare le auto di polizia e agenti: ti rallentano."
+  ],
+  "errori": [
+   "Se Pete muore o resta indietro, la missione fallisce.",
+   "Se non riesci a decollare devi rigiocare dal bosco."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-company-property-walkthrough-how-to-save-the-weapons-cargo/"
+   },
+   {
+    "nome": "GTA Playbook",
+    "url": "https://gtaplaybook.com/gta6/answers/company-property/"
+   },
+   {
+    "nome": "GTA Point",
+    "url": "https://gtapoint.com/mission/company-property/"
+   },
+   {
+    "nome": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-company-property-walkthrough/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 57,
+  "titolo": "The Missing Link",
+  "sblocco": "Dopo Company Property. Si inizia come Lucia da Andrea, nella terrazza sul retro di Sloppy Molly's a Watson Bay. Nella parte finale passi a Jason.",
+  "obiettivi": [
+   "Parla con Andrea e cambiati d'abito per la festa.",
+   "Segui Andrea nel magazzino dove si tiene il combattimento di galli.",
+   "Aspetta il segnale e raggiungi la porta nord, accanto al buttafuori in bianco.",
+   "Segui Andrea fino alla stanza sul retro: cambia posa con lo stick sinistro e scatta le foto richieste.",
+   "Nella rissa parti con la parata (Croce/A) e rispondi con Quadrato/X finché il bersaglio non va giù.",
+   "Prendi il fucile a pompa sul bancone e libera il percorso fuori dal magazzino.",
+   "Guida verso il sito di Vespucci Island: come Jason usi la pala meccanica come richiesto da Raul."
+  ],
+  "opzionali": [
+   "Raccogli la pistola di Monty nella sala foto dopo il primo scontro: una fonte dice che è l'unica occasione, un'altra indica dove cercarla dopo.",
+   "Nell'ufficio trovi kit, sigari e contanti prima della seconda ondata."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Le foto sono quattro serie da tre scatti e non hanno limite di tempo.",
+   "Nel magazzino usa un fucile a pompa e le coperture: gli spazi sono stretti.",
+   "In uscita puoi ignorare gli inseguitori e perderli subito."
+  ],
+  "errori": [],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "The Games Wiki",
+    "url": "https://thegameswiki.com/gta6/wiki/the-missing-link"
+   },
+   {
+    "nome": "Leonida Daily",
+    "url": "https://leonidadaily.com/walkthroughs/the-missing-link/"
+   },
+   {
+    "nome": "GTABase",
+    "url": "https://www.gtabase.com/gta-6/missions/the-missing-link"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639423"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 58,
+  "titolo": "Safe Word",
+  "sblocco": "Dopo Company Property: parla con Nicole al complesso di Raul a Stockyard e prendi il grosso camion con verricello fuori. Prima parte come Jason, poi Lucia.",
+  "obiettivi": [
+   "Guida a Peacock Estates, a sud. Rallenta alla sbarra: sfondarla può chiamare la polizia.",
+   "Come Jason entra dal cancello socchiuso, resta basso e aggira la casa sul lato destro.",
+   "Segui l'assistente fino alla piscina e recita la parte che ti danno sul set.",
+   "Entra dalla porta delle docce e cerca nello studio il telecomando nel cassetto sinistro della scrivania.",
+   "Apri la finestra, collega il verricello alla cassaforte e fai tirare Lucia col camion finché non si stacca.",
+   "Fuggi col camion fino al punto indicato, poi torna da Nicole ed esercitati: trapano, cavo con telecamera, blocco del failsafe."
+  ],
+  "opzionali": [
+   "Puoi rimandare l'allenamento con la cassaforte e farlo prima del colpo finale."
+  ],
+  "scelte": [
+   "Allenarti subito o più tardi con Nicole.",
+   "Sul set, rifiutare la parte aggiuntiva non costa nulla (una fonte)."
+  ],
+  "consigli": [
+   "Non entrare con la violenza: l'allarme chiude parte della scena.",
+   "Trapano: R2/RT fermo e alto, L2/LT sale piano; evita il rosso, si surriscalda.",
+   "Cavo: muovi piano la telecamera, segui il cavo rosso e bianco e non toccare niente; Triangolo/Y azzera.",
+   "Failsafe: tieni L2+R2/LT+RT e premi X/A più volte finché Nicole non dice di mollare."
+  ],
+  "errori": [
+   "Evita ciclisti e lapidi con la cassaforte: le lapidi pesano sul profilo criminale."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-safe-word-mission-walkthrough-how-to-steal-the-practice-safe/"
+   },
+   {
+    "nome": "The Games Wiki",
+    "url": "https://thegameswiki.com/gta6/wiki/safe-word"
+   },
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/safe-word"
+   },
+   {
+    "nome": "VI Field Guide",
+    "url": "https://vifieldguide.com/walkthrough/safe-word/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 59,
+  "titolo": "Cooties",
+  "sblocco": "Dopo Ride or Die, aspetta un paio di giorni di gioco: Dre'Quan ti scrive. Vai al marcatore nel parcheggio vicino alla metro di Crosstown. Si gioca come Lucia.",
+  "obiettivi": [
+   "Partecipa alle riprese: tieni premuto R2/RT per mantenere in movimento l'auto nelle scene circolari.",
+   "Quando l'auto si ferma, scendi e allontana l'uomo da Roxy, poi affronta il secondo aggressore.",
+   "Prendi la mazza da baseball e colpisci l'auto.",
+   "Agita la bomboletta (X/A) e tieni R2/RT per dipingere la fiancata.",
+   "Quando arriva la gang di DWNPLY, sali alla guida e semina tutti uscendo dalla zona rossa sulla mappa.",
+   "Porta l'auto allo studio per finire."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Il percorso per le riprese è scriptato: basta tenere il gas.",
+   "Durante la fuga spara alle gomme in Focus se un'auto si avvicina troppo.",
+   "La ricompensa è Bae-Luxe's Bat, una variante della mazza."
+  ],
+  "errori": [
+   "Distruggere l'auto o far cadere una delle Dimez dal sedile fa fallire la missione."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-cooties-mission-walkthrough/"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/640135"
+   },
+   {
+    "nome": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-cooties-shoot-the-music-video-walkthrough/"
+   },
+   {
+    "nome": "Player Manual",
+    "url": "https://playermanual.com/guides/cooties/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 60,
+  "titolo": "Bricked Up",
+  "sblocco": "Boobie ti chiama e ti aspetta all'appartamento di Bayside. Una fonte indica Hidden Charges come requisito: se non parte, finisci prima quella.",
+  "obiettivi": [
+   "Parla con Boobie, poi guida al Venture Apartments di Rockridge e parcheggia fuori dall'area rossa.",
+   "Metti via le armi lunghe prima dell'ingresso, altrimenti te le tolgono.",
+   "Chiedi di Raymond, sali e bussa alla porta rossa.",
+   "Dopo la scena ripulisci la stanza e prendi il borsone rosso sul tavolo.",
+   "Fatti strada nell'edificio con le armi lasciate dagli agenti; se l'ascensore si blocca, forza le porte col prompt.",
+   "Raggiungi l'appartamento accanto e fai uscire Lucia dalla finestra.",
+   "Come Lucia prendi un veicolo nel parcheggio sud e torna sotto la finestra a prendere Jason.",
+   "Semina la polizia e incontra Boobie fuori dal Jack of Hearts."
+  ],
+  "opzionali": [
+   "Via alternativa: dal tetto puoi tentare il furto dell'elicottero della polizia (difficile)."
+  ],
+  "scelte": [],
+  "consigli": [
+   "Il borsone rosso dà il bonus: compenso $3.500 solo se lo prendi.",
+   "Ci sono kit e adrenalina sparsi nell'edificio; il terzo piano è buio.",
+   "Evita di sparare agli uomini di San4San: diventano nemici.",
+   "Per la fuga in auto usa l'autostrada: la polizia si dispiega più lentamente."
+  ],
+  "errori": [
+   "Uscire dalla prima stanza senza il borsone fa perdere il bonus."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-bricked-up-walkthrough-how-to-get-the-bonus-reward-in-bricked-up/"
+   },
+   {
+    "nome": "GTA 6 Explained",
+    "url": "https://gta6explained.com/walkthrough/bricked-up"
+   },
+   {
+    "nome": "GTA6Ops",
+    "url": "https://gta6ops.com/walkthrough/bricked-up/"
+   },
+   {
+    "nome": "Game8",
+    "url": "https://game8.co/games/GTA-6/archives/639416"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 61,
+  "titolo": "Hidden Charges",
+  "sblocco": "Dopo Company Property e Cooties: Karim ti chiama alla stanza di pianificazione di Stockyard (sulla mappa «Prepping the Explosives»). Puoi iniziarla con Jason o Lucia.",
+  "obiettivi": [
+   "Dopo il briefing, sali sul furgone carico di esplosivi e guida al garage segnato a Downtown.",
+   "Scegli «Ask for Help» quando richiesto: il compagno porta cariche e si divide le torri con te.",
+   "Torre est: dall'edificio con l'eliporto prendi l'ascensore sul retro fino al tetto e attraversa la passerella.",
+   "Torre sud: passa dalla piscina, sali in ascensore dalla lobby e sulla scala a pioli del tetto.",
+   "Torre ovest: nel cantiere a nord prendi l'ascensore sinistro, gira dietro la torre grigia e sali la scala.",
+   "Esci dall'area di ricerca della polizia, anche col paracadute dai tetti, finché non smettono di cercarti."
+  ],
+  "opzionali": [],
+  "scelte": [
+   "«Ask for Help» o fare tutto da solo: con aiuto l'ordine più rapido è est, poi sud, poi ovest."
+  ],
+  "consigli": [
+   "Le cariche sono al massimo tre; ogni cassa persa in Company Property ne toglie una.",
+   "Se non hai paracadute, ce n'è uno in una cassa sul tetto.",
+   "Se i lavoratori non ti vedono non possono guidare la polizia da te.",
+   "Se la carica è persa (morte o arresto), perdi anche il tempo extra al colpo."
+  ],
+  "errori": [
+   "Le cariche mancanti per casse perse si recuperano solo caricando un salvataggio precedente a Company Property.",
+   "Aggredire i lavoratori attira la polizia."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "VGC",
+    "url": "https://www.videogameschronicle.com/guide/gta-6-hidden-charges-walkthrough-how-to-plant-all-three-explosives/"
+   },
+   {
+    "nome": "GTA6 Walk",
+    "url": "https://gta6walk.com/walkthrough/hidden-charges/"
+   },
+   {
+    "nome": "KeenGamer",
+    "url": "https://www.keengamer.com/articles/guides/gta-6-hidden-charges-walkthrough-all-3-cell-tower-locations-and-routes/"
+   },
+   {
+    "nome": "PowerPyx",
+    "url": "https://www.powerpyx.com/gta-6-hidden-charges-walkthrough/"
+   }
+  ],
+  "confidenza": "alta"
+ },
+ {
+  "n": 62,
+  "titolo": "The Cartel Heist",
+  "sblocco": "Ultima missione del capitolo: Raul ti convoca alla stanza di pianificazione di Stockyard solo dopo aver finito Hidden Charges e tutte le altre missioni del capitolo. Completarla assegna il trofeo «Break the Bank».",
+  "obiettivi": [
+   "Sali sull'auto nera con Lucia e Nicole e guida fino alle torri minate; parcheggia nel punto indicato e fai esplodere le cariche.",
+   "Guida a sud fino alla banca e prendi il controllo della lobby al segnale di Karim.",
+   "Passa a Lucia: scendi al piano del caveau e costringi i responsabili della sicurezza a collaborare.",
+   "Passa a Jason: respingi la sicurezza ed elimina i nemici fino al terminale di riserva sul tetto.",
+   "Come Lucia ripeti la procedura di Safe Word: trapano, cavo, blocco del failsafe.",
+   "Svuota il caveau e tieni la posizione finché non arriva il segnale di fuga.",
+   "Segui le tappe finali della fuga fino alla fine."
+  ],
+  "opzionali": [],
+  "scelte": [],
+  "consigli": [
+   "Le preparazioni contano: le casse tenute in Company Property danno cariche in Hidden Charges, e ogni carica è tempo extra in banca.",
+   "Con tutte e tre le torri abbattute hai poco meno di 11 minuti prima che arrivi la polizia.",
+   "Nel caveau prendi prima le grosse pile di contanti.",
+   "Nel caveau: entrambi i bracci del trapano si muovono; il cavo ha una curva a destra; tieni L2+R2 e premi X/A.",
+   "Se dopo una morte mancano gli esplosivi nel furgone, installa l'aggiornamento 01.003.001."
+  ],
+  "errori": [
+   "Finire la missione chiude il capitolo: sbrigati prima le commissioni che ti interessano.",
+   "Se un cliente armato si muove, disarmalo anziché ucciderlo per mantenere il rating Professional."
+  ],
+  "durata": null,
+  "fonti": [
+   {
+    "nome": "VI Field Guide",
+    "url": "https://vifieldguide.com/walkthrough/the-cartel-heist/"
+   },
+   {
+    "nome": "Duuro Plays",
+    "url": "https://duuro.net/blog/gta-6-chapter-3-mission-list"
+   },
+   {
+    "nome": "GTA 6 Base",
+    "url": "https://gta6base.net/missions/the-cartel-heist/"
+   }
+  ],
+  "confidenza": "alta"
+ }
+]

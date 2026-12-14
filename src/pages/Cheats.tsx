@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Chip, EmptyState, PageHead, SearchBox, SourceBadge, norm } from '../components/ui'
 import { cheats, dirWord, dirGlyph, seqToText, type CheatCategory } from '../data/cheats'
+import { cheatPath } from '../content'
 import { usePersistedSet } from '../hooks/usePersisted'
+import { useWakeLock } from '../hooks/useWakeLock'
+import { Link, useRouter } from '../router'
 
 type Platform = 'tutte' | 'PS5' | 'Xbox Series X|S'
 const cats: CheatCategory[] = ['Giocatore', 'Combattimento', 'Veicoli', 'Ambiente', 'Filtri']
@@ -31,6 +34,12 @@ async function copyText(text: string) {
 
 export default function Cheats() {
   const unlocked = usePersistedSet('leonida:cheats')
+  const fav = usePersistedSet('leonida:cheats:fav')
+  const wake = useWakeLock()
+  const { search } = useRouter()
+  const shared = useMemo(() => (new URLSearchParams(search).get('fav') ?? '').split(',').filter((id) => cheats.some((c) => c.id === id)), [search])
+  const [onlyFav, setOnlyFav] = useState(false)
+  const [shareMsg, setShareMsg] = useState<string | null>(null)
   const [q, setQ] = useState('')
   const [cat, setCat] = useState<CheatCategory | 'tutte'>('tutte')
   const [platform, setPlatform] = useState<Platform>('tutte')
@@ -43,10 +52,11 @@ export default function Cheats() {
       if (cat !== 'tutte' && c.category !== cat) return false
       if (platform !== 'tutte' && !c.platforms.includes(platform)) return false
       if (onlyKnown && !c.seq) return false
+      if (onlyFav && !fav.set.has(c.id)) return false
       if (nq && !norm(`${c.name} ${c.effect} ${c.unlock} ${c.category}`).includes(nq)) return false
       return true
     })
-  }, [q, cat, platform, onlyKnown])
+  }, [q, cat, platform, onlyKnown, onlyFav, fav.set])
 
   const known = cheats.filter((c) => c.seq).length
   const confirmed = cheats.filter((c) => c.seq && c.status === 'confermato').length
@@ -92,7 +102,7 @@ export default function Cheats() {
         <div className="warn">
           <h2>Attenzione</h2>
           <ul>
-            <li>Con un cheat attivo trofei, risultati e salvataggi sono disattivati finché non ricarichi.</li>
+            <li>Con un cheat attivo trofei, risultati e salvataggi sono disattivati per la sessione: per riattivarli esci dal gioco e carica un salvataggio precedente.</li>
             <li>Ogni cheat si sblocca anche con una sfida propria (menu Progressi &gt; Cheat).</li>
             <li>Non esistono cheat con numeri di telefono: sono di GTA V e non fanno nulla. Anche i codici con tasti X, ○ o grilletti sono falsi.</li>
           </ul>
@@ -120,12 +130,52 @@ export default function Cheats() {
             ))}
           </div>
           <label className="switch">
+            <input type="checkbox" checked={onlyFav} onChange={(e) => setOnlyFav(e.target.checked)} />
+            <span>Solo preferiti ({fav.set.size})</span>
+          </label>
+          <label className="switch">
             <input type="checkbox" checked={onlyKnown} onChange={(e) => setOnlyKnown(e.target.checked)} />
             <span>Solo con sequenza nota ({known})</span>
           </label>
         </div>
       </div>
 
+      <div className="cheat-actions no-print">
+        {wake.supported && (
+          <button type="button" className={`btn btn-sm btn-line${wake.active ? ' btn-done' : ''}`} aria-pressed={wake.active} onClick={() => wake.toggle()}>
+            {wake.active ? 'Schermo sempre acceso: attivo' : 'Tieni lo schermo acceso'}
+          </button>
+        )}
+        <button type="button" className="btn btn-sm btn-line" onClick={() => window.print()}>
+          Stampa {onlyFav ? 'i preferiti' : 'la lista'}
+        </button>
+        <button
+          type="button"
+          className="btn btn-sm btn-line"
+          disabled={fav.set.size === 0}
+          onClick={async () => {
+            const url = `${window.location.origin}/cheat?fav=${[...fav.set].join(',')}`
+            try {
+              if (navigator.share) await navigator.share({ title: 'I miei cheat preferiti di GTA 6', url })
+              else await navigator.clipboard.writeText(url)
+              setShareMsg('Link ai preferiti pronto.')
+            } catch {
+              setShareMsg('Condivisione annullata.')
+            }
+          }}
+        >
+          Condividi i preferiti
+        </button>
+        {shareMsg && <span className="muted small-note">{shareMsg}</span>}
+      </div>
+      {shared.length > 0 && (
+        <p className="callout no-print">
+          Qualcuno ha condiviso {shared.length} cheat preferiti.{' '}
+          <button type="button" className="link-btn" onClick={() => shared.forEach((id) => !fav.set.has(id) && fav.toggle(id))}>
+            Aggiungili ai tuoi
+          </button>
+        </p>
+      )}
       <p className="result-count" aria-live="polite">
         {filtered.length === cheats.length ? `${cheats.length} cheat` : `${filtered.length} di ${cheats.length} cheat`}
         {unlocked.set.size > 0 && ` · ${unlocked.set.size} sbloccati da te`}
@@ -141,7 +191,20 @@ export default function Cheats() {
             return (
               <li key={c.id} className={`cheat${c.seq ? '' : ' unknown'}${isUnlocked ? ' is-done' : ''}`}>
                 <div className="c-head">
-                  <h3>{c.name}</h3>
+                  <div className="c-title">
+                    <h3>
+                      <Link to={cheatPath(c)}>{c.name}</Link>
+                    </h3>
+                    <button
+                      type="button"
+                      className={`star${fav.set.has(c.id) ? ' on' : ''}`}
+                      aria-pressed={fav.set.has(c.id)}
+                      aria-label={`${fav.set.has(c.id) ? 'Togli dai' : 'Aggiungi ai'} preferiti: ${c.name}`}
+                      onClick={() => fav.toggle(c.id)}
+                    >
+                      {fav.set.has(c.id) ? '★' : '☆'}
+                    </button>
+                  </div>
                   <div className="c-tags">
                     <span className="tag tag-cat">{c.category}</span>
                     {c.platforms.map((p) => (

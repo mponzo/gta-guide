@@ -1,0 +1,815 @@
+[
+  {
+    "n": 63,
+    "titolo": "Ocean Beach",
+    "sblocco": "Apre il capitolo 4: parte dopo «The Cartel Heist», quando torni all'appartamento di Bayside (o alla scena che segue, a seconda della guida).",
+    "obiettivi": [
+      "Esci dall'appartamento e sali su un veicolo.",
+      "Guida fino allo Y Hotel, a Vice Beach, e lascia l'auto al valet.",
+      "Entra nella hall e parla con Valentina.",
+      "Seguila fino agli ascensori e sali al settimo piano.",
+      "Raggiungi la camera 701, in fondo al corridoio a sinistra.",
+      "Esplora la suite con Lucia e dai un'occhiata all'armadio.",
+      "In cucina prendi due calici di champagne e portane uno a Lucia sul balcone."
+    ],
+    "opzionali": [
+      "Tenere per mano Lucia mentre cammini e baciarla sul balcone dà un piccolo bonus di relazione (se premi in tempo il prompt).",
+      "In una camera c'è un banco con snack da hotel: mangiarne uno dà un piccolo potenziamento di salute."
+    ],
+    "scelte": [],
+    "consigli": [
+      "Nell'ascensore devi premere tu il pulsante del piano, altrimenti resta fermo (se aspetti troppo, lo preme Lucia).",
+      "Se non succede nulla nella suite, continua a seguire Lucia finché compare l'obiettivo del balcone.",
+      "Il letto diventa un obiettivo solo dopo la scena sul balcone: finirla fa partire subito «Another Life».",
+      "Il guardaroba sblocca i nuovi vestiti disponibili dal capitolo 4: puoi cambiarti subito."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-ocean-beach-walkthrough/"},
+      {"nome": "PowerPyx", "url": "https://www.powerpyx.com/gta-6-ocean-beach-walkthrough/"},
+      {"nome": "GTA 6 Explained", "url": "https://gta6explained.com/walkthrough/ocean-beach"},
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-ocean-beach-mission/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 64,
+    "titolo": "Another Life",
+    "sblocco": "Parte da sola subito dopo «Ocean Beach», quando il controllo passa a Lucia. Non c'è nulla da preparare.",
+    "obiettivi": [
+      "Raccogli il telefono che squilla sul tavolo.",
+      "Segui il corridoio fino alla stanza in fondo, dove c'è Tomás.",
+      "Prendi Tomás dalla culla.",
+      "Riportalo in salotto e interagisci con gli oggetti evidenziati per calmarlo.",
+      "Alza il volume della radio sul bancone della cucina.",
+      "Balla con Tomás seguendo i prompt a schermo, fino al termine della scena."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "È un flashback giocato solo come Lucia: non c'è combattimento né rischio di fallire.",
+      "Per calmare Tomás può servire più di un oggetto: continua finché cambia l'obiettivo.",
+      "Il prompt per sollevare Tomás dura pochi secondi, ma se scade Lucia lo prende comunque.",
+      "Una guida riporta come ricompensa il conto BuckMe Black e un trofeo di capitolo."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-another-life-walkthrough/"},
+      {"nome": "PowerPyx", "url": "https://www.powerpyx.com/gta-6-another-life-walkthrough/"},
+      {"nome": "The Games Wiki", "url": "https://thegameswiki.com/gta6/wiki/another-life"},
+      {"nome": "Game8", "url": "https://game8.co/games/GTA-6/archives/640755"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 65,
+    "titolo": "Company Cars",
+    "sblocco": "Si apre dopo «Pool Day». Parla con Santino, il concierge alla reception dello Y Hotel: l'obiettivo può mostrare un lucchetto, ma puoi avviarla lo stesso.",
+    "obiettivi": [
+      "Parla con Santino alla reception e scegli di andare subito al concessionario (o torna dopo).",
+      "Da Status Auto Imports rivolgiti al venditore vicino all'auto sportiva rossa: ti porta da Rob.",
+      "Segui Rob fino alle cinque auto messe da parte.",
+      "Siedi al volante dell'auto che vuoi per il personaggio che controlli e conferma.",
+      "Ripeti la scelta per l'altro personaggio.",
+      "Esci e insegui il partner, poi accetta la sfida e torna in gara allo Y Hotel."
+    ],
+    "opzionali": [
+      "Tenere per mano Rob mentre lo segui dà un piccolo bonus di relazione (secondo una guida)."
+    ],
+    "scelte": [
+      "Le auto sono Pfister Comet S2, '88 Comet, Canis Kamacho, Gallivanter Baller ST-D e Grotti Carbonizzare: quelle scelte diventano i veicoli personali di Jason e Lucia."
+    ],
+    "consigli": [
+      "Non importa vincere la gara: a fine missione tieni comunque entrambe le auto, anche se le ammacchi.",
+      "Con il WAiNK (D-pad su) puoi scansionare le auto e leggerne le informazioni prima di scegliere.",
+      "Le auto sono gratuite e poi puoi tenerle, potenziarle o venderle.",
+      "Occhio al camion che blocca la strada verso la fine del percorso."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-company-cars-walkthrough-how-to-get-free-cars-for-jason-and-lucia/"},
+      {"nome": "GTA6 Solved", "url": "https://gta6solved.com/walkthrough/chapter-4/company-cars/"},
+      {"nome": "Game8", "url": "https://game8.co/games/GTA-6/archives/639466"},
+      {"nome": "GTA 6 Explained", "url": "https://gta6explained.com/walkthrough/company-cars"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 66,
+    "titolo": "Lawyer Up",
+    "sblocco": "Dopo «Pool Day» Valentina chiama e ti manda dall'avvocato Abraham «Abe» Gonzalez. Giocabile con entrambi i personaggi.",
+    "obiettivi": [
+      "Guida fino all'ufficio di Abe Gonzalez, in Downtown Vice City.",
+      "Parla con la receptionist all'ingresso.",
+      "Raggiungi in fondo all'ufficio Sandy, l'assistente di Abe.",
+      "Sali al piano di sopra e incontra Abe.",
+      "Guarda la scena: la missione termina quando finisce."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "È una missione breve e senza combattimenti: nessuna preparazione necessaria.",
+      "Completarla sblocca «Heavy Lifting» e «Party Hard»; l'ordine in cui le giochi può variare."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "Quest Compendium", "url": "https://questcompendium.com/guides/grand-theft-auto-vi/lawyer-up-heavy-lifting-party-hard/"},
+      {"nome": "GTA Wiki", "url": "https://gta.wiki/w/Missions_in_GTA_VI"},
+      {"nome": "GTA Vice Guides", "url": "https://gtaviceguides.com/missions/chapter-4/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 67,
+    "titolo": "Party Hard",
+    "sblocco": "Si apre dopo «Lawyer Up»: Valentina offre un lavoro di sicurezza per Andrés de León. Si inizia all'aeroporto VCIA.",
+    "obiettivi": [
+      "Accompagna Andrés in auto, dietro al veicolo che apre la strada.",
+      "Fai la sosta che chiede a Little Cuba, per ritirare un ordine di bevande.",
+      "Raggiungi gli uffici Megamundo a Downtown e seguilo dentro.",
+      "Sali in ascensore con Petra e vai alla sala riunioni segnata.",
+      "Quando la situazione degenera, affronta gli aggressori: Jason combatte, Lucia procede di nascosto (stairwell e condotto di aerazione).",
+      "Ripulisci il piano della festa con la pistola silenziata, poi libera Valentina e controlla i Navarro.",
+      "Come Jason, sali sul tetto e raggiungi l'elicottero."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Lucia deve restare accovacciata e tenere la parete sinistra della stanza fino alla scala.",
+      "Nella lotta ravvicinata premi ripetutamente il tasto indicato; per finire l'avversario usa la scarpa a terra quando richiesto.",
+      "Sul piano della festa hai solo la pistola silenziata e niente munizioni di scorta: colpisci con attenzione.",
+      "Sul tetto, nell'elicottero, tieni premuto il tasto indicato per tirare su Andrés."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "Quest Compendium", "url": "https://questcompendium.com/guides/grand-theft-auto-vi/lawyer-up-heavy-lifting-party-hard/"},
+      {"nome": "Poimarks", "url": "https://poimarks.com/gta-6/missions/party-hard"},
+      {"nome": "GTA Wiki", "url": "https://gta.wiki/w/Missions_in_GTA_VI"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 68,
+    "titolo": "Heavy Lifting",
+    "sblocco": "Dopo «Lawyer Up»: Raul affida a Jason e Lucia una consegna e un sopralluogo. Giocabile con entrambi; l'ordine rispetto a «Party Hard» può variare.",
+    "obiettivi": [
+      "Prendi l'ascensore del deposito e recupera l'hard drive dall'armadietto.",
+      "Portalo a Raul sulla sua houseboat e sali al ponte superiore.",
+      "Raggiungi l'Ajax Gym con la barca e attracca al molo.",
+      "Come Jason parla alla reception e segui J-Wang nel giro della palestra.",
+      "Come Lucia cambiati all'armadietto, perquisisci lo zaino di Raina e usa la leg extension.",
+      "Nella sala abbronzatura intrappola Nate con la cinghia, controlla la sua borsa e i messaggi, poi liberalo.",
+      "Pedina i bodybuilder in auto fino al Grand Majestic Aparthotel e prendi l'ascensore per il tetto."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Durante il pedinamento resta abbastanza indietro: la freccia sopra di loro deve restare bianca, diventa gialla se ti avvicini troppo.",
+      "Sii rapido quando cerchi nello zaino, quando passi accanto all'addetto e quando leggi i messaggi di Nate.",
+      "Sul tapis roulant continua a premere X/A; la leg extension si fa con L2 + R2 (LT + RT).",
+      "Dentro l'edificio devi pedinarli di nuovo prima dell'ascensore finale."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "Quest Compendium", "url": "https://questcompendium.com/guides/grand-theft-auto-vi/lawyer-up-heavy-lifting-party-hard/"},
+      {"nome": "GTA 6 Base", "url": "https://gta6base.net/missions/heavy-lifting/"},
+      {"nome": "GTA Wiki", "url": "https://gta.wiki/w/Missions_in_GTA_VI"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 69,
+    "titolo": "Photo/Shoot",
+    "sblocco": "Dopo «Party Hard» Dre'Quan ti scrive per un servizio promozionale dei Real Dimez. Marker a Tequesta (sulla mappa: «Shoot a Promo»).",
+    "obiettivi": [
+      "Raggiungi l'edificio segnato a Tequesta e sali sul tetto con Dre'Quan.",
+      "Come Lucia apri la fotocamera del telefono (D-pad su) e scatta alle due Dimez sull'elicottero.",
+      "Come Jason pilota l'elicottero e segui l'auto che porta via Dre'Quan.",
+      "Quando l'auto entra in un edificio, passa a Lucia (D-pad destra) e continua in moto.",
+      "Alla fine affronta la banda sotto la sopraelevata e raggiungi l'auto in fondo al vicolo."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "L'auto da inseguire non si può distruggere: tienila solo d'occhio e non sprecare munizioni.",
+      "Dopo il secondo salto arrivano altre auto ostili: queste puoi colpirle per non farti speronare.",
+      "Sotto la sopraelevata arrivano nemici in auto da destra e dai garage a sinistra: usa una copertura che protegga da entrambi i lati.",
+      "Cura la salute prima dello scontro finale.",
+      "Ricompense: 6.000 $ e le varianti W-10 di Roxy e Bae-Luxe."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/photo-shoot"},
+      {"nome": "The Click", "url": "https://www.theclick.gg/gta-6-photo-shoot-walkthrough/"},
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-photo-shoot-walkthrough-how-to-complete-the-mission-and-get-all-rewards/"},
+      {"nome": "Game8", "url": "https://game8.co/games/GTA-6/archives/641064"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 70,
+    "titolo": "Making Gainz",
+    "sblocco": "Dopo «Heavy Lifting», passati un paio di giorni di gioco, Raul scrive a Lucia. Vai alla sala di pianificazione solo con Lucia: la missione non compare sulla mappa prima di quel messaggio.",
+    "obiettivi": [
+      "Come Lucia vai alla sala di pianificazione e ascolta Raul.",
+      "All'Ajax Gym trova Nate vicino alle panche e attira la sua attenzione parlandogli.",
+      "Allenati con lui: panca, squat e stacchi all'aperto, seguendo i suoi spostamenti.",
+      "Quando Nate se ne va, usa la cyclette libera vicino alla piscina.",
+      "Prosegui con gli allenamenti nella lunga sequenza successiva.",
+      "Esci dalla palestra e incontra Jason a nord dell'edificio.",
+      "Come Jason guida fino alla sala di pianificazione e usa il citofono."
+    ],
+    "opzionali": [
+      "Durante il montaggio Nate offre steroidi: accettare o rifiutare è una tua scelta."
+    ],
+    "scelte": [
+      "Steroidi: «Rifiuta» è preselezionato (Triangolo/Y per accettare). Una guida riporta che accettare sblocca un quinto livello di forma fisica per Lucia."
+    ],
+    "consigli": [
+      "Per attirare Nate puoi fingere di faticare con il bilanciere, salutarlo più volte o aspettargli davanti.",
+      "Nelle ripetizioni usa L2+R2 (LT+RT): sbagliare i tempi cambia solo qualche battuta.",
+      "Alla cyclette tocca X/A restando dentro la guida rosa.",
+      "Da qui fino a «VCIA Takedown» Jason e Lucia non possono farsi vedere insieme in pubblico: fai prima le attività di coppia."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/making-gainz"},
+      {"nome": "The Games Wiki", "url": "https://thegameswiki.com/gta6/wiki/making-gainz"},
+      {"nome": "GTA 6 Notebook", "url": "https://gta6notebook.com/walkthrough/making-gainz/"},
+      {"nome": "Game8", "url": "https://game8.co/games/GTA-6/archives/640408"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 71,
+    "titolo": "Watch It",
+    "sblocco": "Solo Jason. Dopo «Photo/Shoot» Dre'Quan chiama per un incontro importante; alcune guide indicano anche «Making Gainz» come requisito. Marker al negozio Caliber Jewelry.",
+    "obiettivi": [
+      "Entra da Caliber Jewelry e sali al piano di sopra da Dre'Quan.",
+      "Segui Dre'Quan fuori e guida fino al parcheggio Cruda.",
+      "Sali le rampe fino all'ultimo piano e parcheggia accanto all'auto segnata.",
+      "Aiuta Dre'Quan nella rissa con i due venditori.",
+      "Ripara dietro le auto e abbatti gli uomini armati in arrivo, poi quelli dalle scale.",
+      "Scappa dal parcheggio prima che arrivi la polizia.",
+      "Da Nola, a sud di Ocean Beach, scegli uno dei due completi sui manichini.",
+      "Raggiungi l'hotel Doigt d'Or e segui Dre'Quan fino all'incontro con Royce Jones."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Il completo da Nola (paga Dre'Quan, l'altro lo prende lui) non ha conseguenze sulla storia."
+    ],
+    "consigli": [
+      "Il parcheggio Cruda è a più livelli: l'incontro è all'ultimo piano, non all'ingresso.",
+      "Lo scontro ha tre ondate: i due venditori, l'auto con i killer, poi altri dalle scale.",
+      "Stai lontano dalle auto che prendono fuoco: Dre'Quan potrebbe non spostarsi in tempo e farti fallire la missione.",
+      "Appena finita la sparatoria vai via in fretta: lo scopo è sparire prima della polizia."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-watch-it-mission-walkthrough/"},
+      {"nome": "GTA VI Field Guide", "url": "https://gtafieldguide.com/missions/chapter-4/watch-it/"},
+      {"nome": "GTA BOOM", "url": "https://www.gtaboom.com/gta-6-watch-it-walkthrough-9591"},
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-watch-it-mission/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 72,
+    "titolo": "Cash Injections",
+    "sblocco": "Solo Lucia. Dopo «Amateur Hour» Nate le scrive di richiamarlo: chiamalo dal telefono oppure aspetta circa un giorno di gioco. Ci si vede a Muscle Sands, a Ocean Beach.",
+    "obiettivi": [
+      "Chiama Nate e raggiungilo a Muscle Sands (non all'Ajax Gym).",
+      "Segui Nate fino alla sua auto e salta a bordo.",
+      "Guida per qualche isolato a nord fino al vicolo dello scambio.",
+      "Apri il baule quando te lo chiede e prendi la borsa.",
+      "Quando ti puntano la pistola, usa il prompt per scostarla e proteggi Nate dagli altri.",
+      "Prendi l'auto lasciata nel vicolo e insegui chi è scappato con la Coquette.",
+      "Al motel elimina i nemici (anche dal piano superiore e dalle porte laterali) e recupera l'auto.",
+      "Semina la polizia e vai alla gelateria Lickety Split, a nord di Vice Beach."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Secondo VGC e Game8 puoi colpire subito il compratore che fugge usando Focus e saltare l'inseguimento; altre guide dicono che non si può fermarlo sparando.",
+      "Se Nate non sale in auto al motel, usa «Riprova dal checkpoint»: si ripete solo lo scontro, non la missione.",
+      "Una guida segnala un bonus permanente a salute, resistenza e Focus alla fine."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "PowerPyx", "url": "https://www.powerpyx.com/gta-6-cash-injections-hang-out-with-nate-walkthrough/"},
+      {"nome": "GTA BOOM", "url": "https://www.gtaboom.com/gta-6-cash-injections-walkthrough-57c6"},
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-cash-injections-mission-walkthrough/"},
+      {"nome": "Game8", "url": "https://game8.co/games/GTA-6/archives/641140"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 73,
+    "titolo": "Amateur Hour",
+    "sblocco": "Solo Lucia. Si sblocca dopo «Blood Sweat and Gear»: torna all'Ajax Gym e cerca Francisco (Cisco) sul Trauma Floor.",
+    "obiettivi": [
+      "Parla con Francisco, che si allena sul palco del Trauma Floor.",
+      "Cambia abiti all'armadietto di Lucia.",
+      "Esci dal retro e segui Francisco fino alla sua auto.",
+      "Guida fino al punto d'incontro segnato e parcheggia nello spazio indicato.",
+      "Siediti sulla panchina e aspetta il Coochie Camper.",
+      "Quando il camper scappa, insegui in auto: spara alle gomme per fermarlo prima.",
+      "Aspetta mentre Francisco si fa pagare, poi riportalo al retro dell'Ajax Gym.",
+      "Parcheggia nel posto segnato di Francisco."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Spara alle gomme del camper, non alla carrozzeria: l'inseguimento finisce molto prima.",
+      "Parcheggia davvero negli spazi segnati, sia al punto d'incontro sia alla fine.",
+      "Se non succede nulla, controlla di aver parcheggiato nel posto giusto e di esserti seduta sulla panchina.",
+      "Se la polizia si accorge di voi, seminala prima di tornare alla palestra.",
+      "Ricompensa: 1.000 $."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-amateur-hour-walkthrough/"},
+      {"nome": "GTA VI Field Guide", "url": "https://gtafieldguide.com/missions/chapter-4/amateur-hour/"},
+      {"nome": "PowerPyx", "url": "https://www.powerpyx.com/gta-6-amateur-hour-walkthrough/"},
+      {"nome": "Leonida Daily", "url": "https://leonidadaily.com/walkthroughs/amateur-hour/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 74,
+    "titolo": "Dirty Work",
+    "sblocco": "Si apre dopo «Too Much Baggage» e «Cash Injections» (alcune guide citano anche «Watch It»). Vai alla sala di pianificazione di Stockyard e parla con Andrea.",
+    "obiettivi": [
+      "Parla con Andrea nella sala di pianificazione.",
+      "Guida fino al Velvet Palm Motel, a Tequesta, e parcheggia nel vicolo.",
+      "Come Lucia scegli un punto di osservazione con vista sulla camera (container, balcone o tetto).",
+      "Come Jason resisti a Raina premendo il prompt finché la finestra non si apre.",
+      "Come Lucia fotografa la scena con il telefono, con entrambi nell'inquadratura.",
+      "Esci e raggiungi Lucia nel vicolo.",
+      "Torna al palazzo della palestra, sali alla piscina e parla con Nate sul lettino."
+    ],
+    "opzionali": [
+      "Collezionabile: la carta «Skyla» (America's Next Top Hooker) è a terra, vicino a una sedia rossa, dietro le scale all'uscita del motel."
+    ],
+    "scelte": [],
+    "consigli": [
+      "I container offrono la visuale più chiara sulla finestra; il balcone si raggiunge con l'ascensore da cantiere, il tetto con la scala.",
+      "Se perdi un prompt non succede nulla: continua a premere il tasto finché la finestra si apre.",
+      "Inquadra Raina oltre a Jason, altrimenti l'obiettivo non si completa.",
+      "Vincere o perdere i corpo a corpo con Raina cambia solo qualche battuta."
+    ],
+    "errori": [
+      "Prendi la carta Skyla prima di lasciare il motel, se la collezioni."
+    ],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-dirty-work-walkthrough/"},
+      {"nome": "GTA 6 Explained", "url": "https://gta6explained.com/walkthrough/dirty-work"},
+      {"nome": "Nexzy", "url": "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/dirty-work"},
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/dirty-work"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 75,
+    "titolo": "Too Much Baggage",
+    "sblocco": "Solo Jason. Dopo «Making Gainz» attendi la chiamata di Andrea, poi raggiungi l'aeroporto VCIA (marker «A»).",
+    "obiettivi": [
+      "Parla con la guardia all'ingresso e parcheggia nel piazzale.",
+      "Vai all'ufficio vicino e incontra Andrea e Omar.",
+      "In prima persona guarda ogni riquadro bianco finché diventa verde.",
+      "Segui Omar al carrello bagagli e fai retromarcia per agganciare i due rimorchi.",
+      "Guida fino all'aereo a sud e lancia i bagagli a Omar.",
+      "Esci dalla baia di carico, segui il muro a sud fino all'ultima doppia porta a sinistra e entra nella porta blu dell'ufficio sicurezza.",
+      "Nel bagno a destra metti il dispositivo dietro al water.",
+      "Torna da Omar e rispondi che vuoi il lavoro."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Alla fine puoi dire a Omar di sì o restare in silenzio: l'esito non cambia."
+    ],
+    "consigli": [
+      "Nei lanci tieni premuto per riempire la barra e rilascia poco prima dell'area bersaglio: la barra avanza ancora un po' dopo il rilascio.",
+      "Sbagliare un lancio non fa fallire la missione: i lanci sono sette.",
+      "Se Omar si blocca vicino al carrello, riparti dal checkpoint e aggancia prima il rimorchio alla sua destra.",
+      "Guarda tutti i riquadri bianchi: anche se qualcuno diventa verde da solo, è più sicuro non saltarne."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "PowerPyx", "url": "https://www.powerpyx.com/gta-6-too-much-baggage-scope-out-the-airport-walkthrough/"},
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-too-much-baggage-mission-walkthrough/"},
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/too-much-baggage"},
+      {"nome": "Game8", "url": "https://game8.co/games/GTA-6/archives/640497"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 76,
+    "titolo": "Adventures in Babysitting",
+    "sblocco": "Solo Jason. Fa parte della preparazione del colpo all'aeroporto: le guide la collocano dopo «Dirty Work» (obiettivo «Work Security for Andrés»). Si svolge al locale The Vault.",
+    "obiettivi": [
+      "Accompagna Andrés dentro il locale e sbrigagli le richieste (drink, foto, tavolo).",
+      "Parla con la sicurezza di Donatello per fissare un incontro.",
+      "Segui Andrés mentre cerca di parlare con Donatello e con il capo del locale.",
+      "Ritira la merce da Rocco nel vicolo e torna al bar.",
+      "Proteggi Andrés quando arrivano uomini armati.",
+      "Fatti strada nel locale: la tua vista è offuscata, quindi usa le armi dei nemici caduti.",
+      "Segui Paulo nel Civic Center e porta Andrés sul tetto, all'elicottero.",
+      "Difendi la fuga dagli elicotteri nemici."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Con o senza lime nel drink, convincere o minacciare la guardia, accettare o rifiutare la droga: secondo GTA 6 Explained non cambia nulla."
+    ],
+    "consigli": [
+      "La visione offuscata migliora una volta all'aperto.",
+      "Evita i civili e raccogli armi dai nemici a terra; se vieni placcato, premi il prompt a ripetizione.",
+      "Contro gli elicotteri spara ai rotori di coda, poi usa il lanciarazzi quando il marker diventa rosso.",
+      "Se non trovi un gruppo di persone nella folla, tieni premuto il tasto indicato: la camera le inquadra."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "GTA 6 Explained", "url": "https://gta6explained.com/walkthrough/adventures-in-babysitting"},
+      {"nome": "g6map", "url": "https://g6map.com/guides/gta-6-missions/adventures-in-babysitting/"},
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/adventures-in-babysitting"},
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-adventures-in-babysitting-walkthrough/"}
+    ],
+    "confidenza": "media"
+  },
+  {
+    "n": 77,
+    "titolo": "Fresh Evidence",
+    "sblocco": "Solo Jason. Dopo «Watch It» Dre'Quan ti aspetta nel suo ufficio al Jack of Hearts, a Crosstown. Fai questa missione di notte: si parte in auto verso Starfish Island.",
+    "obiettivi": [
+      "Incontra Dre'Quan al Jack of Hearts e salite in auto.",
+      "Guida a Starfish Island fino alla villa di Dante.",
+      "Scavalca il muro con Dre'Quan e entra in casa.",
+      "Stendi la guardia alle spalle e nascondi il corpo nell'armadio.",
+      "Prendi la tessera chiave dal comodino in camera da letto.",
+      "Distrai le guardie con una bottiglia e allontana la tigre con la carne dal frigo.",
+      "Scendi in ascensore, apri il murale e copia le prove.",
+      "Armati, fuggi e scappa con il motoscafo, seminando la polizia."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Non farti scoprire dalla guardia: se si accorge di te la missione fallisce.",
+      "Lancia la carne in direzione opposta all'ascensore: la tigre può comunque attaccarti.",
+      "Per il murale serve l'oggetto blu con una mano che tiene un microfono, sullo scaffale centrale a destra.",
+      "Prima di risalire prendi un'arma dalla sala: arrivano le guardie.",
+      "Per seminare l'elicottero sul motoscafo nasconditi sotto i ponti."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-fresh-evidence-mission/"},
+      {"nome": "Game8", "url": "https://game8.co/games/GTA-6/archives/639610"},
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-fresh-evidence-walkthrough-how-to-complete-the-puzzle/"},
+      {"nome": "GTA6 Solved", "url": "https://gta6solved.com/walkthrough/chapter-4/fresh-evidence/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 78,
+    "titolo": "Power Play",
+    "sblocco": "Dopo «Dirty Work» compare «Nate Will Be in Touch»: Nate chiama Lucia solo quando le missioni aperte di Jason, «Child's Play» incluso, sono finite. Poi parte «Help Kordell's Crew».",
+    "obiettivi": [
+      "Come Lucia entra nella base e parla con la reception, poi con Kordell.",
+      "Come Jason sali la scala sul lato destro dell'edificio, attraversa il tetto e scendi sull'altro lato.",
+      "Entra dalla porta aperta, scendi al piano terra e apri con lo Snap Gun la porta «Staff Only» a destra.",
+      "Gira la lavagna e fotografa il retro; fotografa anche i borsoni e i giubbotti.",
+      "Come Lucia sistema i coni sulla strada e segui Kordell.",
+      "Raccogli l'arma, copri la banda dalla polizia e sali fino all'autostrada.",
+      "Prendi un'auto sul lato opposto e semina gli agenti."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Il fronte della lavagna è solo un piano di allenamento: la foto che conta è quella del retro.",
+      "Se non riesci a scattare le foto o girare la lavagna, installa l'ultimo aggiornamento del gioco e riavvia.",
+      "Quando devi rubare un'auto, ignora quelle che guardano verso di te e prendi quella piccola in fondo, rivolta in avanti.",
+      "Alla fine prendi la prima uscita a destra per evitare il blocco stradale.",
+      "Molte guide la giocano dopo «Child's Play»."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VI Field Guide", "url": "https://vifieldguide.com/walkthrough/power-play/"},
+      {"nome": "GTA6Ops", "url": "https://gta6ops.com/walkthrough/power-play/"},
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/power-play"},
+      {"nome": "GTA 6 Explained", "url": "https://gta6explained.com/walkthrough/power-play"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 79,
+    "titolo": "Child's Play",
+    "sblocco": "Dopo «Fresh Evidence» incontra Andrés al quartier generale di Megamundo, a Downtown, con Jason o Lucia. Il gioco la forza solo dopo le altre missioni di Jason e Lucia, ma puoi avviarla prima.",
+    "obiettivi": [
+      "Parla con Andrés a Megamundo e guida con lui alla cava a sud dell'aeroporto.",
+      "Come Lucia usa il binocolo: segna le guardie e individua Rafa sulla passerella con le luci rosse.",
+      "Avvicinati dal lato destro, sali le strutture e elimina le guardie con la pistola silenziata.",
+      "Come Jason copri Andrés nella sparatoria e poi torna a Lucia.",
+      "Porta Rafa giù per le scale, difendilo e segui il muletto.",
+      "Insegui in auto e poi in moto; Lucia spara mentre Jason guida.",
+      "Raggiungi il SUV sui binari e libera Rafa con i prompt.",
+      "Chiudi l'inseguimento sull'autostrada."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Puoi giocarla in silenzio, ma se ti scoprono diventa un normale scontro: non fallisci.",
+      "Portando Rafa in braccio Lucia spara peggio: elimina prima i nemici vicini.",
+      "Se Lucia viene afferrata, premi a ripetizione il prompt per liberarti.",
+      "Quando Jason segnala l'elicottero, passa a Lucia e colpisci il pilota.",
+      "Ricompensa: 30.000 $ e il trofeo Family Matters (bronzo, automatico)."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-childs-play-walkthrough/"},
+      {"nome": "Leonida Players", "url": "https://leonidaplayers.com/wiki/missions/childs-play"},
+      {"nome": "GTA6 Wiki DB", "url": "https://gta6wikidb.com/missions/childs-play/"},
+      {"nome": "Game8", "url": "https://game8.co/games/GTA-6/archives/639736"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 80,
+    "titolo": "Headliners",
+    "sblocco": "Si apre quando hai finito le missioni di preparazione di «VCIA Takedown». Dre'Quan ti chiede aiuto per la serata dei Real Dimez al Club VYB, a Washington Beach.",
+    "obiettivi": [
+      "Incontra Dre'Quan all'ingresso del Club VYB e fai il giro del locale.",
+      "Come Lucia prova le luci nella cabina del DJ.",
+      "Come Jason scegli tre ospiti per i tavoli VIP.",
+      "Cambia le luci per Maleek Rivers e, se hai fatto entrare KD, scattagli una foto.",
+      "Come Jason accogli le auto ospiti fuori e accompagna Sexxy Red al suo tavolo.",
+      "Libera un tavolo spostando uno dei tre gruppi VIP.",
+      "Affronta l'irruzione sul palco: stacca DWNPLY dal palco con Lucia.",
+      "Sconfiggi il bodyguard con Jason, poi disarma DWNPLY con Lucia e guarda lo show."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Tavoli VIP: ogni ospite ha un'offerta immediata e un numero di follower che decide l'incasso. Le guide consigliano Donatello Lambrini, il Game Developer (50.000 $ subito) e KD.",
+      "Per liberare un tavolo conviene spostare il gruppo del Game Developer, che ha già pagato."
+    ],
+    "consigli": [
+      "Il guadagno dipende dai tuoi tavoli: fino a circa 50.000 $ con la scelta consigliata.",
+      "Il bodyguard ha pugni americani e colpisce forte: schiva con pazienza e, più avanti, usa il coltello sul bancone.",
+      "Nel combattimento col bodyguard Jason prende i pugni americani, che poi puoi usare fuori dalla missione.",
+      "Con DWNPLY colpisci subito dopo la scena per togliergli l'arma.",
+      "Alla fine puoi scegliere se restare o andartene: non cambia l'esito.",
+      "Trofeo DWNFALL (bronzo, nascosto) alla fine: non è mancabile."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VI Field Guide", "url": "https://vifieldguide.com/walkthrough/headliners/"},
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/headliners"},
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-headliners-walkthrough-pick-the-best-vip-table-guests/"},
+      {"nome": "Mobalytics", "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-dwnfall-trophy"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 81,
+    "titolo": "Close Surveillance",
+    "sblocco": "Solo Jason. Dopo «Power Play»: Karim aspetta all'ultimo piano del parcheggio di Ocean Beach, accanto al suo furgone.",
+    "obiettivi": [
+      "Parla con Karim al furgone e prendi i comandi del drone.",
+      "Vola al bar sul tetto The Calique e cerca nei punti segnati Nate e Cisco, sotto la piccola tettoia a nord.",
+      "Avvicinati finché la barra audio si riempie, senza farti notare.",
+      "Quando scendono, cerca nel vicolo a destra l'auto di Cisco e seguila dall'alto.",
+      "Entra nell'appartamento di Omar dal balcone aperto al terzo piano.",
+      "Piazza sei telecamere (due in salotto, tre tra cucina e ingresso, una in camera) evitando che Omar ti noti.",
+      "Alterna le telecamere durante la scena, poi fuggi e riporta il drone al furgone.",
+      "Porta Lucia in moto in un vicolo vicino all'Ajax Gym."
+    ],
+    "opzionali": [
+      "Riporta il drone al furgone: lo registra come bonus «Professional»."
+    ],
+    "scelte": [],
+    "consigli": [
+      "Controlli del drone (PS5): R2 sale, L2 scende, R1/L1 zoom, stick per muoverti e ruotare.",
+      "Se il drone viene visto da Nate/Cisco o da Omar, la missione fallisce: guarda l'indicatore di allerta.",
+      "Seguendo l'auto tieni la barra audio nella zona verde: troppo basso ti scoprono, troppo lontano perdi il segnale.",
+      "Se Omar entra nella stanza, spostati in un'altra e aspetta che esca prima di piazzare la telecamera."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-close-surveillance-walkthrough/"},
+      {"nome": "PowerPyx", "url": "https://www.powerpyx.com/gta-6-close-surveillance-spy-on-the-bodybuilders-walkthrough/"},
+      {"nome": "MetaForge", "url": "https://metaforge.app/gta-6/gta-6-close-surveillance-walkthrough"},
+      {"nome": "GTA BOOM", "url": "https://www.gtaboom.com/gta-6-close-surveillance-walkthrough-367c"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 82,
+    "titolo": "Delivery Method",
+    "sblocco": "Solo Jason. Dopo «Power Play» Andrea ti aspetta alla sala di pianificazione di Crosstown (obiettivo «Help Andrea»).",
+    "obiettivi": [
+      "Parla con Andrea: Jason si traveste da fattorino Hotbox.",
+      "Vai in bici al cancello di sicurezza dell'aeroporto e dì alla guardia che hai una consegna.",
+      "Gira a destra ed entra nell'ufficio TSS; parla con la receptionist.",
+      "Quando si allontana, usa il computer alla reception e recupera la chiavetta.",
+      "Attiva l'allarme antincendio e aspetta che il personale esca.",
+      "Sali al secondo piano, vai all'ufficio in fondo a sinistra e copia il database sul computer indicato.",
+      "Rimuovi la chiavetta, torna alla bici e lascia l'aeroporto dal cancello."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Puoi svuotare l'edificio con l'allarme (via silenziosa) oppure minacciare il personale con un'arma, ma così ti ritrovi con il livello di ricercato."
+    ],
+    "consigli": [
+      "Dopo l'allarme hai poco tempo: se tardi, qualcuno rientra e vieni scoperto.",
+      "Se sei veloce il personale è ancora al punto di raccolta e puoi uscire senza problemi.",
+      "Alla reception aspetta che la receptionist si allontani prima di passare dietro il bancone.",
+      "Per la via rumorosa porta un'arma leggera."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-delivery-method-walkthrough/"},
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/delivery-method"},
+      {"nome": "Leonida Daily", "url": "https://leonidadaily.com/walkthroughs/delivery-method/"},
+      {"nome": "Game8", "url": "https://game8.co/games/GTA-6/archives/640533"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 83,
+    "titolo": "Team Building",
+    "sblocco": "Solo Lucia. Dopo «Power Play» (VGC indica anche «Close Surveillance» e «Delivery Method») Kordell la convoca all'Ajax Gym.",
+    "obiettivi": [
+      "Incontra Kordell all'Ajax Gym, seguilo fuori e sali sulla sua auto.",
+      "Guida al magazzino sulla Northwest 8th Avenue.",
+      "Aggira l'edificio a sinistra e entra dalla porta.",
+      "Vinci il combattimento nella gabbia contro più avversari.",
+      "Risali in auto con Kordell e guida fino al Riverbank Waterside Bar, a Little Cuba.",
+      "Parcheggia, segui Kordell dentro e guarda la scena finale."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Nella gabbia non attaccare a raffica: schiva (X/A) quando l'avversario colpisce e contrattacca (Quadrato/X) quando i prompt lampeggiano.",
+      "Il terzo avversario fa entrare Kordell: concentrati su chi hai davanti.",
+      "Parcheggia nel posto segnato, non necessariamente davanti al locale (una guida cita il parcheggio di Pescado Picante).",
+      "Non devi trovare Arlo prima: entrare dalla porta a sinistra fa partire il combattimento."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "GTA BOOM", "url": "https://www.gtaboom.com/gta-6-team-building-walkthrough-696d"},
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-team-building-walkthrough-how-to-beat-the-cage-fight/"},
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/team-building"},
+      {"nome": "GTA6 Solved", "url": "https://gta6solved.com/walkthrough/chapter-4/team-building/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 84,
+    "titolo": "Fully Catered",
+    "sblocco": "Dopo «Power Play»: Raul contatta Jason e Lucia per rubare un camion catering all'aeroporto. Compare di solito poco dopo «Close Surveillance» e «Delivery Method». Giocabile con uno dei due.",
+    "obiettivi": [
+      "Vai al punto segnato all'aeroporto VCIA, dove sono parcheggiati i camion Plane & Simple.",
+      "Gira a destra dell'edificio, sali sul tratto basso fino al tetto e attraversalo.",
+      "Scendi a sinistra del camion in mezzo e forzalo con lo Slim Jim.",
+      "Guida fuori dall'aeroporto e porta il camion al punto segnato a Rockridge.",
+      "Torna alla sala di pianificazione e metti le mazzette finte nei borsoni."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "L'area è vietata: i lavoratori ti segnalano per sconfinamento, quindi muoviti senza farti notare.",
+      "Se ti scoprono, non restare a piedi: sali sul camion e vai via; una guida suggerisce di cambiare abiti se la polizia ti cerca.",
+      "Semina gli agenti prima di consegnare il camion.",
+      "Il camion è lungo e lento: preferisci strade larghe e dritte.",
+      "Nella sala di pianificazione porta le mazzette ai borsoni più volte finché l'obiettivo si completa."
+    ],
+    "errori": [],
+    "durata": "10-12 min",
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-fully-catered-walkthrough/"},
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/fully-catered"},
+      {"nome": "PowerPyx", "url": "https://www.powerpyx.com/gta-6-fully-catered-steal-a-catering-truck-walkthrough/"},
+      {"nome": "LootMapped", "url": "https://lootmapped.com/gta-6/walkthrough/fully-catered/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 85,
+    "titolo": "VCIA Takedown",
+    "sblocco": "Si apre solo dopo tutte le missioni di preparazione (Making Gainz, Too Much Baggage, Amateur Hour, Cash Injections, Dirty Work, Adventures in Babysitting, Power Play, Close Surveillance, Delivery Method, Team Building, Fully Catered) e Headliners. Parti dalla sala di pianificazione.",
+    "obiettivi": [
+      "Avvia il colpo dalla sala di pianificazione di Raul, con Jason o Lucia.",
+      "Si inizia come Lucia, seguendo Nate nell'aeroporto.",
+      "Jason guida il camion catering e deve raggiungere il terminale sul tetto entro il tempo limite.",
+      "Lucia procede nell'edificio e apre i cancelli quando richiesto.",
+      "Carica i sacchi sull'aereo, poi affronta le forze dell'ordine in alternanza tra Jason e Lucia.",
+      "Segui le fasi finali dell'inseguimento e dello scontro a terra."
+    ],
+    "opzionali": [
+      "Durante lo scontro a terra puoi raccogliere la variante LMG-6 di Francisco: una guida la segnala come mancabile.",
+      "Bonus «Professional» in una fase con Omar: ferirlo alla gamba o stordirlo (secondo una guida)."
+    ],
+    "scelte": [],
+    "consigli": [
+      "Prima di avviarla controlla di aver finito tutte le missioni di preparazione e «Headliners»: altrimenti non parte.",
+      "Se vuoi fare attività secondarie del capitolo, falle prima: questa missione porta alla chiusura del capitolo.",
+      "Ricompense: 250.000 $ e il trofeo Hi-Jacked (bronzo, automatico).",
+      "Arriva con salute, armature e munizioni al massimo: ci sono molte sparatorie."
+    ],
+    "errori": [
+      "L'arma LMG-6 di Francisco è nel finale: se non la raccogli lì potresti perderla."
+    ],
+    "durata": null,
+    "fonti": [
+      {"nome": "GTABase", "url": "https://www.gtabase.com/gta-6/missions/vcia-takedown"},
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-vcia-takedown-walkthrough-all-rewards-and-missable-weapons/"},
+      {"nome": "Mobalytics", "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-hi-jacked-trophy"},
+      {"nome": "Game8", "url": "https://game8.co/games/GTA-6/archives/639848"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 86,
+    "titolo": "Sunset",
+    "sblocco": "Dopo «VCIA Takedown» attendi la notifica del gioco o richiama Valentina, poi vai alla reception dello Y Hotel (Washington Beach) e ritira il biglietto lasciato per Jason e Lucia.",
+    "obiettivi": [
+      "Ritira il biglietto alla reception dello Y Hotel.",
+      "Guida fino all'Ocean Beach Marina e raggiungi la houseboat indicata.",
+      "Entra e cerca nella barca (seconda porta a sinistra).",
+      "Esci dai moli sotto il fuoco della polizia, alternando Jason e Lucia.",
+      "Abbatti presto l'elicottero della polizia.",
+      "Sali sulla barca all'estremità del molo e difendila dagli inseguitori mentre uno guida e l'altro spara.",
+      "Imposta il gas della barca e salta su una chiatta per far perdere le tracce."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Le fonti la segnalano come punto di non ritorno del capitolo: finisci prima ciò che vuoi fare con la storia aperta.",
+      "Sul molo usa le coperture e cambia personaggio per coprirti a vicenda.",
+      "Sulla barca le munizioni dell'arma si esauriscono: il gioco passa all'altro personaggio; nell'armadietto trovi altre armi e kit medici.",
+      "Se la barca viene distrutta, la missione ricomincia dal marina; l'elicottero fa molti più danni delle barche."
+    ],
+    "errori": [
+      "Le fonti la indicano come punto di non ritorno: subito dopo parte «Starting From Zero»."
+    ],
+    "durata": null,
+    "fonti": [
+      {"nome": "VGC", "url": "https://www.videogameschronicle.com/guide/gta-6-sunset-walkthrough-psa-for-gta-6-chapter-4-point-of-no-return/"},
+      {"nome": "GTA VI Field Guide", "url": "https://gtafieldguide.com/missions/chapter-4/sunset/"},
+      {"nome": "PowerPyx", "url": "https://www.powerpyx.com/gta-6-sunset-stop-by-the-front-desk-walkthrough/"},
+      {"nome": "Leonida Daily", "url": "https://leonidadaily.com/walkthroughs/sunset/"}
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 87,
+    "titolo": "Starting From Zero",
+    "sblocco": "Parte da sola subito dopo «Sunset». È l'ultima missione del capitolo 4 e porta al capitolo 5.",
+    "obiettivi": [
+      "Controlla il telefono e vai all'Aqua Stadium senza farti notare dalla polizia.",
+      "Incontra Andrea sulle tribune.",
+      "Prendi un altro veicolo, perché la tua auto è sorvegliata.",
+      "Guida a Big House Storage Inc. e recupera ciò che ti serve.",
+      "Cambia abiti e vai al bar sul tetto di Acai Dreams come Lucia: ascensore, hostess, tavolo.",
+      "Come Jason sali anche tu con l'ascensore fino alla terrazza.",
+      "Segui gli eventi del finale del capitolo fino al termine."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Verso la fine appare un prompt per sparare: secondo più guide non cambia l'esito."
+    ],
+    "consigli": [
+      "Guida pulito: se vieni riconosciuto dalla polizia rischi di perdere l'incontro con Andrea.",
+      "Spezzare la linea di vista aiuta a non farti riconoscere dagli agenti.",
+      "All'uscita dallo stadio un'agente può perquisire l'auto: una guida suggerisce di cercare un altro mezzo, come un jet ski vicino.",
+      "Il trofeo Top Of The World, Ma (bronzo) è per aver completato il capitolo: si ottiene con la normale progressione."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {"nome": "Leonida Daily", "url": "https://leonidadaily.com/walkthroughs/starting-from-zero/"},
+      {"nome": "Output Lag", "url": "https://outputlag.com/guides/gta-6-starting-from-zero-mission/"},
+      {"nome": "Mobalytics", "url": "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-top-of-the-world-ma-trophy"},
+      {"nome": "Every Blip", "url": "https://everyblip.com/missions/starting-from-zero/"}
+    ],
+    "confidenza": "alta"
+  }
+]

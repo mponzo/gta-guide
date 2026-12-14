@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type SourceKind = 'ufficiale' | 'gioco' | 'segnalato'
+export type SourceKind = 'ufficiale' | 'gioco' | 'segnalato' | 'comunita'
 
 const sourceInfo: Record<SourceKind, { label: string; title: string }> = {
   ufficiale: {
@@ -10,6 +10,10 @@ const sourceInfo: Record<SourceKind, { label: string; title: string }> = {
   gioco: {
     label: 'Dal gioco',
     title: 'Verificato nel gioco uscito il 19 novembre 2026 e riportato da testate e database di terze parti: Rockstar non ha pubblicato un documento ufficiale.',
+  },
+  comunita: {
+    label: 'Comunità · CC BY',
+    title: 'Dato proveniente da un dataset aperto della comunità (CC BY 4.0), convertito nella griglia del poster ufficiale. Non verificato da Rockstar.',
   },
   segnalato: {
     label: 'Non confermato',

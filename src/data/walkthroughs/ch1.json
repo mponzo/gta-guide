@@ -1,0 +1,891 @@
+[
+  {
+    "n": 1,
+    "titolo": "Prologue",
+    "sblocco": "È la prima missione del gioco e parte da sola all'avvio di una nuova partita. Non serve nessuna preparazione.",
+    "obiettivi": [
+      "Parla con la compagna di cella e segui la guardia lungo il corridoio.",
+      "Racconta il flashback della rapina: nel negozio punta il commesso, minaccialo e svuota la cassa.",
+      "Respingi chi ti blocca all'uscita.",
+      "Scappa dalla polizia sui tetti e attraverso un'officina.",
+      "Se riesci a seminare gli agenti, torna alla caffetteria indicata."
+    ],
+    "opzionali": [
+      "Parla con le altre detenute (tieni premuto L2/LT vicino alle persone): puoi anche aiutare Yolanda con le parole crociate."
+    ],
+    "scelte": [],
+    "consigli": [
+      "Tieni premuto L2 (PS5) o LT (Xbox) vicino ai personaggi per salutare, provocare o calmare: serve a prendere confidenza con i controlli.",
+      "Se la polizia ti prende durante la fuga, salti solo la parte della caffetteria: non è un fallimento.",
+      "Non puoi fallire né perdere nulla di importante: usa la missione per imparare i comandi."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 2,
+    "titolo": "Gone Fishing",
+    "sblocco": "Parte in automatico subito dopo il Prologue, senza marcatore né telefonata. Al termine ottieni la casa di Jason e il mondo libero.",
+    "obiettivi": [
+      "Segui con la barca l'idrovolante di Donnie e rallenta vicino a ogni pacco, così Cal lo recupera.",
+      "Raggiungi la palude di Pelican Valley e osserva lo scambio con il binocolo.",
+      "Sbarca al molo e cerca Donnie nel campo dei Kingfishers, a piedi.",
+      "Entra nella baracca vicino alla turbina eolica, libera Donnie e affronta chi ti attacca.",
+      "Prendi lo Zombix sul terrario per curarti, poi raggiungi l'idrovolante.",
+      "Decolla, vola fino a Brian's Marina e atterra sull'acqua davanti al molo.",
+      "Guida l'auto di Jason: porta a casa Cal, poi vai a casa di Jason a Key Lento ed entra."
+    ],
+    "opzionali": [
+      "Recupera i soldi di Brian nel camper bianco nel campo (circa +80 $ secondo Game8): dentro ti aggredisce un uomo, premi subito il tasto che compare."
+    ],
+    "scelte": [],
+    "consigli": [
+      "Con la barca frena presto davanti al pacco: se arrivi veloce, Cal non riesce a prenderlo. Se sbagli, gira e riprova più piano.",
+      "Nel campo accovacciati, segui i punti coperti e stendi le guardie alle spalle: restare furtivi aiuta il profilo criminale.",
+      "Raccogli le armi dai nemici: non serve ripulire il campo, basta arrivare all'acqua.",
+      "Non puoi salvare a mano durante la missione: se qualcosa va storto usa Riprova checkpoint dal menu di pausa.",
+      "Per atterrare, riduci i giri con L2/LT già in avvicinamento e tocca l'acqua davanti al molo."
+    ],
+    "errori": [
+      "Quando decolli con l'idrovolante non puoi tornare indietro per i soldi del camper.",
+      "Non atterrare sul molo o a terra: l'idrovolante va portato sull'acqua e poi guidato come una barca."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/GTA-6/archives/638545"
+      },
+      {
+        "nome": "Digital Nexus",
+        "url": "https://digitalnexus.pl/en/gta-6/gone-fishing-walkthrough/"
+      },
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 3,
+    "titolo": "Gear Up",
+    "sblocco": "Si sblocca finito Gone Fishing, insieme a Just a Scratch, Lab Fees e Unwanted Attention: puoi farle in qualsiasi ordine.",
+    "obiettivi": [
+      "Vai al negozio Chuck's Tackle & Shot, l'armeria vicino a casa tua a Key Lento.",
+      "Parla con Andrew, il commesso, e compra un'arma lunga.",
+      "Esci: tre Kingfishers ti aspettano nel parcheggio.",
+      "Affrontali a pugni o con l'arma nuova: la missione finisce a scontro concluso."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Fucile a pompa o fucile tattico: con i soldi iniziali di solito ti puoi permettere solo il fucile a pompa."
+    ],
+    "consigli": [
+      "Il fucile a pompa è la scelta pratica all'inizio: costa meno ed è efficace nello scontro all'uscita.",
+      "Completarla sblocca le armerie e la gestione dell'equipaggiamento (loadout).",
+      "Dopo l'acquisto lo scontro parte subito all'uscita: tieni l'arma pronta e un po' di salute."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 4,
+    "titolo": "Just A Scratch",
+    "sblocco": "Disponibile dopo Gone Fishing, insieme a Gear Up, Lab Fees e Unwanted Attention. Serve la Ganado del '70 di Jason.",
+    "obiettivi": [
+      "Guida la Ganado fino al Coastal Auto Care di Key Lento.",
+      "Parla con Joey.",
+      "Entra con l'auto in officina.",
+      "Scegli la riparazione completa del motore (gratuita).",
+      "Scegli una verniciatura nel menu Estetica (gratuita)."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Il colore della verniciatura è libero e non ha conseguenze sulla storia."
+    ],
+    "consigli": [
+      "È una missione brevissima: serve a imparare riparazioni e personalizzazione dei veicoli.",
+      "Joey resta tra i contatti: poi puoi chiamarlo per riparazioni o consegne dell'auto.",
+      "Se la Ganado è distrutta, salva e ricarica: riappare davanti a casa di Jason."
+    ],
+    "errori": [
+      "I potenziamenti pagati per questa auto vanno persi quando verrà sostituita più avanti."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "MyGTA6Map",
+        "url": "https://mygta6map.com/en/guides/walkthrough/chapter-1/"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 5,
+    "titolo": "Lab Fees",
+    "sblocco": "Disponibile dopo Gone Fishing, insieme a Gear Up, Just a Scratch e Unwanted Attention. Sblocca il magazzino di Brian.",
+    "obiettivi": [
+      "Vai al Moonstone Boutique, il negozio di cianfrusaglie sul retro di un surf shop a Key Lento.",
+      "Chiedi l'affitto al commesso: puoi minacciarlo con l'arma o aspettare che tiri fuori una mazza.",
+      "Entra nel laboratorio sul retro con il codice 0420 e prendi la merce e i soldi.",
+      "Chiama Brian e segui il GPS fino al suo magazzino in fondo alle Keys.",
+      "Inserisci 7700 al secondo tastierino e lascia la merce nell'area indicata."
+    ],
+    "opzionali": [
+      "Lungo la strada puoi scansionare la statua della balena con WAiNK: conta per il totale degli animali."
+    ],
+    "scelte": [],
+    "consigli": [
+      "Il magazzino di Brian diventa il tuo primo punto per vendere droga.",
+      "Il pagamento arriva solo quando vendi la merce alla cassaforte del magazzino (prompt Sell Stash Bag, circa 600 $).",
+      "Se hai bisogno di aiuto per entrare, chiama Brian."
+    ],
+    "errori": [
+      "Uccidere il commesso non blocca il codice ma attira la polizia."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 6,
+    "titolo": "Unwanted Attention",
+    "sblocco": "Disponibile dopo Gone Fishing, insieme a Gear Up, Just a Scratch e Lab Fees. Incontra Cal per cominciare.",
+    "obiettivi": [
+      "Raggiungi Cal e vai con lui a Hamlet; ti dà uno scanner della polizia.",
+      "Entra nel deposito della polizia da un varco nel muro.",
+      "Cerca la Imponte Phoenix rossa accanto al carro attrezzi.",
+      "Sgancia il gancio, avvia l'auto senza chiavi e scappa sfondando il cancello.",
+      "Semina la polizia, poi fai verniciare l'auto in un Pay 'n' Spray.",
+      "Consegnala a Brian e prendi i soldi nel retro.",
+      "Compra e indossa un nuovo outfit."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Cambiare vestiti e auto è il modo principale per perdere la polizia: la missione te lo insegna.",
+      "Spezza la linea di vista degli agenti prima di entrare nel Pay 'n' Spray.",
+      "Completarla sblocca i Pay 'n' Spray e lo scanner della polizia."
+    ],
+    "errori": [
+      "Se la Phoenix non è più guidabile la missione fallisce: evita scontri e sbandate."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 7,
+    "titolo": "Pipework",
+    "sblocco": "Si apre dopo aver completato Gear Up, Just a Scratch, Lab Fees e Unwanted Attention, in qualsiasi ordine. Si gioca a casa di Mandy a Key Lento.",
+    "obiettivi": [
+      "Vai da Mandy per riscuotere l'affitto e segui la donna in casa.",
+      "Prendi lo sturalavandini dal pavimento del bagno.",
+      "Torna in cucina e agisci sul lavandino.",
+      "Libera lo scarico con lo sturalavandini e poi usa la chiave inglese sul tubo.",
+      "Esci e raccogli la scatola di sigari che finisce in strada."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Le battute con Mandy non cambiano nulla."
+    ],
+    "consigli": [
+      "È una missione leggera, senza combattimenti.",
+      "Segui i suggerimenti a schermo per i comandi del lavandino.",
+      "La ricompensa è un sigaro Macizo."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Digital Nexus",
+        "url": "https://digitalnexus.pl/en/gta-6/gone-fishing-walkthrough/"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 8,
+    "titolo": "Hey Arnold!",
+    "sblocco": "Brian chiama dopo le prime missioni: ti aspetta al bar della piscina del Crastenburg Hotel, a sud di Key Lento.",
+    "obiettivi": [
+      "Raggiungi Brian al bar della piscina del Crastenburg Hotel.",
+      "Prendi il pickup di Brian e passa a prendere Cal al One Stop Liquor.",
+      "Vai nella zona di ricerca indicata, dove Cal localizza Arnold.",
+      "Insegui Arnold in auto mentre Cal spara ai motociclisti.",
+      "Continua a piedi lungo il molo fino a raggiungerlo.",
+      "Decidi se risparmiarlo o sparargli."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Risparmiare o uccidere Arnold: la paga di Brian non cambia. Risparmiarlo dà valutazione Restrained, ucciderlo Hardened.",
+      "Game8 consiglia di risparmiarlo perché porta un bonus in denaro più avanti nella storia."
+    ],
+    "consigli": [
+      "In auto, L1/LB per mirare e R1/RB per sparare; la modalità Focus (L3 + R3) rende la mira più facile.",
+      "Dopo la scelta Brian paga comunque: non serve prepararsi in modo particolare.",
+      "I salti dalle rampe sul percorso contano come stunt jump."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 9,
+    "titolo": "Island Dreams",
+    "sblocco": "Kenton ha del lavoro per te: passa al suo negozio sulla spiaggia di Key Lento. Sblocca punti di immersione, negozio Island Dreams e banchi dei pegni.",
+    "obiettivi": [
+      "Vai da Kenton Rees al negozio Island Dreams e accetta il lavoro.",
+      "Porta in barca il gruppo di turisti al punto indicato.",
+      "Indossa l'attrezzatura subacquea sul retro della barca e immergiti.",
+      "Segui il gruppo nella fossa fino al relitto.",
+      "Usa il metal detector nell'area evidenziata per trovare tre tesori.",
+      "Solleva la grata che intrappola Dobbs.",
+      "Difendi il gruppo dallo squalo e torna alla barca."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Salvare Dobbs dallo squalo oppure no: cambia solo il dialogo finale, non il pagamento."
+    ],
+    "consigli": [
+      "Tieni premuto R1/RB per scendere e X/A per risalire; mira il metal detector con L2/LT.",
+      "La luce del metal detector diventa verde quando sei sopra un tesoro.",
+      "Contro lo squalo usa l'arma lunga e poi l'arpione (le fonti divergono sul numero di colpi).",
+      "Il compenso è 400 $ e apre le attività di Kenton."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 10,
+    "titolo": "Feng Shui",
+    "sblocco": "Parte con un messaggio di Cal: ti aspetta a casa di Jason. Serve aver finito le missioni precedenti del capitolo.",
+    "obiettivi": [
+      "Raggiungi Cal a casa tua e prendi una birra dal frigo.",
+      "Sposta la TV.",
+      "Riordina tavolino, divano e sedia di vimini.",
+      "Siediti sul divano e gioca alla console: prima Tenebrae Lux, poi Street Trash III."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Nessuno dei due videogiochi si può vincere: Tenebrae Lux finisce da solo e Street Trash III ha un timer.",
+      "Perdere in fretta a Street Trash III fa risparmiare tempo.",
+      "Cal sblocca poi le sfide di pesca.",
+      "Dopo questa missione la liberazione di Lucia diventa l'obiettivo principale e partono i compiti opzionali di preparazione."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "MyGTA6Map",
+        "url": "https://mygta6map.com/en/guides/walkthrough/chapter-1/"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 11,
+    "titolo": "Coming Home",
+    "sblocco": "Parte quando ricevi la chiamata per prelevare Lucia a Hamlet Correctional (di solito dopo aver dormito, dopo Feng Shui). Prima fai i compiti opzionali.",
+    "obiettivi": [
+      "Dormi in casa finché arriva la chiamata.",
+      "Guida fino a Hamlet Correctional e accompagna Lucia all'auto.",
+      "Vai al Rusty Anchor: prendi da bere, incontra Lucia sul retro e socializza.",
+      "Balla con Lucia e gioca a biliardo contro Mattia.",
+      "Segui le indicazioni fino a casa."
+    ],
+    "opzionali": [
+      "Prima della chiamata: spesa, fiori, collana per Lucia (Siren's Chest), taglio di capelli e vestiti di Lucia dal bar di Andi.",
+      "Ripara la casa di Jason: parete della camera, scale, scala del tetto e ringhiera del balcone."
+    ],
+    "scelte": [
+      "Fare tutti e cinque i compiti prima di Lucia fa partire il rapporto da 3 su 4; ballare con lei dà un piccolo bonus."
+    ],
+    "consigli": [
+      "Vai al bar con l'auto di Jason, così puoi portare nel bagagliaio i vestiti di Lucia.",
+      "Offri una bevanda a Lucia e rifiuta la droga che propone Donnie al bar: Game8 dice che fa perdere punti rapporto.",
+      "La collana torna utile nel Capitolo 2, quindi conviene comprarla.",
+      "Dai un'occhiata ai cespugli: Rhonda cerca la lucertola e col Focus la trovi dall'altra parte della strada."
+    ],
+    "errori": [
+      "Compra regali e commissioni prima di avviare la missione: le fonti le elencano come compiti da fare in anticipo."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 12,
+    "titolo": "Buck Me",
+    "sblocco": "Parte con un messaggio di Lucia che ti dà appuntamento alla filiale Fleeca di Key Lento. Sblocca l'app BuckMe. Le fonti divergono sull'ordine con Clean Up After Donnie: segui l'obiettivo sulla mappa.",
+    "obiettivi": [
+      "Incontra Lucia alla Fleeca di Key Lento e parla con la cassiera.",
+      "Segui il direttore nel suo ufficio e rispondi alle domande sui risparmi.",
+      "Torna a casa e apri l'app BuckMe sul telefono di Jason.",
+      "Segui il tutorial: ricevi 100 $ sul conto corrente standard.",
+      "Imposta il conto Family Savings."
+    ],
+    "opzionali": [],
+    "scelte": [
+      "Le risposte sui risparmi (nessun risparmio o contanti a casa) non hanno effetti registrati."
+    ],
+    "consigli": [
+      "Family Savings conserva i soldi oltre il punto di non ritorno del capitolo (Tourist Trap), ma non puoi prelevare quanto versi.",
+      "L'obiettivo del conto in questo capitolo è 5.000 $: raggiunto, si sbloccano bonus permanenti come sconti sui servizi.",
+      "Versa solo contanti che non ti servono più avanti.",
+      "Con il conto digitale non serve più nascondere i soldi sotto l'asse in casa."
+    ],
+    "errori": [
+      "Il denaro in contanti e sul conto corrente BuckMe va perso dopo il punto di non ritorno: tieni da parte solo ciò che metti in Family Savings."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 13,
+    "titolo": "Clean Up After Donnie",
+    "sblocco": "Donnie ti chiama per un pacco perso in una consegna andata male; il segnale è vicino a un punto di pesca nelle paludi a sud-ovest di Hamlet. Sblocca il magazzino di Donnie.",
+    "obiettivi": [
+      "Vai al punto di pesca indicato e parla con il pescatore.",
+      "Esamina il pacco vuoto sulla riva per capire dove è finita la merce.",
+      "Scendi il fiume con la barca fino alla baracca dei Kingfishers.",
+      "Elimina i Kingfishers nella baracca e prendi il pacco.",
+      "Distruggi le barche che ti inseguono e chiama Donnie.",
+      "Porta la merce al rimorchio di Donnie a Key Lento e nascondila nella cassetta degli attrezzi."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "La barca ha poca copertura: elimina in fretta i tiratori.",
+      "Dentro la baracca c'è un fucile di precisione.",
+      "Lo scontro nella baracca non si può evitare, quindi prepara armi e munizioni.",
+      "Dopo la missione Donnie ti manda per messaggio le posizioni di altri pacchi da raccogliere e vendere."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 14,
+    "titolo": "Down To Earth",
+    "sblocco": "Brian ti vuole al porticciolo: raggiungilo per iniziare. Parte come lavoro per Jason, poi si unisce Lucia.",
+    "obiettivi": [
+      "Vai al Brian's Marina e segui Brian al cantiere.",
+      "Pulisci la barca con l'idropulitrice.",
+      "Con Lucia vola con l'idrovolante fino a Bobcat Bay e atterra vicino alla barca.",
+      "Prendi il carico e affronta gli uomini sulla barca.",
+      "Consegna i pacchi: atterra in un punto, vola affiancato a una barca per un altro, poi atterra al molo di Brian.",
+      "Nascondi la merce nella lavatrice del capanno e torna a casa."
+    ],
+    "opzionali": [
+      "Dopo la missione, se Lucia ti invita a meditare sul balcone al mattino, accetta."
+    ],
+    "scelte": [],
+    "consigli": [
+      "Per atterrare, tieni premuto L2/LT mentre scendi verso l'acqua; se tocchi un po' prima, puoi guidare l'idrovolante come una barca.",
+      "Prima di decollare di nuovo sconfiggi o metti fuori gioco chi ti attacca.",
+      "Completarla dà un deposito di 500 $ su BuckMe.",
+      "Se Lucia parla di meditazione, seguila sul balcone."
+    ],
+    "errori": [
+      "Toccare l'acqua troppo forte distrugge l'idrovolante e fallisce la missione.",
+      "L'invito alla meditazione è disponibile solo nel Capitolo 1: non rifiutarlo."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 15,
+    "titolo": "Clear Skies",
+    "sblocco": "Brian ha un lavoro per te e Donnie: incontrali a Southwind. Si gioca soprattutto in idrovolante.",
+    "obiettivi": [
+      "Parla con Donnie, poi con Brian al bar, e porta l'idrovolante nel fiume.",
+      "Raggiungi l'aereo di Pilot Pete e scortalo fino alla sua pista.",
+      "Atterra alla pista seguente e segui Donnie al secondo affare, osservandolo da una copertura.",
+      "Quando i motociclisti interrompono tutto, ripulisci gli edifici e l'hangar.",
+      "Proteggi Donnie mentre prepara l'aereo.",
+      "Prendi una moto e raggiungi il fiume dove Donnie ti aspetta.",
+      "Torna a casa e monta il tavolino con Lucia (Building a Life)."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Nell'hangar elimina per primi gli uomini che attaccano Donnie.",
+      "Atterra con delicatezza: le fonti avvertono che rovinare l'idrovolante fa fallire la missione.",
+      "Quando devi osservare lo scambio, resta al riparo finché lo scontro non parte.",
+      "Alcune guide contano il montaggio dei mobili con Lucia come missione a parte."
+    ],
+    "errori": [
+      "Far distruggere l'idrovolante o perdere Donnie fa fallire la missione."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "MyGTA6Map",
+        "url": "https://mygta6map.com/en/guides/walkthrough/chapter-1/"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 16,
+    "titolo": "Day Release",
+    "sblocco": "Kat e Mattia vogliono vedere te e Lucia: incontrali al Rusty Anchor. Si gioca prima come Jason, poi come Lucia.",
+    "obiettivi": [
+      "Raggiungi Mattia e Kat al Rusty Anchor.",
+      "Prendi il motoscafo fino allo yacht.",
+      "Partecipa alla gara di moto d'acqua e torna indietro con Mattia.",
+      "Spara alle bottiglie di champagne e cerca Mattia nei ponti inferiori.",
+      "Segui la corsa in supercar per Vice City e fermati al punto indicato.",
+      "Al club resta nell'area VIP e balla con Jason, poi esci dal balcone dell'appartamento."
+    ],
+    "opzionali": [
+      "Parla con la coppia al parapetto del ponte centrale dello yacht per ottenere gli occhiali da sole per Lucia.",
+      "Fotografa i documenti per Cal."
+    ],
+    "scelte": [
+      "Il vestito che scegli per Lucia resta tuo: è il primo outfit gratuito per lei."
+    ],
+    "consigli": [
+      "Non devi vincere la gara in moto d'acqua per continuare.",
+      "Moto d'acqua insieme a Jason, foto a prua e balli fanno salire il rapporto.",
+      "Usa Focus per sparare alle bottiglie."
+    ],
+    "errori": [
+      "Schiantare una delle auto fa fallire la missione.",
+      "Gli occhiali da sole si possono perdere se salti la conversazione sullo yacht."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 17,
+    "titolo": "Swamped",
+    "sblocco": "Brian vuole incontrarti al porticciolo. Prima di avviarla fai le attività che dopo non sono più disponibili.",
+    "obiettivi": [
+      "Incontra Brian e Lori al magazzino delle barche di Brian.",
+      "Guida con Brian fino al campo dei Kingfishers e segui l'incontro.",
+      "Quando la situazione degenera, resta vicino a Brian e fatti strada nel campo.",
+      "Sali sull'elicottero, spara ai Kingfishers e distruggi il camion quando richiesto.",
+      "Continua l'inseguimento in barca a elica e raggiungi chi scappa.",
+      "A fine missione rispondi alla scelta finale con Lucia."
+    ],
+    "opzionali": [
+      "Se Cal ti ha invitato, visita Cal al Rusty Anchor per Ring the Bell! prima di avviare la missione."
+    ],
+    "scelte": [
+      "Alla fine puoi dire a Lucia una novità importante. Dirglielo migliora il rapporto; se taci, litigate più avanti."
+    ],
+    "consigli": [
+      "Far saltare il camion elimina molti nemici in una volta sola.",
+      "Rimani vicino a Brian durante lo scontro.",
+      "Sulla barca a elica avvicinati e tieni premuto il tasto indicato per saltare a bordo.",
+      "Completarla dà un deposito di 1.000 $ su BuckMe."
+    ],
+    "errori": [
+      "Sparare alla persona sbagliata o lasciar fuggire la barca fa fallire la missione.",
+      "Chiudi prima ogni faccenda con il deposito di Donnie: dopo non è più disponibile.",
+      "Ring the Bell! va fatta prima di Swamped."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 18,
+    "titolo": "Don Gone",
+    "sblocco": "Parte subito dopo Swamped: Brian chiama e ti manda al rimorchio di Donnie a Key Lento. Il resto del contenuto è omesso per evitare spoiler.",
+    "obiettivi": [
+      "Vai al rimorchio di Donnie a Key Lento.",
+      "Raccogli gli oggetti che la missione ti indica dentro e intorno alla roulotte.",
+      "Prima di lasciare la zona, controlla il bagagliaio dell'auto che usi.",
+      "Segui le indicazioni sulla mappa fino alla fine della missione."
+    ],
+    "opzionali": [
+      "Gli occhiali da aviatore di Donnie, che le fonti segnalano come oggetto da non perdere."
+    ],
+    "scelte": [],
+    "consigli": [
+      "Completarla dà un deposito di 200 $ su BuckMe.",
+      "Il Focus aiuta a individuare gli oggetti nel rimorchio."
+    ],
+    "errori": [
+      "Nel bagagliaio c'è un revolver unico, il H&L .38 di Donnie: non si recupera dopo la missione, quindi aprilo prima di procedere."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 19,
+    "titolo": "Recalibration",
+    "sblocco": "Dopo Don Gone arriva un invito a stare vicino a Cal. È l'ultima missione prima di Tourist Trap in cui puoi muoverti liberamente a Key Lento.",
+    "obiettivi": [
+      "Vai a casa di Jason e parla con Lucia.",
+      "Compra una confezione da sei birre al One Stop Liquor.",
+      "Raggiungi la casa di Cal e porta la barca al punto di pesca.",
+      "Pesca abbastanza pesci.",
+      "Torna da Cal e griglia il pescato girando ogni pezzo.",
+      "Segui Lucia fuori e riportala a casa."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Pesca: L2 per afferrare la canna, R2 per lanciare, ruota lo stick destro per l'esca, R2 quando abbocca, poi stick sinistro e destro per recuperare.",
+      "Girando ogni pezzo sulla griglia eviti di bruciare il pesce.",
+      "Dopo questa missione hai l'ultima occasione di fare commissioni e versamenti a Key Lento: fai un salvataggio manuale a parte."
+    ],
+    "errori": [
+      "Dopo questa missione non c'è altra occasione di mondo libero prima di Tourist Trap: sbriga tutto prima."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 20,
+    "titolo": "Tourist Trap",
+    "sblocco": "Lucia ti chiama per dire che il lavoro di Mattia è confermato. Da qui parte la sequenza finale del capitolo (Tourist Trap, Home Sweet Home, Discharge Time).",
+    "obiettivi": [
+      "Passa a prendere Lucia dal lavoro.",
+      "Incontra Mattia e Kat per i travestimenti.",
+      "Al Grassrivers Visitor Center sali al secondo piano e raggiungi l'armadietto 17.",
+      "Recupera la borsa dall'armadietto.",
+      "Cambia personaggio quando la missione lo richiede e prosegui verso i moli.",
+      "Raggiungi il molo e sali sulla barca insieme a Jason.",
+      "Segui il GPS in mare aperto fino a casa di Cal."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Usa Zombix e adrenalina senza risparmiarli.",
+      "Il Focus mostra gli oggetti infiammabili e i bidoni rossi da far esplodere.",
+      "Proteggi Jason: se muore, la missione fallisce.",
+      "Prima di avviarla fai un salvataggio manuale separato."
+    ],
+    "errori": [
+      "Punto di non ritorno: da qui niente mondo libero fino al Capitolo 2 e il contante fuori da Family Savings va perso. Versa prima i soldi in banca.",
+      "Perdi anche l'accesso alla casa di Jason: prima finisci le commissioni opzionali di Shirley, la meditazione con Lucia e Ring the Bell!."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 21,
+    "titolo": "Home Sweet Home",
+    "sblocco": "Parte subito dopo Tourist Trap, senza pause: giochi come Lucia. Non c'è nulla da preparare in anticipo.",
+    "obiettivi": [
+      "Entra in casa di Jason e affronta gli intrusi.",
+      "Prima di uscire prendi le foto accanto alla porta.",
+      "Fuori evita la polizia: resta accovacciato tra i giardini e i rimorchi.",
+      "Raggiungi l'ospedale."
+    ],
+    "opzionali": [
+      "Chiama Andy e raggiungi di nascosto la sua auto: ottieni una giacca unica per Lucia."
+    ],
+    "scelte": [
+      "Andy o fuga via mare con barca o moto d'acqua dai moli: con Andy ottieni la giacca, l'altra via cambia solo una scena."
+    ],
+    "consigli": [
+      "Il fuoco consuma la salute molto in fretta: esci subito.",
+      "Giardini e rimorchi sono più sicuri della strada aperta.",
+      "Rubare un veicolo alza il livello di ricercato."
+    ],
+    "errori": [
+      "L'opzione di Andy richiede di raggiungere la sua auto senza farti vedere dalla polizia."
+    ],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "MyGTA6Map",
+        "url": "https://mygta6map.com/en/guides/walkthrough/chapter-1/"
+      }
+    ],
+    "confidenza": "alta"
+  },
+  {
+    "n": 22,
+    "titolo": "Discharge Time",
+    "sblocco": "Parte da sola subito dopo Home Sweet Home. Chiude il Capitolo 1 e porta al Capitolo 2 (Paradise Lost).",
+    "obiettivi": [
+      "Raggiungi l'ospedale di Vice City e trova Jason al secondo piano (stanza 203).",
+      "Supera la reception e sali le scale.",
+      "Scendi combattendo: in alcuni punti controlli Jason su sedia a rotelle.",
+      "Recupera un'arma quando ti viene richiesto.",
+      "Sali sull'ambulanza e spara agli inseguitori dal retro."
+    ],
+    "opzionali": [],
+    "scelte": [],
+    "consigli": [
+      "Usa il Focus il più possibile nell'ospedale.",
+      "Sparare a gomme o motori elimina le auto e può far schiantare quelle dietro.",
+      "Il trofeo Paradise Lost si ottiene completando la missione, a fine capitolo."
+    ],
+    "errori": [],
+    "durata": null,
+    "fonti": [
+      {
+        "nome": "GTA6Gang",
+        "url": "https://gta6gang.com/guides/gta6-chapter-1-walkthrough.html"
+      },
+      {
+        "nome": "ZERO1",
+        "url": "https://zero1.gg/guides/gta-6-chapter-1-walkthrough"
+      },
+      {
+        "nome": "Game8",
+        "url": "https://game8.co/games/gta-6/archives/638816"
+      }
+    ],
+    "confidenza": "alta"
+  }
+]
