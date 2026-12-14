@@ -1,16 +1,16 @@
+import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
+import { MarkerClusterGroup } from 'leaflet.markercluster'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { SourceBadge, norm } from '../components/ui'
 import {
-  GRID,
-  barrierIsland,
-  grassriversPath,
-  keysIslands,
-  lakes,
-  landPath,
+  POSTER,
+  ROW_LETTERS,
   poiCats,
   poiGroups,
   pois,
   regions,
+  squareOf,
   type Poi,
   type PoiCat,
   type PoiSource,
@@ -19,25 +19,23 @@ import {
 import { tracker, trackerGroups } from '../data/tracker'
 import { usePersistedSet, usePersistedValue } from '../hooks/usePersisted'
 
-const BASE = { x: -70, y: -50, w: 980, h: 1340 }
-const U = GRID.cell
-const MAX_ZOOM = 8
-const PIN = 24
+const Z = POSTER.nativeZoom
+const S = 2 ** Z
+const MAX_ZOOM = Z + 2
 
-type MapStyle = 'notte' | 'tramonto' | 'atlante'
+type MapStyle = 'ufficiale' | 'attenuata'
 type LabelMode = 'auto' | 'sempre' | 'mai'
 
 interface Settings {
   style: MapStyle
   grid: boolean
   zones: boolean
-  regionNames: boolean
   cluster: boolean
   hideFound: boolean
   labels: LabelMode
 }
 
-const defaultSettings: Settings = { style: 'notte', grid: true, zones: true, regionNames: true, cluster: true, hideFound: false, labels: 'auto' }
+const defaultSettings: Settings = { style: 'ufficiale', grid: false, zones: false, cluster: true, hideFound: false, labels: 'auto' }
 
 const defaultCats = (Object.keys(poiCats) as PoiCat[]).filter((c) => !poiCats[c].hidden)
 
@@ -51,10 +49,8 @@ const icons: Record<PoiCat, string> = {
     'M11 2h2v2.2c2.3.4 3.6 1.8 3.6 3.7h-2.4c0-.9-.7-1.5-1.6-1.6v3.5l1.4.4c2.2.6 3.6 1.7 3.6 3.7 0 2-1.5 3.4-3.9 3.7V21h-2v-2.3c-2.5-.3-4-1.9-4-4h2.4c.1 1.1.8 1.7 1.9 1.8v-3.7l-1.3-.4C8.3 11.5 7.4 10.3 7.4 8.6c0-1.9 1.4-3.2 3.6-3.5V2Z',
   attivita: 'M5 2.5h2V21H5V2.5Zm3 1h11l-2.5 4.5L19 12.5H8v-9Z',
   segreto:
-    'M9.2 8.4c.1-1.6 1.3-2.7 3-2.7 1.7 0 2.9 1 2.9 2.5 0 1.1-.6 1.7-1.5 2.4-.9.7-1.5 1.3-1.5 2.6v.4h-2v-.6c0-1.8.8-2.6 1.8-3.4.7-.5 1.1-.9 1.1-1.4 0-.5-.4-.9-1-.9-.7 0-1.1.4-1.2 1.1H9.2ZM11 16.5h2.2v2.2H11v-2.2Z',
+    'M9.2 8.4c.1-1.6 1.3-2.7 3-2.7 1.7 0 2.9 1 2.9 2.5 0 1.1-.6 1.7-1.5 2.4-.9.7-1.5 1.3-1.5 2.6v.4h-2v-.6c0-1.8.8-2.6 1.8-3.4.7-.5 1.1-.9 1.1-1.4 0-.5-.4-.9-1-.9-.7 0-1.100.4-1.200 1.100H9.200ZM11 16.5h2.200v2.200H11v-2.200Z',
 }
-
-const poiSq = (p: Poi) => p.sq ?? 'ind.'
 
 const synonyms: Record<string, string[]> = {
   aeroporto: ['airport', 'airfield', 'vcia', 'air station'],
@@ -71,10 +67,13 @@ const synonyms: Record<string, string[]> = {
   bar: ['rooftop', 'locali'],
   corsa: ['raceway', 'corse', 'mud', 'speedway'],
   corse: ['raceway', 'corsa', 'mud', 'speedway'],
-  isola: ['island', 'key', 'keys'],
+  isola: ['island', 'key', 'keys', 'isole'],
+  isole: ['island', 'key', 'keys'],
   lago: ['lake'],
   citta: ['town', 'downtown', 'quartieri'],
   rifugio: ['safehouse', 'motel', 'hotel'],
+  prigione: ['prison', 'correctional'],
+  carcere: ['prison', 'correctional'],
 }
 
 function tokenMatch(hay: string, token: string) {
@@ -92,35 +91,18 @@ function readParams() {
   }
 }
 
-const scalePath = (d: string) =>
-  d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, a, b) => `${(parseFloat(a) * U).toFixed(1)} ${(parseFloat(b) * U).toFixed(1)}`)
+/* gx/gy (griglia ufficiale) -> coordinate Leaflet. A zoom nativo 1 unità = 1 pixel del poster / 32. */
+const toLL = (gx: number, gy: number): L.LatLngTuple => [-(POSTER.originY + POSTER.cell * gy) / S, (POSTER.originX + POSTER.cell * gx) / S]
+const fromLL = (ll: L.LatLng) => ({ gx: (ll.lng * S - POSTER.originX) / POSTER.cell, gy: (-ll.lat * S - POSTER.originY) / POSTER.cell })
 
-const land = scalePath(landPath)
-const barrier = scalePath(barrierIsland)
-const swamp = scalePath(grassriversPath)
-
-const zones: { id: RegionId; x0: number; y0: number; x1: number; y1: number }[] = [
-  { id: 'kalaga', x0: 3.0, y0: 1.1, x1: 5.7, y1: 3.1 },
-  { id: 'port-gellhorn', x0: 1.5, y0: 3.5, x1: 3.6, y1: 5.6 },
-  { id: 'ambrosia', x0: 3.7, y0: 3.4, x1: 6.2, y1: 5.5 },
-  { id: 'vice-city', x0: 5.8, y0: 5.7, x1: 8.1, y1: 8.4 },
-]
-
-interface View {
-  cx: number
-  cy: number
-  z: number
+const FRAME = {
+  x0: 193,
+  x1: 5575,
+  y0: 197,
+  y1: 7705,
 }
-
-const home: View = { cx: BASE.x + BASE.w / 2, cy: BASE.y + BASE.h / 2, z: 1 }
-
-function clampView(v: View): View {
-  const w = BASE.w / v.z
-  const h = BASE.h / v.z
-  const cx = Math.min(BASE.x + BASE.w - w / 2, Math.max(BASE.x + w / 2, v.cx))
-  const cy = Math.min(BASE.y + BASE.h - h / 2, Math.max(BASE.y + h / 2, v.cy))
-  return { cx: w >= BASE.w ? home.cx : cx, cy: h >= BASE.h ? home.cy : cy, z: v.z }
-}
+const frameBounds = L.latLngBounds([-FRAME.y1 / S, FRAME.x0 / S], [-FRAME.y0 / S, FRAME.x1 / S])
+const posterBounds = L.latLngBounds([-POSTER.height / S, 0], [0, POSTER.width / S])
 
 function CatIcon({ cat, size = 16 }: { cat: PoiCat; size?: number }) {
   return (
@@ -147,51 +129,50 @@ const Chevron = () => (
   </svg>
 )
 
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] as string)
+
+function poiIcon(p: Poi, found: boolean) {
+  const c = poiCats[p.cat].color
+  return L.divIcon({
+    className: 'poi-icon',
+    iconSize: [30, 30],
+    iconAnchor: [15, 15],
+    html: `<div class="poi-tile ${p.src}" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[p.cat]}" fill="currentColor"/></svg>${found ? '<i class="ok" aria-hidden="true">✓</i>' : ''}</div>`,
+  })
+}
+
 export default function MapPage() {
   const initial = useMemo(readParams, [])
-  const [settings, setSettings] = usePersistedValue<Settings>('leonida:map:settings', defaultSettings)
-  const cfg = { ...defaultSettings, ...settings }
+  const [settings, setSettings] = usePersistedValue<Settings>('leonida:map:settings:v2', defaultSettings)
+  const cfg: Settings = { ...defaultSettings, ...settings }
   const patch = (p: Partial<Settings>) => setSettings({ ...cfg, ...p })
-  const [catList, setCatList] = usePersistedValue<PoiCat[]>('leonida:map:cats', defaultCats)
+  const [catList, setCatList] = usePersistedValue<PoiCat[]>('leonida:map:cats:v2', defaultCats)
   const catSet = useMemo(() => new Set(catList), [catList])
-  const found = usePersistedSet('leonida:map:found')
+  const found = usePersistedSet('leonida:map:found:v2')
   const [counts, setCounts] = usePersistedValue<Record<string, number>>('leonida:map:tracker', {})
 
   const [q, setQ] = useState('')
   const [region, setRegion] = useState<RegionId | 'tutte'>(initial.region)
   const [src, setSrc] = useState<PoiSource | 'tutte'>('tutte')
   const [selected, setSelected] = useState<string | null>(initial.poi)
-  const [hover, setHover] = useState<string | null>(null)
-  const [view, setView] = useState<View>(home)
   const [sideOpen, setSideOpen] = useState(() => window.innerWidth > 900)
   const [layersOpen, setLayersOpen] = useState(false)
   const [closedGroups, setClosedGroups] = useState<Set<string>>(new Set(['tracker', 'elenco']))
   const [cursorSq, setCursorSq] = useState<string | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
-  const [size, setSize] = useState({ w: 900, h: 700 })
+  const [zoom, setZoom] = useState(2)
+  const [minZoom, setMinZoom] = useState(2)
+  const [ready, setReady] = useState(false)
 
-  const viewRef = useRef(view)
-  viewRef.current = view
   const stageRef = useRef<HTMLDivElement | null>(null)
-  const svgRef = useRef<SVGSVGElement | null>(null)
+  const mapEl = useRef<HTMLDivElement | null>(null)
+  const mapRef = useRef<L.Map | null>(null)
+  const markersRef = useRef<L.LayerGroup | null>(null)
+  const selRef = useRef<L.Marker | null>(null)
+  const gridRef = useRef<L.LayerGroup | null>(null)
+  const zoneRef = useRef<L.LayerGroup | null>(null)
   const searchRef = useRef<HTMLInputElement | null>(null)
-  const drag = useRef<{ x: number; y: number; cx: number; cy: number; moved: boolean; id: number } | null>(null)
-  const raf = useRef(0)
-  const pointers = useRef(new Map<number, { x: number; y: number }>())
-  const pinch = useRef<{ d: number; z: number } | null>(null)
-
-  const s0 = Math.min(size.w / BASE.w, size.h / BASE.h)
-  const pxPerUnit = s0 * view.z
-
-  useEffect(() => {
-    const el = stageRef.current
-    if (!el) return
-    const measure = () => setSize({ w: el.clientWidth || 900, h: el.clientHeight || 700 })
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    measure()
-    return () => ro.disconnect()
-  }, [])
+  const selectRef = useRef<(p: Poi) => void>(() => {})
 
   const tokens = useMemo(() => norm(q.trim()).split(/\s+/).filter(Boolean), [q])
   const matches = useCallback((hay: string) => tokens.every((t) => tokenMatch(hay, t)), [tokens])
@@ -204,7 +185,7 @@ export default function MapPage() {
         if (src !== 'tutte' && p.src !== src) return false
         if (cfg.hideFound && found.set.has(p.id) && p.id !== selected) return false
         if (tokens.length) {
-          const hay = norm(`${p.name} ${p.desc} ${p.tip ?? ''} ${p.sq ?? ''} ${poiCats[p.cat].label} ${regionName(p.region)}`)
+          const hay = norm(`${p.name} ${p.desc} ${p.tip ?? ''} ${p.sq} ${poiCats[p.cat].label} ${regionName(p.region)}`)
           if (!matches(hay)) return false
         }
         return true
@@ -220,23 +201,6 @@ export default function MapPage() {
   const selectedPoi = pois.find((p) => p.id === selected) ?? null
   const regionInfo = region === 'tutte' || region === 'altro' ? null : (regions.find((r) => r.id === region) ?? null)
 
-  const animateTo = useCallback((target: View) => {
-    cancelAnimationFrame(raf.current)
-    const from = viewRef.current
-    const to = clampView(target)
-    const t0 = performance.now()
-    const dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420
-    const step = (now: number) => {
-      const k = dur ? Math.min(1, (now - t0) / dur) : 1
-      const e = 1 - Math.pow(1 - k, 3)
-      setView({ cx: from.cx + (to.cx - from.cx) * e, cy: from.cy + (to.cy - from.cy) * e, z: from.z + (to.z - from.z) * e })
-      if (k < 1) raf.current = requestAnimationFrame(step)
-    }
-    raf.current = requestAnimationFrame(step)
-  }, [])
-
-  useEffect(() => () => cancelAnimationFrame(raf.current), [])
-
   const setHash = (p: string | null) => {
     try {
       window.history.replaceState(null, '', p ? `#/mappa?p=${p}` : '#/mappa')
@@ -245,170 +209,283 @@ export default function MapPage() {
     }
   }
 
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const flyToPoi = useCallback((p: Poi) => {
+    const map = mapRef.current
+    if (!map) return
+    const z = Math.max(map.getZoom(), Z - 0.5)
+    if (reduced()) map.setView(toLL(p.gx, p.gy), z, { animate: false })
+    else map.flyTo(toLL(p.gx, p.gy), z, { duration: 0.7 })
+  }, [])
+
   const select = useCallback(
     (p: Poi, closeSide = false) => {
       setSelected(p.id)
       setHash(p.id)
       if (closeSide && window.innerWidth <= 900) setSideOpen(false)
-      animateTo({ cx: p.x * U, cy: p.y * U, z: Math.max(viewRef.current.z, 3) })
+      flyToPoi(p)
     },
-    [animateTo],
+    [flyToPoi],
   )
+  selectRef.current = select
 
   const clearSelection = useCallback(() => {
     setSelected(null)
     setHash(null)
   }, [])
 
-  const pickRegion = (id: RegionId | 'tutte') => {
-    setRegion(id)
-    clearSelection()
-    if (id === 'tutte' || id === 'altro') animateTo(home)
-    else {
-      const r = regions.find((x) => x.id === id)!
-      animateTo({ cx: r.cx * U, cy: r.cy * U, z: id === 'vice-city' ? 3 : 2.4 })
-    }
-  }
-
-  useEffect(() => {
-    if (initial.poi) {
-      const p = pois.find((x) => x.id === initial.poi)!
-      animateTo({ cx: p.x * U, cy: p.y * U, z: 3 })
-    } else if (initial.region !== 'tutte') pickRegion(initial.region)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  const goHome = useCallback(() => {
+    mapRef.current?.fitBounds(frameBounds, { animate: !reduced(), padding: [8, 8] })
   }, [])
 
-  const zoomBy = useCallback(
-    (f: number) => {
-      const v = viewRef.current
-      animateTo({ ...v, z: Math.min(MAX_ZOOM, Math.max(1, v.z * f)) })
+  const pickRegion = useCallback(
+    (id: RegionId | 'tutte') => {
+      setRegion(id)
+      clearSelection()
+      const map = mapRef.current
+      if (!map) return
+      if (id === 'tutte' || id === 'altro') goHome()
+      else {
+        const [x0, y0, x1, y1] = regions.find((x) => x.id === id)!.bounds
+        map.fitBounds(L.latLngBounds(toLL(x0, y1), toLL(x1, y0)), { animate: !reduced(), padding: [30, 30], maxZoom: Z - 0.5 })
+      }
     },
-    [animateTo],
+    [clearSelection, goHome],
   )
 
+  /* creazione mappa */
   useEffect(() => {
-    const el = svgRef.current
+    const el = mapEl.current
     if (!el) return
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault()
-      cancelAnimationFrame(raf.current)
-      const v = viewRef.current
-      const rect = el.getBoundingClientRect()
-      const k0 = Math.max(BASE.w / v.z / rect.width, BASE.h / v.z / rect.height)
-      const wx = v.cx + (e.clientX - rect.left - rect.width / 2) * k0
-      const wy = v.cy + (e.clientY - rect.top - rect.height / 2) * k0
-      const z = Math.min(MAX_ZOOM, Math.max(1, v.z * Math.exp(-e.deltaY * 0.0015)))
-      const k1 = Math.max(BASE.w / z / rect.width, BASE.h / z / rect.height)
-      setView(clampView({ z, cx: wx - (e.clientX - rect.left - rect.width / 2) * k1, cy: wy - (e.clientY - rect.top - rect.height / 2) * k1 }))
+    const map = L.map(el, {
+      crs: L.CRS.Simple,
+      zoomControl: false,
+      attributionControl: false,
+      keyboard: false,
+      minZoom: -1,
+      maxZoom: MAX_ZOOM,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
+      wheelPxPerZoomLevel: 110,
+      maxBounds: frameBounds.pad(0.04),
+      maxBoundsViscosity: 0.85,
+      worldCopyJump: false,
+    })
+    L.tileLayer(`${import.meta.env.BASE_URL}tiles/{z}/{x}/{y}.webp`, {
+      tileSize: 256,
+      minNativeZoom: 0,
+      maxNativeZoom: Z,
+      minZoom: -1,
+      maxZoom: MAX_ZOOM,
+      noWrap: true,
+      bounds: posterBounds,
+      keepBuffer: 3,
+    }).addTo(map)
+    map.fitBounds(frameBounds, { animate: false, padding: [8, 8] })
+    const fit = map.getBoundsZoom(frameBounds, false, L.point(16, 16))
+    map.setMinZoom(fit - 0.25)
+    setMinZoom(fit)
+    setZoom(map.getZoom())
+    map.on('zoomend', () => setZoom(map.getZoom()))
+    map.on('mousemove', (e: L.LeafletMouseEvent) => {
+      const { gx, gy } = fromLL(e.latlng)
+      setCursorSq(squareOf(gx, gy))
+    })
+    map.on('mouseout', () => setCursorSq(null))
+    map.on('click', () => {
+      setSelected(null)
+      setHash(null)
+      setLayersOpen(false)
+    })
+    mapRef.current = map
+    setReady(true)
+
+    const ro = new ResizeObserver(() => {
+      map.invalidateSize({ animate: false })
+      const f = map.getBoundsZoom(frameBounds, false, L.point(16, 16))
+      map.setMinZoom(f - 0.25)
+      setMinZoom(f)
+      if (map.getZoom() < f - 0.25) map.setZoom(f, { animate: false })
+    })
+    if (stageRef.current) ro.observe(stageRef.current)
+
+    return () => {
+      ro.disconnect()
+      map.remove()
+      mapRef.current = null
+      markersRef.current = null
+      selRef.current = null
+      gridRef.current = null
+      zoneRef.current = null
+      setReady(false)
     }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
   }, [])
+
+  /* parametri iniziali (link condivisibili) */
+  useEffect(() => {
+    if (!ready) return
+    if (initial.poi) {
+      const p = pois.find((x) => x.id === initial.poi)!
+      mapRef.current?.setView(toLL(p.gx, p.gy), Z - 0.5, { animate: false })
+    } else if (initial.region !== 'tutte') pickRegion(initial.region)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready])
+
+  useEffect(() => {
+    if (!ready) return
+    window.setTimeout(() => mapRef.current?.invalidateSize({ animate: false }), 30)
+  }, [sideOpen, ready])
+
+  const labelsOn = cfg.labels === 'sempre' || (cfg.labels === 'auto' && zoom >= Z - 1.4)
+
+  /* marker */
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    if (markersRef.current) map.removeLayer(markersRef.current)
+    const group = (cfg.cluster
+      ? new MarkerClusterGroup({
+          showCoverageOnHover: false,
+          maxClusterRadius: 46,
+          disableClusteringAtZoom: Z,
+          spiderfyOnMaxZoom: false,
+          zoomToBoundsOnClick: true,
+          animate: !reduced(),
+          iconCreateFunction: (c) => {
+            const n = c.getChildCount()
+            const s = n > 9 ? 44 : 38
+            return L.divIcon({ className: 'poi-cluster', iconSize: [s, s], html: `<div><b>${n}</b></div>` })
+          },
+        })
+      : L.layerGroup()) as unknown as L.LayerGroup
+    for (const p of visible) {
+      if (p.id === selected) continue
+      const m = L.marker(toLL(p.gx, p.gy), { icon: poiIcon(p, found.set.has(p.id)), title: p.name, riseOnHover: true })
+      m.bindTooltip(esc(p.name), { permanent: labelsOn, direction: 'right', offset: [17, 0], className: 'map-tip', opacity: 1 })
+      m.on('click', () => selectRef.current(p))
+      group.addLayer(m)
+    }
+    map.addLayer(group)
+    markersRef.current = group
+    return () => {
+      map.removeLayer(group)
+    }
+  }, [visible, found.set, selected, cfg.cluster, labelsOn, ready])
+
+  /* marker selezionato */
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    if (selRef.current) {
+      map.removeLayer(selRef.current)
+      selRef.current = null
+    }
+    if (!selectedPoi) return
+    const p = selectedPoi
+    const c = poiCats[p.cat].color
+    const m = L.marker(toLL(p.gx, p.gy), {
+      zIndexOffset: 1000,
+      icon: L.divIcon({
+        className: 'poi-icon sel',
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+        html: `<div class="poi-pulse" style="--c:${c}"></div><div class="poi-tile ${p.src}" style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[p.cat]}" fill="currentColor"/></svg>${found.set.has(p.id) ? '<i class="ok" aria-hidden="true">✓</i>' : ''}</div>`,
+      }),
+    })
+    m.bindTooltip(esc(p.name), { permanent: true, direction: 'right', offset: [17, 0], className: 'map-tip sel', opacity: 1 })
+    m.on('click', () => undefined)
+    m.addTo(map)
+    selRef.current = m
+  }, [selectedPoi, found.set, ready])
+
+  /* griglia ufficiale A-M / 1-9 */
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    if (gridRef.current) {
+      map.removeLayer(gridRef.current)
+      gridRef.current = null
+    }
+    if (!cfg.grid) return
+    const g = L.layerGroup()
+    const style: L.PolylineOptions = { color: '#06121f', weight: 1.4, opacity: 0.55, dashArray: '6 6', interactive: false }
+    const gyTop = (FRAME.y0 - POSTER.originY) / POSTER.cell
+    const gyBot = (FRAME.y1 - POSTER.originY) / POSTER.cell
+    for (let i = 1; i < POSTER.cols; i++) g.addLayer(L.polyline([toLL(i, gyTop), toLL(i, gyBot)], style))
+    for (let j = 1; j < POSTER.rows; j++) g.addLayer(L.polyline([toLL(0, j), toLL(POSTER.cols, j)], style))
+    for (let j = 0; j < POSTER.rows; j++)
+      for (let i = 0; i < POSTER.cols; i++) {
+        const cy = j === 0 ? (gyTop + 1) / 2 : j === POSTER.rows - 1 ? (j + gyBot) / 2 : j + 0.5
+        g.addLayer(
+          L.marker(toLL(i + 0.5, cy), {
+            interactive: false,
+            keyboard: false,
+            icon: L.divIcon({ className: 'grid-label', html: `<span>${ROW_LETTERS[j]}${i + 1}</span>`, iconSize: [60, 24], iconAnchor: [30, 12] }),
+          }),
+        )
+      }
+    g.addTo(map)
+    gridRef.current = g
+  }, [cfg.grid, ready])
+
+  /* aree indicative delle regioni */
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    if (zoneRef.current) {
+      map.removeLayer(zoneRef.current)
+      zoneRef.current = null
+    }
+    const g = L.layerGroup()
+    for (const r of regions) {
+      const active = region === r.id
+      if (!cfg.zones && !active) continue
+      const [x0, y0, x1, y1] = r.bounds
+      const rect = L.rectangle(L.latLngBounds(toLL(x0, y1), toLL(x1, y0)), {
+        color: r.color,
+        weight: active ? 3 : 2,
+        opacity: active ? 1 : 0.8,
+        dashArray: '8 7',
+        fillColor: r.color,
+        fillOpacity: active ? 0.14 : 0.07,
+        interactive: false,
+      })
+      rect.bindTooltip(esc(r.name.toUpperCase()), { permanent: true, direction: 'center', className: 'zone-tip', opacity: 1 })
+      g.addLayer(rect)
+    }
+    g.addTo(map)
+    zoneRef.current = g
+  }, [cfg.zones, region, ready])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName
       const typing = tag === 'INPUT' || tag === 'TEXTAREA'
+      const map = mapRef.current
       if (e.key === 'Escape') {
         if (layersOpen) setLayersOpen(false)
         else if (selected) clearSelection()
         else if (typing) (e.target as HTMLElement).blur()
         return
       }
-      if (typing) return
+      if (typing || !map) return
       if (e.key === '/') {
         e.preventDefault()
         setSideOpen(true)
         window.setTimeout(() => searchRef.current?.focus(), 30)
-      } else if (e.key === '+' || e.key === '=') zoomBy(1.5)
-      else if (e.key === '-') zoomBy(1 / 1.5)
-      else if (e.key === '0') animateTo(home)
+      } else if (e.key === '+' || e.key === '=') map.zoomIn(0.75)
+      else if (e.key === '-') map.zoomOut(0.75)
+      else if (e.key === '0') goHome()
+      else if (e.key.startsWith('Arrow') && tag !== 'BUTTON') {
+        e.preventDefault()
+        const d = 140
+        map.panBy([e.key === 'ArrowLeft' ? -d : e.key === 'ArrowRight' ? d : 0, e.key === 'ArrowUp' ? -d : e.key === 'ArrowDown' ? d : 0])
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [layersOpen, selected, clearSelection, animateTo, zoomBy])
-
-  const onPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    cancelAnimationFrame(raf.current)
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
-    ;(e.currentTarget as Element).setPointerCapture?.(e.pointerId)
-    if (pointers.current.size === 2) {
-      const [a, b] = [...pointers.current.values()]
-      pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y), z: viewRef.current.z }
-      drag.current = null
-    } else {
-      drag.current = { x: e.clientX, y: e.clientY, cx: viewRef.current.cx, cy: viewRef.current.cy, moved: false, id: e.pointerId }
-    }
-  }
-
-  const onPointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
-    const rect = e.currentTarget.getBoundingClientRect()
-    const v = viewRef.current
-    const k = Math.max(BASE.w / v.z / rect.width, BASE.h / v.z / rect.height)
-    if (e.pointerType === 'mouse') {
-      const wx = v.cx + (e.clientX - rect.left - rect.width / 2) * k
-      const wy = v.cy + (e.clientY - rect.top - rect.height / 2) * k
-      const col = Math.floor(wx / U) + 1
-      const row = Math.floor(wy / U)
-      setCursorSq(col >= 1 && col <= GRID.cols && row >= 0 && row < GRID.rows ? `${'ABCDEFGHIJKL'[row]}${col}` : null)
-    }
-    if (pinch.current && pointers.current.size === 2) {
-      const [a, b] = [...pointers.current.values()]
-      const d = Math.hypot(a.x - b.x, a.y - b.y)
-      const z = Math.min(MAX_ZOOM, Math.max(1, pinch.current.z * (d / pinch.current.d)))
-      setView((cur) => clampView({ ...cur, z }))
-      return
-    }
-    const d = drag.current
-    if (!d || d.id !== e.pointerId) return
-    const dx = e.clientX - d.x
-    const dy = e.clientY - d.y
-    if (Math.abs(dx) + Math.abs(dy) > 4) d.moved = true
-    if (!d.moved) return
-    setView(clampView({ z: v.z, cx: d.cx - dx * k, cy: d.cy - dy * k }))
-  }
-
-  const onPointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
-    pointers.current.delete(e.pointerId)
-    if (pointers.current.size < 2) pinch.current = null
-    if (drag.current?.id === e.pointerId) {
-      const wasDrag = drag.current.moved
-      drag.current = null
-      if (!wasDrag && !(e.target as Element).closest('.pin, .cluster')) {
-        clearSelection()
-        setLayersOpen(false)
-      }
-    }
-  }
-
-  const vw = BASE.w / view.z
-  const vh = BASE.h / view.z
-  const viewBox = `${view.cx - vw / 2} ${view.cy - vh / 2} ${vw} ${vh}`
-  const ps = 1 / pxPerUnit
-
-  const clusters = useMemo(() => {
-    const solo: Poi[] = []
-    const groups: { x: number; y: number; items: Poi[] }[] = []
-    if (!cfg.cluster || view.z >= 2.8) return { solo: visible, groups }
-    const cell = 52 / pxPerUnit
-    const map = new Map<string, Poi[]>()
-    for (const p of visible) {
-      if (p.id === selected || p.id === hover) {
-        solo.push(p)
-        continue
-      }
-      const key = `${Math.floor((p.x * U) / cell)},${Math.floor((p.y * U) / cell)}`
-      const arr = map.get(key)
-      if (arr) arr.push(p)
-      else map.set(key, [p])
-    }
-    map.forEach((items) => {
-      if (items.length === 1) solo.push(items[0])
-      else groups.push({ x: items.reduce((a, p) => a + p.x, 0) / items.length, y: items.reduce((a, p) => a + p.y, 0) / items.length, items })
-    })
-    return { solo, groups }
-  }, [visible, cfg.cluster, view.z, pxPerUnit, selected, hover])
+  }, [layersOpen, selected, clearSelection, goHome])
 
   const toggleCat = (c: PoiCat) => setCatList(catSet.has(c) ? catList.filter((x) => x !== c) : [...catList, c])
   const toggleGroup = (id: string) =>
@@ -437,15 +514,10 @@ export default function MapPage() {
     }
   }
 
-  const rowsLetters = 'ABCDEFGHIJKL'.split('')
   const totalFound = pois.filter((p) => found.set.has(p.id)).length
-  const labelMode = cfg.labels
-  const showRegionNames = cfg.regionNames && view.z < 2.8
   const catCount = (c: PoiCat) => pois.filter((p) => p.cat === c).length
   const catFound = (c: PoiCat) => pois.filter((p) => p.cat === c && found.set.has(p.id)).length
-
-  const focusCluster = (g: { x: number; y: number }) =>
-    animateTo({ cx: g.x * U, cy: g.y * U, z: Math.min(MAX_ZOOM, Math.max(view.z * 2.2, 2.9)) })
+  const zoomX = 2 ** (zoom - minZoom)
 
   return (
     <div className={`map-app${sideOpen ? '' : ' side-closed'}`}>
@@ -454,7 +526,7 @@ export default function MapPage() {
           <div>
             <p className="kicker">Atlante interattivo</p>
             <h1>Mappa di Leonida</h1>
-            <p className="side-sub">{pois.length} luoghi · 6 regioni · quadranti ufficiali</p>
+            <p className="side-sub">{pois.length} luoghi · 6 regioni · mappa ufficiale Rockstar</p>
           </div>
           <button type="button" className="icon-btn" onClick={() => setSideOpen(false)} aria-label="Chiudi pannello filtri">
             ×
@@ -493,13 +565,7 @@ export default function MapPage() {
               Tutta Leonida
             </button>
             {regions.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                className={`rchip${region === r.id ? ' on' : ''}`}
-                aria-pressed={region === r.id}
-                onClick={() => pickRegion(r.id)}
-              >
+              <button key={r.id} type="button" className={`rchip${region === r.id ? ' on' : ''}`} aria-pressed={region === r.id} onClick={() => pickRegion(r.id)}>
                 <i className="dot" style={{ background: r.color }} />
                 {r.name}
               </button>
@@ -621,16 +687,10 @@ export default function MapPage() {
               <ul className="poi-list">
                 {visible.map((p) => (
                   <li key={p.id}>
-                    <button
-                      type="button"
-                      className={selected === p.id ? 'on' : ''}
-                      onClick={() => select(p, true)}
-                      onMouseEnter={() => setHover(p.id)}
-                      onMouseLeave={() => setHover(null)}
-                    >
+                    <button type="button" className={selected === p.id ? 'on' : ''} onClick={() => select(p, true)}>
                       <i className="dot" style={{ background: poiCats[p.cat].color }} />
                       <span>{p.name}</span>
-                      <em>{poiSq(p)}</em>
+                      <em>{p.approx ? `~${p.sq}` : p.sq}</em>
                     </button>
                   </li>
                 ))}
@@ -641,7 +701,11 @@ export default function MapPage() {
 
           <div className="side-foot">
             <p className="muted small-note">
-              <SourceBadge kind="ufficiale" /> nomi e quadranti dalla mappa Rockstar. <SourceBadge kind="gioco" /> luoghi legati a missioni e trofei, con posizione indicativa. Geografia stilizzata, non in scala.
+              <SourceBadge kind="ufficiale" /> nome e posizione letti sulla mappa ufficiale Rockstar. <SourceBadge kind="gioco" /> luoghi legati a missioni e trofei: posizione indicativa (~) dentro la zona nota.
+            </p>
+            <p className="muted small-note legal">
+              Base cartografica: <a href="https://www.rockstargames.com/VI/downloads" target="_blank" rel="noreferrer">mappa ufficiale di Leonida</a> © Rockstar Games / Take-Two Interactive, scaricata dal sito Rockstar e
+              usata come fan site non commerciale secondo la <a href="https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material" target="_blank" rel="noreferrer">policy sul materiale protetto</a>. Su richiesta di Take-Two verrà rimossa.
             </p>
             <div className="side-foot-row">
               <span className="muted small-note">{totalFound} luoghi segnati come visitati</span>
@@ -653,223 +717,8 @@ export default function MapPage() {
         </div>
       </aside>
 
-      <div className="map-stage" ref={stageRef} data-style={cfg.style}>
-        <svg
-          ref={svgRef}
-          className="map-svg"
-          viewBox={viewBox}
-          role="img"
-          aria-label="Mappa stilizzata di Leonida con i luoghi selezionati"
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-          onPointerLeave={() => setCursorSq(null)}
-        >
-          <defs>
-            <linearGradient id="m-sea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" style={{ stopColor: 'var(--m-sea-a)' }} />
-              <stop offset="0.55" style={{ stopColor: 'var(--m-sea-b)' }} />
-              <stop offset="1" style={{ stopColor: 'var(--m-sea-c)' }} />
-            </linearGradient>
-            <linearGradient id="m-land" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" style={{ stopColor: 'var(--m-land-a)' }} />
-              <stop offset="1" style={{ stopColor: 'var(--m-land-b)' }} />
-            </linearGradient>
-            <pattern id="m-waves" width="46" height="18" patternUnits="userSpaceOnUse">
-              <path d="M0 9c6-6 11-6 17 0s11 6 17 0 9-5 12-2" fill="none" style={{ stroke: 'var(--m-wave)' }} strokeWidth="1.2" />
-            </pattern>
-            <pattern id="m-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-              <line x1="0" y1="0" x2="0" y2="9" style={{ stroke: 'var(--m-hatch)' }} strokeWidth="2" />
-            </pattern>
-            <clipPath id="m-landclip">
-              <path d={land} />
-              <path d={barrier} />
-            </clipPath>
-            <filter id="m-blur" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="26" />
-            </filter>
-            <radialGradient id="m-keyzone">
-              <stop offset="0" stopColor={regions[1].color} stopOpacity="0.3" />
-              <stop offset="1" stopColor={regions[1].color} stopOpacity="0" />
-            </radialGradient>
-          </defs>
-
-          <rect x={BASE.x - 800} y={BASE.y - 800} width={BASE.w + 1600} height={BASE.h + 1600} fill="url(#m-sea)" />
-          <rect x={BASE.x - 800} y={BASE.y - 800} width={BASE.w + 1600} height={BASE.h + 1600} fill="url(#m-waves)" className="map-waves" />
-
-          {cfg.grid && (
-            <g className="m-grid" aria-hidden="true">
-              {Array.from({ length: GRID.cols + 1 }, (_, i) => (
-                <line key={`v${i}`} x1={i * U} y1={0} x2={i * U} y2={GRID.rows * U} />
-              ))}
-              {Array.from({ length: GRID.rows + 1 }, (_, i) => (
-                <line key={`h${i}`} x1={0} y1={i * U} x2={GRID.cols * U} y2={i * U} />
-              ))}
-              {Array.from({ length: GRID.cols }, (_, i) => (
-                <text key={`c${i}`} x={i * U + U / 2} y={-18} textAnchor="middle">
-                  {i + 1}
-                </text>
-              ))}
-              {rowsLetters.map((r, i) => (
-                <text key={r} x={-22} y={i * U + U / 2 + 7} textAnchor="middle">
-                  {r}
-                </text>
-              ))}
-            </g>
-          )}
-
-          <g className="m-shelf">
-            <path d={land} />
-            <path d={barrier} />
-          </g>
-          <path d={land} className="m-land" fill="url(#m-land)" />
-          <path d={barrier} className="m-land m-barrier" fill="url(#m-land)" />
-          {keysIslands.map((k, i) => (
-            <ellipse key={i} cx={k.x * U} cy={k.y * U} rx={k.rx * U} ry={k.ry * U} transform={`rotate(${k.rot} ${k.x * U} ${k.y * U})`} className="m-land" fill="url(#m-land)" />
-          ))}
-          <g clipPath="url(#m-landclip)">
-            <rect x={0} y={0} width={GRID.cols * U} height={GRID.rows * U} fill="url(#m-hatch)" opacity="0.55" />
-          </g>
-          <path d={swamp} className="m-swamp" />
-          {lakes.map((l) => (
-            <ellipse key={l.name} cx={l.x * U} cy={l.y * U} rx={l.rx * U} ry={l.ry * U} className="m-lake" />
-          ))}
-
-          {cfg.zones && (
-            <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
-              <g clipPath="url(#m-landclip)">
-                <g filter="url(#m-blur)">
-                  {zones.map((z) => {
-                    const r = regions.find((x) => x.id === z.id)!
-                    return (
-                      <rect
-                        key={z.id}
-                        x={z.x0 * U}
-                        y={z.y0 * U}
-                        width={(z.x1 - z.x0) * U}
-                        height={(z.y1 - z.y0) * U}
-                        rx="60"
-                        fill={r.color}
-                        opacity={region === z.id ? 0.55 : region === 'tutte' ? 0.2 : 0.1}
-                      />
-                    )
-                  })}
-                </g>
-              </g>
-              <circle cx={4.1 * U} cy={11.3 * U} r={230} fill="url(#m-keyzone)" opacity={region === 'keys' ? 1 : 0.7} />
-            </g>
-          )}
-
-          {showRegionNames && (
-            <g className="m-regions" aria-hidden="true">
-              {regions.map((r) => (
-                <text key={r.id} x={r.lx * U} y={r.ly * U} textAnchor="middle" fill={r.color} opacity={region === 'tutte' || region === r.id ? 1 : 0.35}>
-                  {r.name.toUpperCase()}
-                </text>
-              ))}
-            </g>
-          )}
-
-          {view.z > 1.6 && (
-            <g className="m-lakelabels" aria-hidden="true">
-              {lakes.map((l) => (
-                <text key={l.name} x={l.x * U} y={l.y * U + 4} textAnchor="middle" style={{ fontSize: 14 * ps }}>
-                  {l.name}
-                </text>
-              ))}
-            </g>
-          )}
-
-          {clusters.groups.map((g, i) => (
-            <g
-              key={`cl${i}`}
-              className="cluster"
-              transform={`translate(${g.x * U} ${g.y * U}) scale(${ps})`}
-              tabIndex={0}
-              role="button"
-              aria-label={`Gruppo di ${g.items.length} luoghi: ingrandisci`}
-              onPointerDown={(e) => e.stopPropagation()}
-              onClick={(e) => {
-                e.stopPropagation()
-                focusCluster(g)
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  focusCluster(g)
-                }
-              }}
-            >
-              <circle r={19 + Math.min(8, g.items.length / 2)} className="cl-halo" />
-              <circle r={15 + Math.min(6, g.items.length / 3)} className="cl-body" />
-              <text textAnchor="middle" y="5">
-                {g.items.length}
-              </text>
-            </g>
-          ))}
-
-          {clusters.solo.map((p) => {
-            const isSel = selected === p.id
-            const isHover = hover === p.id
-            const isFound = found.set.has(p.id)
-            const c = poiCats[p.cat].color
-            const label = labelMode === 'sempre' || isSel || isHover || (labelMode === 'auto' && view.z >= 2.2)
-            return (
-              <g
-                key={p.id}
-                className={`pin${isSel ? ' sel' : ''}${isFound ? ' found' : ''}`}
-                transform={`translate(${p.x * U} ${p.y * U}) scale(${ps})`}
-                tabIndex={0}
-                role="button"
-                aria-label={`${p.name}${p.sq ? `, quadrante ${p.sq}` : ''}${isFound ? ', visitato' : ''}`}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  select(p)
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    select(p)
-                  }
-                }}
-                onPointerDown={(e) => e.stopPropagation()}
-                onMouseEnter={() => setHover(p.id)}
-                onMouseLeave={() => setHover(null)}
-                onFocus={() => setHover(p.id)}
-                onBlur={() => setHover(null)}
-              >
-                {isSel && <rect x={-PIN} y={-PIN} width={PIN * 2} height={PIN * 2} rx="14" className="pin-pulse" style={{ stroke: c }} />}
-                <rect x={-PIN / 2 - 5} y={-PIN / 2 - 5} width={PIN + 10} height={PIN + 10} fill="transparent" />
-                <rect
-                  x={-PIN / 2 - 2}
-                  y={-PIN / 2 - 2}
-                  width={PIN + 4}
-                  height={PIN + 4}
-                  rx="9"
-                  fill="none"
-                  className="pin-ring"
-                  strokeDasharray={p.src === 'ufficiale' ? undefined : '3.5 3'}
-                />
-                <rect x={-PIN / 2} y={-PIN / 2} width={PIN} height={PIN} rx="7" fill={c} className="pin-tile" />
-                <g transform="translate(-8 -8) scale(0.6667)" style={{ color: '#06121f' }}>
-                  <path d={icons[p.cat]} fill="currentColor" />
-                </g>
-                {isFound && (
-                  <g transform="translate(9 -9)">
-                    <circle r="7" fill="#19e3d1" stroke="#06121f" strokeWidth="2" />
-                    <path d="m-3.2 0.2 2.2 2.2 4.2-4.4" fill="none" stroke="#06121f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </g>
-                )}
-                {label && (
-                  <text x={PIN / 2 + 8} y="4.5" className="pin-label">
-                    {p.name}
-                  </text>
-                )}
-              </g>
-            )
-          })}
-        </svg>
+      <div className="map-stage" ref={stageRef} data-style={cfg.style} data-gridlabels={zoom >= minZoom + 0.9 ? 'on' : 'off'}>
+        <div ref={mapEl} className="leaflet-host" role="application" aria-label="Mappa ufficiale di Leonida con i luoghi selezionati" />
 
         {!sideOpen && (
           <button type="button" className="fab-filter" onClick={() => setSideOpen(true)}>
@@ -888,13 +737,12 @@ export default function MapPage() {
           </button>
           {layersOpen && (
             <div className="layers-pop" role="dialog" aria-label="Livelli e stile">
-              <h2>Stile mappa</h2>
+              <h2>Base cartografica</h2>
               <div className="style-row">
                 {(
                   [
-                    ['notte', 'Notte'],
-                    ['tramonto', 'Tramonto'],
-                    ['atlante', 'Atlante'],
+                    ['ufficiale', 'Ufficiale'],
+                    ['attenuata', 'Attenuata'],
                   ] as [MapStyle, string][]
                 ).map(([id, label]) => (
                   <button key={id} type="button" className={`style-opt style-${id}${cfg.style === id ? ' on' : ''}`} aria-pressed={cfg.style === id} onClick={() => patch({ style: id })}>
@@ -906,9 +754,8 @@ export default function MapPage() {
               <h2>Livelli</h2>
               {(
                 [
-                  ['grid', 'Griglia dei quadranti'],
-                  ['zones', 'Zone delle regioni'],
-                  ['regionNames', 'Nomi delle regioni'],
+                  ['grid', 'Griglia e codici dei quadranti (A1–M9)'],
+                  ['zones', 'Aree indicative delle regioni'],
                   ['cluster', 'Raggruppa luoghi vicini'],
                   ['hideFound', 'Nascondi luoghi visitati'],
                 ] as [keyof Settings, string][]
@@ -924,7 +771,7 @@ export default function MapPage() {
                   [
                     ['auto', 'Con lo zoom'],
                     ['sempre', 'Sempre'],
-                    ['mai', 'Mai'],
+                    ['mai', 'Al passaggio'],
                   ] as [LabelMode, string][]
                 ).map(([id, label]) => (
                   <button key={id} type="button" className={`rchip${cfg.labels === id ? ' on' : ''}`} aria-pressed={cfg.labels === id} onClick={() => patch({ labels: id })}>
@@ -938,13 +785,13 @@ export default function MapPage() {
 
         <div className="map-bottom-right">
           <div className="map-ctrl" role="group" aria-label="Zoom">
-            <button type="button" onClick={() => zoomBy(1.6)} aria-label="Ingrandisci">
+            <button type="button" onClick={() => mapRef.current?.zoomIn(1)} aria-label="Ingrandisci">
               +
             </button>
-            <button type="button" onClick={() => zoomBy(1 / 1.6)} aria-label="Riduci">
+            <button type="button" onClick={() => mapRef.current?.zoomOut(1)} aria-label="Riduci">
               −
             </button>
-            <button type="button" onClick={() => animateTo(home)} aria-label="Vista intera">
+            <button type="button" onClick={goHome} aria-label="Vista intera">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -953,16 +800,11 @@ export default function MapPage() {
         </div>
 
         <div className="map-status">
-          <svg className="compass" viewBox="0 0 40 40" aria-hidden="true">
-            <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" strokeOpacity="0.4" />
-            <path d="M20 5 24 20H16Z" fill="var(--pink)" />
-            <path d="M20 35 16 20h8Z" fill="currentColor" opacity="0.5" />
-          </svg>
           <span>
             Quadrante <b>{cursorSq ?? '—'}</b>
           </span>
           <span>
-            Zoom <b>{view.z.toFixed(1)}×</b>
+            Zoom <b>{zoomX.toFixed(1)}×</b>
           </span>
           <span className="legend">
             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
@@ -974,6 +816,7 @@ export default function MapPage() {
             </svg>
             Dal gioco
           </span>
+          <span className="credit">Mappa © Rockstar Games</span>
         </div>
 
         {selectedPoi ? (
@@ -990,7 +833,8 @@ export default function MapPage() {
             <h2>{selectedPoi.name}</h2>
             <div className="meta-row tight">
               <SourceBadge kind={selectedPoi.src} />
-              {selectedPoi.sq ? <span className="tag">Quadrante {selectedPoi.sq}</span> : <span className="tag">Posizione indicativa</span>}
+              <span className="tag">{selectedPoi.approx ? `Quadrante ~${selectedPoi.sq}` : `Quadrante ${selectedPoi.sq}`}</span>
+              {selectedPoi.approx && <span className="tag">Posizione indicativa</span>}
               <span className="tag tag-cat">{regionName(selectedPoi.region)}</span>
             </div>
             <p>{selectedPoi.desc}</p>

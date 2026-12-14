@@ -86,8 +86,8 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href="https://mygta.co/map/" target="_blank" rel="noreferrer">
-                MyGTA · mappa e quadranti
+              <a href="https://www.rockstargames.com/VI/downloads" target="_blank" rel="noreferrer">
+                Rockstar · mappa ufficiale di Leonida (© Rockstar Games)
               </a>
             </li>
           </ul>
