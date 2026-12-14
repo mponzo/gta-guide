@@ -222,6 +222,7 @@ export function NewsPage() {
         'Fonti e data di verifica su ogni scheda; analytics opzionali senza cookie (spenti di default).',
       ],
     ],
+    ['14 dicembre 2026 (sera)', ['Mappa più definita: nuovo livello di zoom 6 con tile a risoluzione doppia (super-risoluzione dal poster ufficiale), qualità WebP più alta e tile retina per i display ad alta densità.']],
     ['14 dicembre 2026 (pomeriggio)', ['Wiki: immagini ufficiali Rockstar nelle schede di 8 personaggi (Jason, Lucia, Boobie Ike, Dre\'Quan Priest, Real Dimez, Raul Bautista, Brian Heder, Cal); segnaposto per gli altri, con crediti e nota sui diritti.']],
     ['14 dicembre 2026 (mattina)', ['Mappa di Leonida su tile locali dalla mappa ufficiale Rockstar, griglia A–M / 1–9, cluster e livelli.']],
     ['14 dicembre 2026 (notte)', ['Prima versione: trofei, missioni, cheat e mappa schematica.']],

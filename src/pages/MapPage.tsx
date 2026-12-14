@@ -24,6 +24,8 @@ import { Link } from '../router'
 const Z = POSTER.nativeZoom
 const S = 2 ** Z
 const MAX_ZOOM = Z + 2
+const TILE_Z = Z + 1
+const RETINA = typeof window !== 'undefined' && window.devicePixelRatio > 1.25
 
 type MapStyle = 'ufficiale' | 'attenuata'
 type LabelMode = 'auto' | 'sempre' | 'mai'
@@ -460,9 +462,10 @@ export default function MapPage() {
       worldCopyJump: false,
     })
     L.tileLayer(`${import.meta.env.BASE_URL}tiles/{z}/{x}/{y}.webp`, {
-      tileSize: 256,
+      tileSize: RETINA ? 128 : 256,
+      zoomOffset: RETINA ? 1 : 0,
       minNativeZoom: 0,
-      maxNativeZoom: Z,
+      maxNativeZoom: RETINA ? TILE_Z - 1 : TILE_Z,
       minZoom: -1,
       maxZoom: MAX_ZOOM,
       noWrap: true,
