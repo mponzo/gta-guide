@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type AnchorHTMLAttributes, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type AnchorHTMLAttributes, type ReactNode } from 'react'
 import { track } from './analytics'
 
 interface RouterState {
@@ -19,6 +19,12 @@ function readLocation() {
   return { path: normalizePath(window.location.pathname), search: window.location.search }
 }
 
+/* Cambio pagina: dissolvenza in uscita, scambio dei contenuti con scroll azzerato mentre la pagina è invisibile, dissolvenza in entrata. */
+const FADE_OUT_MS = 170
+const FADE_IN_MS = 280
+const motionOk = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const jumpToTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+
 export function RouterProvider({ url, children }: { url?: string; children: ReactNode }) {
   const [loc, setLoc] = useState(() => {
     if (url !== undefined) {
@@ -28,24 +34,60 @@ export function RouterProvider({ url, children }: { url?: string; children: Reac
     return readLocation()
   })
 
-  useEffect(() => {
-    const on = () => setLoc(readLocation())
-    window.addEventListener('popstate', on)
-    return () => window.removeEventListener('popstate', on)
+  const locRef = useRef(loc)
+  locRef.current = loc
+  const timer = useRef(0)
+  const clearTimers = () => {
+    window.clearTimeout(timer.current)
+    document.documentElement.removeAttribute('data-page')
+  }
+
+  const swap = useCallback((next: { path: string; search: string }, commit: () => void) => {
+    const changed = next.path !== locRef.current.path
+    window.clearTimeout(timer.current)
+    const apply = () => {
+      commit()
+      setLoc(next)
+      if (changed) {
+        jumpToTop()
+        track(next.path)
+      }
+    }
+    const root = document.documentElement
+    if (!changed || !motionOk()) {
+      root.removeAttribute('data-page')
+      apply()
+      return
+    }
+    root.setAttribute('data-page', 'out')
+    timer.current = window.setTimeout(() => {
+      apply()
+      root.setAttribute('data-page', 'in')
+      timer.current = window.setTimeout(() => root.removeAttribute('data-page'), FADE_IN_MS + 60)
+    }, FADE_OUT_MS)
   }, [])
 
-  const navigate = useCallback((to: string, opts?: { replace?: boolean }) => {
-    const [p, s = ''] = to.split('#')[0].split('?')
-    const next = { path: normalizePath(p), search: s ? `?${s}` : '' }
-    const cur = readLocation()
-    if (opts?.replace) window.history.replaceState(null, '', to)
-    else if (next.path !== cur.path || next.search !== cur.search) window.history.pushState(null, '', to)
-    setLoc(next)
-    if (next.path !== cur.path) {
-      window.scrollTo({ top: 0 })
-      track(next.path)
+  useEffect(() => {
+    const on = () => swap(readLocation(), () => {})
+    window.addEventListener('popstate', on)
+    return () => {
+      window.removeEventListener('popstate', on)
+      clearTimers()
     }
-  }, [])
+  }, [swap])
+
+  const navigate = useCallback(
+    (to: string, opts?: { replace?: boolean }) => {
+      const [p, s = ''] = to.split('#')[0].split('?')
+      const next = { path: normalizePath(p), search: s ? `?${s}` : '' }
+      swap(next, () => {
+        const cur = readLocation()
+        if (opts?.replace) window.history.replaceState(null, '', to)
+        else if (next.path !== cur.path || next.search !== cur.search) window.history.pushState(null, '', to)
+      })
+    },
+    [swap],
+  )
 
   const value = useMemo(() => ({ ...loc, navigate }), [loc, navigate])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

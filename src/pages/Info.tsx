@@ -222,6 +222,7 @@ export function NewsPage() {
         'Fonti e data di verifica su ogni scheda; analytics opzionali senza cookie (spenti di default).',
       ],
     ],
+    ['14 dicembre 2026 (tarda sera)', ['Cambio pagina con dissolvenza in uscita e in entrata al posto dello scroll: lo scroll si azzera mentre la pagina è invisibile (rispetta «riduci movimento»).']],
     ['14 dicembre 2026 (sera)', ['Mappa a risoluzione molto più alta: base di gioco e vista aerea 14.336 × 16.384 px (1,5 m per pixel), zoom fino a 8, nomi di contee, quartieri e luoghi. È materiale di terzi non ufficiale (LeonidaPedia): vedi Fonti.']],
     ['14 dicembre 2026 (pomeriggio)', ['Wiki: immagini ufficiali Rockstar nelle schede di 8 personaggi (Jason, Lucia, Boobie Ike, Dre\'Quan Priest, Real Dimez, Raul Bautista, Brian Heder, Cal); segnaposto per gli altri, con crediti e nota sui diritti.']],
     ['14 dicembre 2026 (mattina)', ['Mappa di Leonida su tile locali dalla mappa ufficiale Rockstar, griglia A–M / 1–9, cluster e livelli.']],
