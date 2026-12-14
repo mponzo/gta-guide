@@ -2445,8 +2445,11 @@ ol {
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-.style-ufficiale i {
-  background: linear-gradient(135deg, #3f9a58 0 45%, #38ead2 45%);
+.style-mappa i {
+  background: linear-gradient(135deg, #e9e2cf 0 45%, #86b6d3 45%);
+}
+.style-aerea i {
+  background: linear-gradient(135deg, #5d6b3b 0 45%, #0b2230 45%);
 }
 .style-attenuata i {
   background: linear-gradient(135deg, #1d4d2c 0 45%, #0d4f4a 45%);
@@ -3267,4 +3270,69 @@ kbd {
 }
 .map-loading {
   min-height: 60vh;
+}
+
+/* ---------- Nomi dalla mappa di gioco ---------- */
+.base-name {
+  pointer-events: none;
+}
+.base-name span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 11px;
+  color: #fff;
+  text-shadow: 0 0 3px #06121f, 0 0 3px #06121f, 0 1px 4px #06121f, 0 0 8px rgba(6, 18, 31, 0.8);
+}
+.base-name-county span,
+.base-name-ocean span {
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  opacity: 0.92;
+}
+.base-name-ocean span {
+  font-style: italic;
+  color: #cfeaf2;
+}
+.base-name-subcounty span,
+.base-name-city span {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+.base-name-town span {
+  font-size: 12.5px;
+}
+.base-name-water span,
+.base-name-water_small span {
+  font-family: var(--font-body);
+  font-style: italic;
+  text-transform: none;
+  font-weight: 500;
+  color: #d7f1ff;
+  letter-spacing: 0.02em;
+}
+.base-name-area span,
+.base-name-landmark span {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+.base-name-district span {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.map-stage[data-style='aerea'] .leaflet-container.leaflet-host {
+  background: #0a2332;
+}
+.map-stage[data-style='mappa'] .leaflet-container.leaflet-host,
+.map-stage[data-style='attenuata'] .leaflet-container.leaflet-host {
+  background: #86b6d3;
+}
+.map-stage[data-style='attenuata'] .leaflet-container.leaflet-host {
+  background: #04141f;
 }

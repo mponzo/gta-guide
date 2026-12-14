@@ -122,7 +122,7 @@ export function SourcesPage() {
             <dt>
               <SourceBadge kind="comunita" />
             </dt>
-            <dd>Marker di dataset aperti della comunità (CC BY 4.0), convertiti sulla mappa ufficiale. Non verificati da noi nel gioco, tranne dove indicato.</dd>
+            <dd>Marker di dataset aperti della comunità (CC BY 4.0), convertiti sulla nostra mappa. Non verificati da noi nel gioco, tranne dove indicato.</dd>
           </div>
           <div>
             <dt>
@@ -139,18 +139,18 @@ export function SourcesPage() {
         </p>
       </section>
       <section>
-        <h2>Mappa e disclaimer Rockstar</h2>
+        <h2>Mappa: materiale di terzi non ufficiale</h2>
+        <p className="callout">
+          La mappa di base (mappa di gioco e vista aerea) <b>non è materiale ufficiale Rockstar</b>: è una resa di terzi, pubblicata da{' '}
+          <a href="https://leonidapedia.wiki/downloads/maps" target="_blank" rel="noreferrer noopener">LeonidaPedia</a>, ricavata dai file di GTA VI (build 1.0.2.1) e quindi basata su grafica © Rockstar Games / Take-Two Interactive. Rockstar non l&apos;ha approvata né fornita e non esiste una licenza di riuso: l&apos;abbiamo scelta per la risoluzione (14.336 × 16.384 px, 1,5 m per pixel, contro i 5.775 × 7.900 px del poster ufficiale). Il sito non ha pubblicità né abbonamenti e rimuoverà la mappa su richiesta dei titolari.
+        </p>
         <p>
-          La base della mappa è la <a href="https://www.rockstargames.com/VI/downloads" target="_blank" rel="noreferrer noopener">mappa ufficiale di Leonida</a> pubblicata da Rockstar Games come download gratuito, © Rockstar Games / Take-Two Interactive.
-          Non esiste una licenza open: la usiamo come sito di fan non commerciale, senza spoiler, secondo la{' '}
-          <a href="https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material" target="_blank" rel="noreferrer noopener">
-            policy di Take-Two sul materiale protetto
-          </a>
-          , revocabile in qualsiasi momento. Il sito non ha pubblicità né abbonamenti e la rimuoveremo su richiesta. Grand Theft Auto, Vice City e Leonida sono marchi o nomi di Take-Two Interactive.
+          I nomi di contee, quartieri e luoghi sulla mappa vengono dallo stesso pacchetto di dati di LeonidaPedia. I quadranti A–M / 1–9 sono quelli del{' '}
+          <a href="https://www.rockstargames.com/VI/downloads" target="_blank" rel="noreferrer noopener">poster ufficiale</a>, riportati da noi sulla mappa di gioco; i luoghi «Ufficiale» hanno il nome della mappa Rockstar e, quando il nome compare anche sulla mappa di gioco, la posizione di quella etichetta. Grand Theft Auto, Vice City e Leonida sono marchi o nomi di Take-Two Interactive.
         </p>
         <p>
           Le immagini dei personaggi nella <Link to="/wiki">wiki</Link> sono immagini promozionali © Rockstar Games / Take-Two Interactive prese dalle{' '}
-          <a href="https://www.rockstargames.com/VI/characters" target="_blank" rel="noreferrer noopener">schede ufficiali dei personaggi</a>, ridimensionate e compresse (una per personaggio, ospitate da noi). Valgono le stesse condizioni della mappa: uso non commerciale e rimozione su richiesta. Dove Rockstar non ha pubblicato materiale c&apos;è un segnaposto.
+          <a href="https://www.rockstargames.com/VI/characters" target="_blank" rel="noreferrer noopener">schede ufficiali dei personaggi</a>, ridimensionate e compresse (una per personaggio, ospitate da noi). Valgono uso non commerciale (come da {' '}<a href="https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material" target="_blank" rel="noreferrer noopener">policy di Take-Two sul materiale protetto</a>) e rimozione su richiesta. Dove Rockstar non ha pubblicato materiale c&apos;è un segnaposto.
         </p>
       </section>
       <section>
@@ -222,7 +222,7 @@ export function NewsPage() {
         'Fonti e data di verifica su ogni scheda; analytics opzionali senza cookie (spenti di default).',
       ],
     ],
-    ['14 dicembre 2026 (sera)', ['Mappa più definita: nuovo livello di zoom 6 con tile a risoluzione doppia (super-risoluzione dal poster ufficiale), qualità WebP più alta e tile retina per i display ad alta densità.']],
+    ['14 dicembre 2026 (sera)', ['Mappa a risoluzione molto più alta: base di gioco e vista aerea 14.336 × 16.384 px (1,5 m per pixel), zoom fino a 8, nomi di contee, quartieri e luoghi. È materiale di terzi non ufficiale (LeonidaPedia): vedi Fonti.']],
     ['14 dicembre 2026 (pomeriggio)', ['Wiki: immagini ufficiali Rockstar nelle schede di 8 personaggi (Jason, Lucia, Boobie Ike, Dre\'Quan Priest, Real Dimez, Raul Bautista, Brian Heder, Cal); segnaposto per gli altri, con crediti e nota sui diritti.']],
     ['14 dicembre 2026 (mattina)', ['Mappa di Leonida su tile locali dalla mappa ufficiale Rockstar, griglia A–M / 1–9, cluster e livelli.']],
     ['14 dicembre 2026 (notte)', ['Prima versione: trofei, missioni, cheat e mappa schematica.']],

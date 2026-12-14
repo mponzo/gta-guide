@@ -484,7 +484,7 @@ export function PlacePage({ slug }: { slug: string }) {
           ))}
         </div>
       </section>
-      <SourcesBlock ids={p.src === 'ufficiale' ? ['rockstar-map'] : ['gtabase-trophies', 'vice-atlas-missions']} />
+      <SourcesBlock ids={p.src === 'ufficiale' ? ['rockstar-map', 'leonidapedia-map'] : ['gtabase-trophies', 'vice-atlas-missions']} />
     </EntityShell>
   )
 }
@@ -531,7 +531,7 @@ export function RegionPage({ id }: { id: string }) {
           </div>
         </section>
       ))}
-      <SourcesBlock ids={['rockstar-vi', 'rockstar-map']} />
+      <SourcesBlock ids={['rockstar-vi', 'rockstar-map', 'leonidapedia-map']} />
     </EntityShell>
   )
 }

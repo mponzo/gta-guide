@@ -30,7 +30,7 @@ const sections = [
     no: '03',
     title: 'Mappa',
     href: '/mappa',
-    text: 'La mappa ufficiale di Leonida con oltre 11.000 luoghi: banche, rifugi, poligoni, collezionabili. Filtri, ricerca, quadranti A–M e «prossimo più vicino».',
+    text: 'Mappa di gioco e vista aerea di Leonida con oltre 11.000 luoghi: banche, rifugi, poligoni, collezionabili. Filtri, ricerca, quadranti A–M e «prossimo più vicino».',
   },
   {
     no: '04',

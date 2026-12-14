@@ -9,7 +9,7 @@ export function MapSeo({ compact }: { compact?: boolean }) {
         <p className="kicker">Atlante interattivo</p>
         <h1>Mappa di Leonida</h1>
         <p className="lead">
-          La mappa ufficiale di Rockstar con i luoghi principali e migliaia di marker della comunità (collezionabili, rapine, rifugi, poligoni). Filtri, ricerca, griglia A–M / 1–9, «prossimo più vicino» e progressi salvati sul tuo dispositivo.
+          La mappa di Leonida (base di terzi non ufficiale, risoluzione 1,5 m per pixel) con i luoghi principali e migliaia di marker della comunità (collezionabili, rapine, rifugi, poligoni). Filtri, ricerca, griglia A–M / 1–9, «prossimo più vicino» e progressi salvati sul tuo dispositivo.
         </p>
       </header>
       {!compact && (

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { SourceBadge, norm, type SourceKind } from '../components/ui'
 import { poiPath } from '../content'
 import {
+  BASE,
   POSTER,
   ROW_LETTERS,
   poiCats,
@@ -21,17 +22,16 @@ import { usePersistedSet, usePersistedValue } from '../hooks/usePersisted'
 import { useWakeLock } from '../hooks/useWakeLock'
 import { Link } from '../router'
 
-const Z = POSTER.nativeZoom
+const Z = BASE.nativeZoom
 const S = 2 ** Z
 const MAX_ZOOM = Z + 2
-const TILE_Z = Z + 1
-const RETINA = typeof window !== 'undefined' && window.devicePixelRatio > 1.25
 
-type MapStyle = 'ufficiale' | 'attenuata'
+type MapStyle = 'mappa' | 'aerea' | 'attenuata'
 type LabelMode = 'auto' | 'sempre' | 'mai'
 
 interface Settings {
   style: MapStyle
+  names: boolean
   grid: boolean
   zones: boolean
   cluster: boolean
@@ -39,7 +39,7 @@ interface Settings {
   labels: LabelMode
 }
 
-const defaultSettings: Settings = { style: 'ufficiale', grid: false, zones: false, cluster: true, hideFound: false, labels: 'auto' }
+const defaultSettings: Settings = { style: 'mappa', grid: false, names: true, zones: false, cluster: true, hideFound: false, labels: 'auto' }
 
 interface AtlasKind {
   key: string
@@ -145,13 +145,33 @@ function readParams() {
   }
 }
 
-/* gx/gy (griglia ufficiale) -> coordinate Leaflet. A zoom nativo 1 unità = 1 pixel del poster / 32. */
-const toLL = (gx: number, gy: number): L.LatLngTuple => [-(POSTER.originY + POSTER.cell * gy) / S, (POSTER.originX + POSTER.cell * gx) / S]
-const fromLL = (ll: L.LatLng) => ({ gx: (ll.lng * S - POSTER.originX) / POSTER.cell, gy: (-ll.lat * S - POSTER.originY) / POSTER.cell })
+/* pixel del poster -> pixel della base (14336x16384). A zoom nativo 1 unità Leaflet = 1 pixel della base / 64. */
+const posterToLL = (px: number, py: number): L.LatLngTuple => [-(BASE.ky * py + BASE.oy) / S, (BASE.kx * px + BASE.ox) / S]
+const baseToLL = (px: number, py: number): L.LatLngTuple => [-py / S, px / S]
+const toLL = (gx: number, gy: number): L.LatLngTuple => posterToLL(POSTER.originX + POSTER.cell * gx, POSTER.originY + POSTER.cell * gy)
+const fromLL = (ll: L.LatLng) => ({
+  gx: ((ll.lng * S - BASE.ox) / BASE.kx - POSTER.originX) / POSTER.cell,
+  gy: ((-ll.lat * S - BASE.oy) / BASE.ky - POSTER.originY) / POSTER.cell,
+})
 
 const FRAME = { x0: 193, x1: 5575, y0: 197, y1: 7705 }
-const frameBounds = L.latLngBounds([-FRAME.y1 / S, FRAME.x0 / S], [-FRAME.y0 / S, FRAME.x1 / S])
-const posterBounds = L.latLngBounds([-POSTER.height / S, 0], [0, POSTER.width / S])
+const frameBounds = L.latLngBounds(baseToLL(2700, 14200), baseToLL(11600, 2300))
+const baseBounds = L.latLngBounds([-BASE.height / S, 0], [0, BASE.width / S])
+const tileDir = (style: MapStyle) => (style === 'aerea' ? 'aerea' : 'mappa')
+
+const makeTiles = (style: MapStyle) =>
+  L.tileLayer(`${import.meta.env.BASE_URL}tiles/${tileDir(style)}/{z}/{x}/{y}.webp`, {
+    tileSize: 256,
+    minNativeZoom: 0,
+    maxNativeZoom: Z,
+    minZoom: -1,
+    maxZoom: MAX_ZOOM,
+    noWrap: true,
+    bounds: baseBounds,
+    keepBuffer: 3,
+  })
+
+type BaseName = { name: string; kind: string; minZoom: number; px: number; py: number }
 
 async function copyText(text: string) {
   try {
@@ -235,7 +255,10 @@ export default function MapPage() {
   const initial = useMemo(readParams, [])
   const [settings, setSettings] = usePersistedValue<Settings>('leonida:map:settings:v2', defaultSettings)
   const cfg: Settings = { ...defaultSettings, ...settings }
+  if (cfg.style !== 'mappa' && cfg.style !== 'aerea' && cfg.style !== 'attenuata') cfg.style = 'mappa'
   const patch = (p: Partial<Settings>) => setSettings({ ...cfg, ...p })
+  const cfgStyleRef = useRef<MapStyle>(cfg.style)
+  cfgStyleRef.current = cfg.style
   const [catList, setCatList] = usePersistedValue<string[] | null>('leonida:map:cats:v3', null)
   const found = usePersistedSet('leonida:map:found:v2')
   const [counts, setCounts] = usePersistedValue<Record<string, number>>('leonida:map:tracker', {})
@@ -268,6 +291,10 @@ export default function MapPage() {
   const prevFound = useRef<Set<string>>(new Set())
   const selRef = useRef<L.Marker | null>(null)
   const gridRef = useRef<L.LayerGroup | null>(null)
+  const tilesRef = useRef<L.TileLayer | null>(null)
+  const tilesDirRef = useRef<string>(tileDir(cfg.style))
+  const namesRef = useRef<L.LayerGroup | null>(null)
+  const [names, setNames] = useState<BaseName[]>([])
   const zoneRef = useRef<L.LayerGroup | null>(null)
   const searchRef = useRef<HTMLInputElement | null>(null)
   const selectRef = useRef<(p: Item) => void>(() => {})
@@ -461,17 +488,8 @@ export default function MapPage() {
       maxBoundsViscosity: 0.85,
       worldCopyJump: false,
     })
-    L.tileLayer(`${import.meta.env.BASE_URL}tiles/{z}/{x}/{y}.webp`, {
-      tileSize: RETINA ? 128 : 256,
-      zoomOffset: RETINA ? 1 : 0,
-      minNativeZoom: 0,
-      maxNativeZoom: RETINA ? TILE_Z - 1 : TILE_Z,
-      minZoom: -1,
-      maxZoom: MAX_ZOOM,
-      noWrap: true,
-      bounds: posterBounds,
-      keepBuffer: 3,
-    }).addTo(map)
+    tilesDirRef.current = tileDir(cfgStyleRef.current)
+    tilesRef.current = makeTiles(cfgStyleRef.current).addTo(map)
     map.fitBounds(frameBounds, { animate: false, padding: [8, 8] })
     const fit = map.getBoundsZoom(frameBounds, false, L.point(16, 16))
     map.setMinZoom(fit - 0.25)
@@ -510,6 +528,8 @@ export default function MapPage() {
       selRef.current = null
       gridRef.current = null
       zoneRef.current = null
+      tilesRef.current = null
+      namesRef.current = null
       setReady(false)
     }
   }, [])
@@ -685,6 +705,55 @@ export default function MapPage() {
     gridRef.current = g
   }, [cfg.grid, ready])
 
+  /* base cartografica: mappa di gioco o vista aerea */
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const dir = tileDir(cfg.style)
+    if (tilesDirRef.current === dir) return
+    tilesDirRef.current = dir
+    if (tilesRef.current) map.removeLayer(tilesRef.current)
+    tilesRef.current = makeTiles(cfg.style).addTo(map)
+  }, [cfg.style, ready])
+
+  /* nomi dei luoghi dalla mappa di gioco */
+  useEffect(() => {
+    let dead = false
+    fetch(`${import.meta.env.BASE_URL}data/labels.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('labels'))))
+      .then((d: [string, string, number, number, number][]) => {
+        if (!dead) setNames(d.map(([name, kind, minZoom, px, py]) => ({ name, kind, minZoom, px, py })))
+      })
+      .catch(() => {})
+    return () => {
+      dead = true
+    }
+  }, [])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    if (namesRef.current) {
+      map.removeLayer(namesRef.current)
+      namesRef.current = null
+    }
+    if (!cfg.names) return
+    const g = L.layerGroup()
+    for (const n of names) {
+      if (zoom < n.minZoom + 0.35 || n.kind === 'state') continue
+      g.addLayer(
+        L.marker(baseToLL(n.px, n.py), {
+          interactive: false,
+          keyboard: false,
+          zIndexOffset: -500,
+          icon: L.divIcon({ className: `base-name base-name-${n.kind}`, html: `<span>${esc(n.name)}</span>`, iconSize: [0, 0] }),
+        }),
+      )
+    }
+    g.addTo(map)
+    namesRef.current = g
+  }, [names, zoom, cfg.names, ready])
+
   /* aree indicative delle regioni */
   useEffect(() => {
     const map = mapRef.current
@@ -797,11 +866,13 @@ export default function MapPage() {
       return
     }
     const urls: string[] = [`${import.meta.env.BASE_URL}data/atlas.json`]
-    for (let z = 0; z <= Z; z++) {
+    urls.push(`${import.meta.env.BASE_URL}data/labels.json`)
+    const dir = tileDir(cfg.style)
+    for (let z = 0; z <= (cfg.style === 'aerea' ? Z - 1 : Z); z++) {
       const s = 2 ** (z - Z)
-      const w = Math.max(1, Math.round(POSTER.width * s))
-      const h = Math.max(1, Math.round(POSTER.height * s))
-      for (let x = 0; x < Math.ceil(w / 256); x++) for (let y = 0; y < Math.ceil(h / 256); y++) urls.push(`${import.meta.env.BASE_URL}tiles/${z}/${x}/${y}.webp`)
+      const w = Math.max(1, Math.round(BASE.width * s))
+      const h = Math.max(1, Math.round(BASE.height * s))
+      for (let x = 0; x < Math.ceil(w / 256); x++) for (let y = 0; y < Math.ceil(h / 256); y++) urls.push(`${import.meta.env.BASE_URL}tiles/${dir}/${z}/${x}/${y}.webp`)
     }
     let done = 0
     setOffline(`Scarico 0/${urls.length}…`)
@@ -876,7 +947,7 @@ export default function MapPage() {
             <p className="kicker">Atlante interattivo</p>
             <h1>Mappa di Leonida</h1>
             <p className="side-sub">
-              {atlas ? `${(totalAll + 1994).toLocaleString('it-IT')} luoghi` : `${poiItems.length} luoghi`} · 6 regioni · mappa ufficiale Rockstar
+              {atlas ? `${(totalAll + 1994).toLocaleString('it-IT')} luoghi` : `${poiItems.length} luoghi`} · 6 regioni · mappa di gioco
             </p>
           </div>
           <button type="button" className="icon-btn" onClick={() => setSideOpen(false)} aria-label="Chiudi pannello filtri">
@@ -1073,8 +1144,8 @@ export default function MapPage() {
 
           <div className="side-foot">
             <p className="muted small-note">
-              <SourceBadge kind="ufficiale" /> nome e posizione dalla mappa ufficiale Rockstar. <SourceBadge kind="gioco" /> luoghi di missioni e trofei, posizione indicativa (~). <SourceBadge kind="comunita" /> marker di dataset aperti CC BY 4.0 e edifici gtadb;
-              descrizioni in inglese come nella fonte. Geografia in scala della mappa ufficiale, quadranti A–M / 1–9.
+              <SourceBadge kind="ufficiale" /> nome dalla mappa ufficiale Rockstar, posizione riportata sulla mappa di gioco. <SourceBadge kind="gioco" /> luoghi di missioni e trofei, posizione indicativa (~). <SourceBadge kind="comunita" /> marker di dataset aperti CC BY 4.0 e edifici gtadb;
+              descrizioni in inglese come nella fonte. Quadranti A–M / 1–9 della mappa ufficiale riportati sulla mappa di gioco.
             </p>
             <p className="muted small-note legal">
               Marker: «Map data from Open GTA 6 Map (fbritoferreira), CC BY 4.0» (
@@ -1088,11 +1159,11 @@ export default function MapPage() {
               ), con coordinate convertite da noi nella griglia del poster. <Link to="/fonti">Dettagli e modifiche</Link>.
             </p>
             <p className="muted small-note legal">
-              Base cartografica: <a href="https://www.rockstargames.com/VI/downloads" target="_blank" rel="noreferrer noopener">mappa ufficiale di Leonida</a> © Rockstar Games / Take-Two Interactive, usata come fan site non commerciale secondo la{' '}
-              <a href="https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material" target="_blank" rel="noreferrer noopener">
-                policy sul materiale protetto
+              Base cartografica: mappa di gioco e vista aerea resa da{' '}
+              <a href="https://leonidapedia.wiki/downloads/maps" target="_blank" rel="noreferrer noopener">
+                LeonidaPedia
               </a>
-              . Su richiesta di Take-Two verrà rimossa.
+              , materiale di terzi non ufficiale ricavato dai file di GTA VI © Rockstar Games / Take-Two Interactive. Non è approvato né fornito da Rockstar; verrà rimosso su richiesta dei titolari. <Link to="/fonti">Dettagli</Link>.
             </p>
             <div className="side-foot-row">
               <span className="muted small-note">{totalFound} luoghi visitati</span>
@@ -1114,7 +1185,7 @@ export default function MapPage() {
       </aside>
 
       <div className="map-stage" ref={stageRef} data-style={cfg.style} data-gridlabels={zoom >= minZoom + 0.9 ? 'on' : 'off'}>
-        <div ref={mapEl} className="leaflet-host" role="application" aria-label="Mappa ufficiale di Leonida con i luoghi selezionati" />
+        <div ref={mapEl} className="leaflet-host" role="application" aria-label="Mappa di Leonida con i luoghi selezionati" />
 
         {!sideOpen && (
           <button type="button" className="fab-filter" onClick={() => setSideOpen(true)}>
@@ -1143,7 +1214,8 @@ export default function MapPage() {
               <div className="style-row">
                 {(
                   [
-                    ['ufficiale', 'Ufficiale'],
+                    ['mappa', 'Mappa'],
+                    ['aerea', 'Aerea'],
                     ['attenuata', 'Attenuata'],
                   ] as [MapStyle, string][]
                 ).map(([id, label]) => (
@@ -1156,6 +1228,7 @@ export default function MapPage() {
               <h2>Livelli</h2>
               {(
                 [
+                  ['names', 'Nomi di contee, quartieri e luoghi'],
                   ['grid', 'Griglia e codici dei quadranti (A1–M9)'],
                   ['zones', 'Aree indicative delle regioni'],
                   ['cluster', 'Raggruppa luoghi vicini'],
@@ -1224,7 +1297,7 @@ export default function MapPage() {
             </svg>
             Dal gioco
           </span>
-          <span className="credit">Mappa © Rockstar Games · marker CC BY 4.0</span>
+          <span className="credit">Mappa: LeonidaPedia (non ufficiale) · marker CC BY 4.0</span>
         </div>
 
         {sel && selDef ? (

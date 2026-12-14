@@ -2,7 +2,7 @@
 const BUILD = '__BUILD_ID__'
 const SHELL = `leonida-shell-${BUILD}`
 const STATIC = 'leonida-static-v1'
-const TILES = 'leonida-tiles-v1'
+const TILES = 'leonida-tiles-v2'
 const DATA = 'leonida-data-v1'
 
 self.addEventListener('install', (e) => {
@@ -13,7 +13,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('leonida-shell-') && k !== SHELL).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => (k.startsWith('leonida-shell-') && k !== SHELL) || (k.startsWith('leonida-tiles-') && k !== TILES)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   )
 })

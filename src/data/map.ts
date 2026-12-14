@@ -14,9 +14,24 @@ export const POSTER = {
   originX: 193,
   originY: 49,
   cell: 598,
-  nativeZoom: 5,
   cols: 9,
   rows: 13,
+}
+
+/**
+ * Base cartografica: mappa di gioco e vista aerea di LeonidaPedia (materiale di terzi, non ufficiale),
+ * 14336x16384 px a 1,5 m/px, zoom nativo 6. kx/ky/ox/oy portano i pixel del poster (sistema griglia A-M / 1-9)
+ * sui pixel della base; la relazione è la stessa usata per convertire i marker Open GTA 6 Map
+ * (unità = metri di gioco: px_base = (32 u - 2048) / 1,5 in x e (32 v - 3072) / 1,5 in y).
+ */
+export const BASE = {
+  width: 14336,
+  height: 16384,
+  nativeZoom: 6,
+  kx: 1.7711754761777176,
+  ox: 2040.6419985991895,
+  ky: 1.7810165370560687,
+  oy: 1305.7953612071276,
 }
 
 export const ROW_LETTERS = 'ABCDEFGHIJKLM'.split('')
@@ -250,16 +265,91 @@ const rows: P[] = [
   ['Cantiere di Brian Heder', 'storia', 'keys', 5.0, 10.82, 'ufficiale', 'Il cantiere nautico di Brian, trafficante storico delle Keys, che ospita Jason in una delle sue proprietà. Posizione indicativa.', undefined, true],
 ]
 
-export const pois: Poi[] = rows.map(([name, cat, region, gx, gy, src, desc, tip, approx], i) => ({
-  id: `p${String(i + 1).padStart(2, '0')}`,
-  name,
-  cat,
-  region,
-  gx,
-  gy,
-  sq: squareOf(gx, gy) ?? '—',
-  approx: !!approx,
-  src,
-  desc,
-  tip,
-}))
+/* Posizioni dei nomi che compaiono anche sulla mappa di gioco (LeonidaPedia): più precise della lettura a mano sul poster. */
+const GAME_POS: Record<string, [gx: number, gy: number]> = {
+  'Downtown': [6.454, 7.012],
+  'Little Cuba': [5.988, 6.945],
+  'Ocean Beach': [7.897, 6.715],
+  'Port Vice City': [7.245, 7.367],
+  'VC International Airport (VCIA)': [5.117, 7.445],
+  'Rockridge': [5.964, 6.472],
+  'Salton': [5.628, 7.023],
+  'Starfish Island': [7.264, 6.732],
+  'Waxman Island': [7.147, 6.954],
+  'Decor District': [6.673, 5.644],
+  'Stockyard': [6.559, 5.841],
+  'La Perle': [6.199, 6.055],
+  'Bayside': [6.59, 6.133],
+  'Rialto Islands': [7.103, 6.167],
+  'Casanova Island': [7.317, 6.191],
+  'Catalan Island': [6.911, 6.278],
+  'Vespucci Island': [7.111, 6.243],
+  'Washington Island': [7.678, 5.65],
+  'Penmarch Isle': [7.44, 5.766],
+  'Oldby Island': [7.771, 5.962],
+  'Leaf Links': [7.177, 5.455],
+  'Tequesta': [6.199, 7.707],
+  'Tequesta Retreat': [6.671, 7.691],
+  'Catalan Key': [6.671, 8.289],
+  'Gloriana Key': [7.307, 7.997],
+  'Dalton Island': [7.924, 7.846],
+  'Ambrosia': [4.99, 4.54],
+  'Lake Leonida': [5.57, 3.971],
+  'Belville': [5.993, 5.112],
+  'Manifest Canyon': [3.355, 3.768],
+  'Buckskin Swamp': [4.327, 6.263],
+  'Leonida State Prison': [3.525, 5.979],
+  'Port Gellhorn': [2.642, 4.546],
+  'Draper Island': [2.038, 3.936],
+  'Gellhorn Raceway': [2.466, 5.82],
+  'Capri': [2.42, 6.899],
+  'Belpoint': [1.392, 7.091],
+  'Bobcat Key': [2.82, 8.37],
+  'Mount Kalaga National Park': [4.38, 2.978],
+  'Grayson': [3.232, 2.761],
+  'Bonanza': [4.269, 1.752],
+  'MacAlister Gold Mine': [4.18, 2.12],
+  'Hyde Island': [5.168, 1.444],
+  'Moreau': [4.548, 2.094],
+  'Saint Attaway Islands': [4.735, 1.624],
+  'Frampton Islands': [5.721, 1.848],
+  'Featherstone Islands': [3.295, 1.926],
+  'Millport': [5.947, 2.966],
+  'Waning Sands': [6.66, 4.175],
+  'Vinewood Beach': [7.155, 4.254],
+  'Richard Barebone State Park': [6.643, 3.48],
+  'Watson Bay': [3.801, 9.1],
+  'Cottonmouth Lake': [4.583, 10.034],
+  'Three Toe Lake': [4.321, 7.256],
+  'Hamlet': [5.052, 9.054],
+  'Boone Speedway': [4.832, 9.159],
+  'Bluegrass': [5.119, 8.285],
+  'Southside': [5.618, 8.361],
+  'Corsair Key': [6.179, 9.562],
+  'Key Lento': [5.205, 10.872],
+  'Shoeless Keys': [5.329, 10.044],
+  'Maroon Key': [4.0, 11.277],
+  'Abismo Key': [3.946, 11.598],
+  'Permit Keys': [3.119, 10.925],
+  'Goose Key': [2.362, 11.206],
+  'Riquezas Keys': [1.741, 10.733],
+  'Southwind': [2.768, 11.031],
+  'Mile Zero Air Station': [2.362, 11.143],
+}
+
+export const pois: Poi[] = rows.map(([name, cat, region, gx0, gy0, src, desc, tip, approx], i) => {
+  const [gx, gy] = GAME_POS[name] ?? [gx0, gy0]
+  return {
+    id: `p${String(i + 1).padStart(2, '0')}`,
+    name,
+    cat,
+    region,
+    gx,
+    gy,
+    sq: squareOf(gx, gy) ?? '—',
+    approx: !!approx,
+    src,
+    desc,
+    tip,
+  }
+})

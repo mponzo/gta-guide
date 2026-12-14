@@ -13,7 +13,8 @@ export interface Source {
 
 export const sources: Source[] = [
   { id: 'rockstar-vi', name: 'Rockstar Games · Grand Theft Auto VI', url: 'https://www.rockstargames.com/VI', kind: 'ufficiale', note: 'Personaggi, regioni, data di uscita.' },
-  { id: 'rockstar-map', name: 'Rockstar Games · Mappa ufficiale di Leonida', url: 'https://www.rockstargames.com/VI/downloads', kind: 'ufficiale', license: '© Rockstar Games / Take-Two Interactive', note: 'Poster scaricabile con griglia A–M / 1–9: base della mappa.' },
+  { id: 'rockstar-map', name: 'Rockstar Games · Mappa ufficiale di Leonida', url: 'https://www.rockstargames.com/VI/downloads', kind: 'ufficiale', license: '© Rockstar Games / Take-Two Interactive', note: 'Poster scaricabile con griglia A–M / 1–9: nomi e quadranti. Non è più la base della mappa.' },
+  { id: 'leonidapedia-map', name: 'LeonidaPedia · Mappa di gioco e vista aerea (non ufficiale)', url: 'https://leonidapedia.wiki/downloads/maps', kind: 'database', license: 'Ricavata dai file di gioco © Rockstar Games / Take-Two Interactive; nessuna licenza di riuso', note: 'Materiale di terzi non ufficiale: base cartografica 14.336 × 16.384 px e nomi dei luoghi.' },
   { id: 'rockstar-policy', name: 'Rockstar · Policy sul materiale protetto', url: 'https://support.rockstargames.com/articles/7bNaeoMFTV0iUDGhStTXvz/policy-on-posting-copyrighted-rockstar-games-material', kind: 'ufficiale', note: 'Uso non commerciale e senza spoiler.' },
   { id: 'gtabase-trophies', name: 'GTABase · Trofei e risultati', url: 'https://www.gtabase.com/articles/gta-6/gta-6-achievements-trophies-list-ps5-xbox-series', kind: 'database', note: 'Elenco dei 55 trofei, consigli, roadmap.' },
   { id: 'gamesradar-trophies', name: 'GamesRadar+ · Lista trofei', url: 'https://www.gamesradar.com/games/grand-theft-auto/gta-6-trophy-achievement-list/', kind: 'stampa' },

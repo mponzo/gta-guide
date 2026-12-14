@@ -135,7 +135,7 @@ export function metaFor(m: Match): Meta {
       return { title: `${x.title}: missioni secondarie di GTA 6`, description: cut(`${x.summary} ${x.unlock}`), path: sidePath(x), type: 'article', breadcrumbs: crumbs(['Missioni', '/missioni'], [x.title, sidePath(x)]) }
     }
     case 'mappa':
-      return { title: 'Mappa interattiva di GTA 6: Leonida con collezionabili, rapine e quadranti', description: 'Mappa ufficiale di Leonida con migliaia di luoghi: banche, rifugi, poligoni, meditazioni, collezionabili. Filtri, ricerca, griglia A–M e progressi salvati.', path: '/mappa', breadcrumbs: crumbs(['Mappa', '/mappa']) }
+      return { title: 'Mappa interattiva di GTA 6: Leonida con collezionabili, rapine e quadranti', description: 'Mappa di Leonida ad alta risoluzione con migliaia di luoghi: banche, rifugi, poligoni, meditazioni, collezionabili. Filtri, ricerca, griglia A–M e progressi salvati.', path: '/mappa', breadcrumbs: crumbs(['Mappa', '/mappa']) }
     case 'luogo': {
       const p = poiBySlug(m.slug)
       return { title: `${p.name}: luogo di GTA 6 (quadrante ${p.sq})`, description: cut(`${p.desc} ${p.tip ?? ''}`), path: poiPath(p), type: 'article', breadcrumbs: crumbs(['Mappa', '/mappa'], [p.name, poiPath(p)]) }
