@@ -1,6 +1,6 @@
 export type RegionId = 'vice-city' | 'keys' | 'grassrivers' | 'port-gellhorn' | 'ambrosia' | 'kalaga' | 'altro'
 
-export type PoiCat = 'citta' | 'landmark' | 'natura' | 'trasporti' | 'attivita' | 'storia' | 'segreto'
+export type PoiCat = 'citta' | 'landmark' | 'natura' | 'trasporti' | 'storia' | 'crimine' | 'attivita' | 'segreto'
 
 export type PoiSource = 'ufficiale' | 'gioco'
 
@@ -99,15 +99,23 @@ export const regions: Region[] = [
   },
 ]
 
-export const poiCats: Record<PoiCat, { label: string; glyph: string }> = {
-  citta: { label: 'Città e quartieri', glyph: '◆' },
-  landmark: { label: 'Luoghi iconici', glyph: '★' },
-  natura: { label: 'Natura e parchi', glyph: '▲' },
-  trasporti: { label: 'Aeroporti e porti', glyph: '✈' },
-  attivita: { label: 'Attività', glyph: '●' },
-  storia: { label: 'Missioni e rifugi', glyph: '◉' },
-  segreto: { label: 'Segreti (spoiler)', glyph: '?' },
+export const poiCats: Record<PoiCat, { label: string; color: string; hidden?: boolean }> = {
+  citta: { label: 'Città e quartieri', color: '#ff4f8b' },
+  landmark: { label: 'Luoghi iconici', color: '#ffb347' },
+  natura: { label: 'Natura e parchi', color: '#8bdc5a' },
+  trasporti: { label: 'Aeroporti e porti', color: '#5aa7ff' },
+  storia: { label: 'Missioni e rifugi', color: '#ff6b4a' },
+  crimine: { label: 'Rapine e gang', color: '#ffd23f' },
+  attivita: { label: 'Corse, sport e locali', color: '#19e3d1' },
+  segreto: { label: 'Segreti e trucchi (spoiler)', color: '#e6edf2', hidden: true },
 }
+
+export const poiGroups: { id: string; label: string; cats: PoiCat[] }[] = [
+  { id: 'luoghi', label: 'Luoghi', cats: ['citta', 'landmark', 'natura', 'trasporti'] },
+  { id: 'storia', label: 'Storia e crimine', cats: ['storia', 'crimine'] },
+  { id: 'attivita', label: 'Attività', cats: ['attivita'] },
+  { id: 'segreti', label: 'Segreti', cats: ['segreto'] },
+]
 
 export interface Poi {
   id: string
@@ -147,7 +155,7 @@ const rows: P[] = [
   ['Tisha-Wocka', 'citta', 'vice-city', undefined, 6.75, 7.0, 'ufficiale', 'Quartiere di Vice City citato nelle descrizioni ufficiali. Posizione stilizzata.'],
   ['Ocean View Rooftop Bar', 'attivita', 'vice-city', 'G8', 7.7, 6.6, 'gioco', 'Rooftop bar di Ocean Beach.', 'Ordina una Apple Martini e bevila in piedi vicino al bancone per un trofeo nascosto.'],
   ['Y Hotel / VYB', 'storia', 'vice-city', 'G8', 7.35, 6.55, 'gioco', 'Hotel di Vice Beach dove Jason e Lucia si stabiliscono nel Capitolo 4; il VYB ospita il concerto delle Real Dimez.'],
-  ['Richardson Jewelry & Diamonds', 'attivita', 'vice-city', undefined, 6.35, 6.0, 'gioco', 'Una delle gioiellerie a nord di Vice City. Posizione indicativa.', 'Ottima per rapinare senza allarmi con la Snap Gun.'],
+  ['Richardson Jewelry & Diamonds', 'crimine', 'vice-city', undefined, 6.35, 6.0, 'gioco', 'Una delle gioiellerie a nord di Vice City. Posizione indicativa.', 'Ottima per rapinare senza allarmi con la Snap Gun.'],
   ['Garage di Randy', 'storia', 'vice-city', undefined, 5.95, 7.0, 'gioco', 'Garage a ovest di Vice City dove consegni le auto sportive della lista di Randy. Posizione indicativa.'],
   ['Autosalone sud', 'segreto', 'vice-city', undefined, 6.35, 7.65, 'gioco', 'Autosalone a sud di Vice City con una Banshee blu in vetrina. Posizione indicativa.', 'Serve il Key Cloner per «Capital Offense».'],
 
@@ -156,8 +164,8 @@ const rows: P[] = [
   ['Lake Leonida', 'natura', 'ambrosia', 'E6', 5.55, 4.6, 'ufficiale', 'Il grande lago appena a est di Ambrosia.'],
   ['Ambrosia Raceway Park', 'attivita', 'ambrosia', 'D5', 4.5, 3.55, 'ufficiale', 'Pista da corsa a nord di Ambrosia.'],
   ['Ambrosia Rodeo Association', 'attivita', 'ambrosia', 'E5', 4.8, 4.25, 'ufficiale', 'Arena del rodeo di Ambrosia. Posizione stilizzata.'],
-  ['Irons Building Supply', 'attivita', 'ambrosia', undefined, 4.25, 4.9, 'gioco', 'Operazione di gang con motociclisti raggruppati: ottima per «Gunslinger» sparando dal tetto. Posizione indicativa.'],
-  ['Tunnel ferroviario a nord di Ambrosia', 'attivita', 'ambrosia', undefined, 5.1, 3.9, 'gioco', 'In Kelly County: perfetto per seminare polizia ed elicotteri a 4 stelle. Posizione indicativa.'],
+  ['Irons Building Supply', 'crimine', 'ambrosia', undefined, 4.25, 4.9, 'gioco', 'Operazione di gang con motociclisti raggruppati: ottima per «Gunslinger» sparando dal tetto. Posizione indicativa.'],
+  ['Tunnel ferroviario a nord di Ambrosia', 'segreto', 'ambrosia', undefined, 5.1, 3.9, 'gioco', 'In Kelly County: perfetto per seminare polizia ed elicotteri a 4 stelle. Posizione indicativa.'],
 
   // Port Gellhorn / Kelly County
   ['Port Gellhorn', 'citta', 'port-gellhorn', 'E3', 2.55, 4.5, 'ufficiale', 'Cittadina portuale in declino: qui inizia il Capitolo 2.'],
@@ -165,7 +173,7 @@ const rows: P[] = [
   ['Draper Bay', 'natura', 'port-gellhorn', 'E3', 2.25, 4.8, 'ufficiale', 'Baia sulla costa di Port Gellhorn. Posizione stilizzata.'],
   ['Wild Hog Airfield', 'trasporti', 'port-gellhorn', 'E3', 2.95, 4.15, 'ufficiale', 'Pista d\'atterraggio di Port Gellhorn. Posizione stilizzata.'],
   ['Starlet Motel', 'storia', 'port-gellhorn', undefined, 2.85, 4.85, 'gioco', 'Il motel dove Jason e Lucia si nascondono nel Capitolo 2 e rifugio di Port Gellhorn. Posizione indicativa.'],
-  ['Kingpin Bowling', 'segreto', 'port-gellhorn', undefined, 3.1, 4.5, 'gioco', 'Operazione di gang nel bowling di Kolt & Associates. Posizione indicativa.', 'Servono orologio di lusso, shotgun e cassaforte per «Let\'s Go Bowling».'],
+  ['Kingpin Bowling', 'crimine', 'port-gellhorn', undefined, 3.1, 4.5, 'gioco', 'Operazione di gang nel bowling di Kolt & Associates. Posizione indicativa.', 'Servono orologio di lusso, shotgun e cassaforte per «Let\'s Go Bowling».'],
   ['Garage di Moses', 'storia', 'port-gellhorn', undefined, 2.7, 4.75, 'gioco', 'Qui registri i veicoli rubati con l\'app Scooter Bros. Posizione indicativa.'],
   ['Thrillbilly Mud Club', 'attivita', 'port-gellhorn', undefined, 3.55, 4.05, 'gioco', 'Il club fuoristrada di Billy in Kelly County. Posizione indicativa.'],
   ['Buckskin Swamp', 'natura', 'port-gellhorn', 'G5', 4.4, 6.45, 'ufficiale', 'Zona umida in Kelly County.'],
@@ -194,7 +202,9 @@ const rows: P[] = [
   ['Maroon Key', 'natura', 'keys', undefined, 3.9, 11.4, 'ufficiale', 'Isola delle Keys. Posizione stilizzata.'],
   ['Abismo Key', 'natura', 'keys', undefined, 3.2, 11.6, 'ufficiale', 'Isola delle Keys. Posizione stilizzata.'],
   ['Southwind', 'citta', 'keys', 'L3', 2.55, 11.7, 'ufficiale', 'Cittadina accanto alla Mile Zero Air Station.'],
-  ['Mile Zero Air Station', 'trasporti', 'keys', 'L3', 2.3, 11.35, 'ufficiale', 'La base aerea all\'estremità dell\'arcipelago, in Mariana County.', 'Qui puoi rubare un carro armato per «Challenging Tank».'],
+  ['Mile Zero Air Station', 'trasporti', 'keys', 'L3', 2.3, 11.35, 'ufficiale', 'La base aerea all\'estremità dell\'arcipelago, in Mariana County.', 'Qui puoi rubare un carro armato per «Challenging Tank».'],  ['Punto UFO · Kelly County', 'segreto', 'port-gellhorn', undefined, 2.6, 4.55, 'gioco', 'Easter egg: dopo le 2 di notte, sulla strada a nord-ovest dello Starlet Motel, cerca un\'auto ferma con le luci lampeggianti. Posizione indicativa.', 'Vai da solo; se l\'evento non compare, allontanati e torna.'],
+  ['Hamlet Correctional', 'storia', 'altro', 'I6', 5.62, 8.7, 'gioco', 'Il penitenziario da cui esce Lucia in «Coming Home». Posizione indicativa dentro Hamlet.'],
+  ['Cantiere di Brian Heder', 'storia', 'keys', undefined, 5.3, 10.75, 'ufficiale', 'Il cantiere nautico di Brian, trafficante storico delle Keys, che ospita Jason in una delle sue proprietà. Posizione indicativa.'],
 ]
 
 export const pois: Poi[] = rows.map(([name, cat, region, sq, x, y, src, desc, tip], i) => ({
@@ -228,3 +238,8 @@ export const keysIslands: { x: number; y: number; rx: number; ry: number; rot: n
 
 export const grassriversPath =
   'M3.5 8.2 L4.4 8.0 L5.3 8.3 L5.55 9.0 L5.2 9.8 L4.3 9.9 L3.6 9.5 L3.3 8.8 Z'
+
+export const lakes: { name: string; x: number; y: number; rx: number; ry: number }[] = [
+  { name: 'Lake Leonida', x: 5.55, y: 4.65, rx: 0.42, ry: 0.26 },
+  { name: 'Cottonmouth Lake', x: 4.9, y: 8.4, rx: 0.26, ry: 0.15 },
+]
